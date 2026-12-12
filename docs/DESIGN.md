@@ -19,7 +19,7 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 
 - 0-100% sliders for a single sound id (any mod's), and for groups: a whole mod, or a family such as all villager sounds.
 - Search, and a heard-recently list so a sound can be muted without knowing its name.
-- Sound, family and mod sliders multiply; vanilla category sliders still apply.
+- When a sound, its family and its mod all have sliders, the lowest one wins; vanilla category sliders still apply.
 - No profiles.
 
 ## 3. Muffler Blocks
@@ -28,7 +28,7 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 |---|---|---|---|---|---|
 | Radius (blocks) | 4 | 8 | 16 | 32 | 64 |
 
-- Applies while the **listener** is inside the radius (a sphere), to everything heard, music included, menu clicks excluded.
+- Applies while the **listener** is inside the radius (a cube extending that many blocks each way from the block), to everything heard, music included, menu clicks excluded.
 - One volume slider per block, silent to 100% on every tier. Anyone who can open the block can change it.
 - Overlapping mufflers do not stack: the quietest wins, then the player's own sliders multiply on top.
 - Redstone control and a range outline toggle.
@@ -56,5 +56,5 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 
 ## 6. Settings storage
 
-The loader's native config system. Fabric has none, so Forge Config API Port is planned there (availability for all five
-versions not yet checked).
+The native config system on Forge and NeoForge. Fabric has none, so the Fabric builds use their own small config file (approved
+exception to the setup guide; no extra dependency).
