@@ -3,7 +3,6 @@ package com.itmecasey.barelyheard.client;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.SearchBox;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
-import com.itmecasey.barelycore.api.client.widget.CheckBox;
 import com.itmecasey.barelycore.api.client.widget.ColorPicker;
 import com.itmecasey.barelycore.api.client.widget.ScrollList;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
@@ -136,9 +135,10 @@ public class VisualizerScreen extends CoreScreen {
     private void general(int left, int top) {
         for (int i = 0; i < TOGGLES.length; i++) {
             String key = TOGGLES[i];
-            addRenderableWidget(new CheckBox(left + (i % 2) * 130, top + (i / 2) * 14, () -> Heard.SETTINGS.on(key),
+            addRenderableWidget(new TipCheckBox(left + (i % 2) * 130, top + (i / 2) * 14, () -> Heard.SETTINGS.on(key),
                     () -> Heard.SETTINGS.toggle(key),
-                    Component.translatable("gui.barelyheard.show." + shortKey(key))));
+                    Component.translatable("gui.barelyheard.show." + shortKey(key)),
+                    Component.translatable("gui.barelyheard.tip." + shortKey(key))));
         }
         for (int i = 0; i < SLIDERS.length; i++) {
             String key = SLIDERS[i];

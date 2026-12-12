@@ -3,7 +3,6 @@ package com.itmecasey.barelyheard.client;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.SearchBox;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
-import com.itmecasey.barelycore.api.client.widget.CheckBox;
 import com.itmecasey.barelycore.api.client.widget.ScrollList;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.client.widget.ValueSlider;
@@ -121,11 +120,12 @@ public class SoundsScreen extends CoreScreen {
             selected = -1;
             refill();
         }));
-        addRenderableWidget(new CheckBox(left + WIDTH - 86, top + 17, () -> changedOnly, () -> {
+        addRenderableWidget(new TipCheckBox(left + WIDTH - 86, top + 17, () -> changedOnly, () -> {
             changedOnly = !changedOnly;
             selected = -1;
             refill();
-        }, Component.translatable("gui.barelyheard.changed")));
+        }, Component.translatable("gui.barelyheard.changed"),
+                Component.translatable("gui.barelyheard.tip.changed")));
         refill();
         addRenderableWidget(new ScrollList(left, top + 32, WIDTH - 16, 110, this::entries, () -> selected,
                 index -> selected = index));

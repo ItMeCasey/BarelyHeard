@@ -2,7 +2,6 @@ package com.itmecasey.barelyheard.client;
 
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
-import com.itmecasey.barelycore.api.client.widget.CheckBox;
 import com.itmecasey.barelycore.api.client.widget.ScrollList;
 import com.itmecasey.barelycore.api.client.widget.ValueSlider;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
@@ -56,9 +55,10 @@ public class EffectsScreen extends CoreScreen {
     protected void initWidgets() {
         int left = panelLeft() + 8;
         int top = panelTop() + 20;
-        addRenderableWidget(new CheckBox(left, top, () -> Heard.SETTINGS.on(Settings.EFFECTS),
+        addRenderableWidget(new TipCheckBox(left, top, () -> Heard.SETTINGS.on(Settings.EFFECTS),
                 () -> Heard.SETTINGS.toggle(Settings.EFFECTS),
-                Component.translatable("gui.barelyheard.effects")));
+                Component.translatable("gui.barelyheard.effects"),
+                Component.translatable("gui.barelyheard.tip.effects")));
         addRenderableWidget(new ValueSlider(left + 70, top + 16, WIDTH - 86, 0, 100,
                 () -> Heard.SETTINGS.number(Settings.EFFECT_STRENGTH),
                 value -> Heard.SETTINGS.set(Settings.EFFECT_STRENGTH, value),
