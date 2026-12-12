@@ -19,6 +19,9 @@ sourceSets {
         java.srcDir '../common/src/test/java'
     }
     main {
+        if (project.hasProperty('showcaseRecord')) {
+            java.srcDir 'recorder'
+        }
         java.srcDirs '../common/src/main/java', '../mc/src/main/java', '../version-26/src/main/java'
         resources.srcDirs '../common/src/main/resources', '../version-26/src/main/resources', '../data-packs/data-26'
     }
@@ -33,6 +36,14 @@ neoForge {
         }
         client {
             client()
+            // dev only: -PshowcaseRecord films the Sound Showcase world into run-record/out
+            if (project.hasProperty('showcaseRecord')) {
+                gameDirectory = layout.projectDirectory.dir('run-record')
+                programArguments.addAll '--quickPlaySingleplayer', 'showcase', '--width', '1920', '--height', '1080'
+                systemProperty 'barelyheard.record', file('run-record/out').absolutePath
+                environment.put 'ALSOFT_CONF', file('run-record/alsoft.ini').absolutePath
+                environment.put 'ALSOFT_DRIVERS', 'wave'
+            }
         }
         gameTestServer {
             server()

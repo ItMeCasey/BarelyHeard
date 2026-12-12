@@ -37,8 +37,8 @@ final class Ambient {
     private record Found(BlockPos pos, Ambience.Emitter emitter, double distance) {
     }
 
-    private static final Map<String, LoopSound> BEDS = new HashMap<>();
-    private static final Map<BlockPos, LoopSound> BLOCKS = new HashMap<>();
+    static final Map<String, LoopSound> BEDS = new HashMap<>();
+    static final Map<BlockPos, LoopSound> BLOCKS = new HashMap<>();
     private static final RandomSource RANDOM = RandomSource.create();
     private static Object level;
 

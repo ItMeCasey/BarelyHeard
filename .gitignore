@@ -12,3 +12,5 @@ dist/
 .idea/
 .vscode/
 sound-review/
+**/run-record/
+video/
