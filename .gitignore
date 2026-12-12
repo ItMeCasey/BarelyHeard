@@ -1,0 +1,13 @@
+.gradle/
+build/
+bin/
+**/bin/
+run/
+run-data/
+logs/
+crash-reports/
+out/
+release/
+dist/
+.idea/
+.vscode/
