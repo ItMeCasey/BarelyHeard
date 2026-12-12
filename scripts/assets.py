@@ -148,6 +148,117 @@ def icon(name):
         oval(178, 164, 36, 28)
         line([(100, 186), (100, 68), (206, 42), (206, 160)], 18)
         line([(100, 90), (206, 64)], 22)
+    elif name == "break":
+        d.polygon([(32, 40), (118, 40), (100, 92), (134, 120), (96, 164), (112, 220), (32, 220)], fill=255)
+        d.polygon([(146, 36), (224, 52), (224, 216), (138, 220), (124, 170), (162, 122), (128, 90)], fill=255)
+    elif name == "place":
+        d.rounded_rectangle((48, 96, 176, 224), 18, fill=255)
+        line([(194, 28), (194, 100)], 26)
+        line([(158, 64), (230, 64)], 26)
+    elif name == "hit":
+        line([(64, 208), (162, 110)], 28)
+        d.arc((44, 40, 216, 212), 232, 38, fill=255, width=30)
+    elif name == "fall":
+        line([(128, 32), (128, 140)], 30)
+        d.polygon([(70, 116), (186, 116), (128, 182)], fill=255)
+        line([(48, 218), (208, 218)], 26)
+    elif name == "hurt":
+        oval(86, 96, 52)
+        oval(170, 96, 52)
+        d.polygon([(40, 122), (216, 122), (128, 222)], fill=255)
+        d.line([(140, 40), (108, 104), (148, 130), (116, 224)], fill=0, width=22, joint="curve")
+    elif name == "death":
+        d.rounded_rectangle((60, 36, 196, 216), 66, fill=255)
+        d.rectangle((60, 130, 196, 216), fill=255)
+        d.rectangle((36, 208, 220, 232), fill=255)
+        d.rectangle((116, 70, 140, 160), fill=0)
+        d.rectangle((88, 94, 168, 118), fill=0)
+    elif name == "attack":
+        d.polygon([(220, 36), (210, 92), (110, 192), (64, 146), (164, 46)], fill=255)
+        line([(52, 134), (122, 204)], 24)
+        line([(80, 176), (44, 212)], 30)
+    elif name == "jump":
+        line([(128, 224), (128, 100)], 30)
+        d.polygon([(70, 116), (186, 116), (128, 36)], fill=255)
+        line([(64, 222), (92, 190)], 18)
+        line([(192, 222), (164, 190)], 18)
+    elif name == "splash":
+        for x, y, r in ((128, 64, 26), (66, 100, 20), (190, 100, 20)):
+            oval(x, y, r)
+        for y in (158, 204):
+            line([(36, y), (68, y - 20), (100, y), (132, y - 20), (164, y), (196, y - 20), (222, y - 4)], 22)
+    elif name == "eat":
+        oval(124, 134, 88)
+        for x, y, r in ((208, 80, 36), (176, 46, 30), (220, 128, 24)):
+            oval(x, y, r, fill=0)
+    elif name in ("open", "close"):
+        d.rounded_rectangle((44, 120, 212, 216), 16, fill=255)
+        if name == "open":
+            d.polygon([(44, 96), (196, 30), (214, 70), (62, 136)], fill=255)
+            line([(44, 120), (212, 120)], 14, fill=0)
+        else:
+            d.rounded_rectangle((44, 72, 212, 128), 20, fill=255)
+            line([(44, 124), (212, 124)], 14, fill=0)
+            d.rounded_rectangle((110, 110, 146, 158), 8, fill=255)
+    elif name == "click":
+        d.polygon([(88, 56), (88, 206), (124, 172), (148, 226), (184, 210), (160, 158), (208, 154)], fill=255)
+        line([(84, 20), (84, 30)], 18)
+        line([(34, 60), (50, 66)], 18)
+        line([(132, 30), (122, 40)], 18)
+    elif name == "equip":
+        d.polygon([(40, 52), (100, 36), (128, 68), (156, 36), (216, 52), (228, 112), (188, 124), (188, 220),
+                   (68, 220), (68, 124), (28, 112)], fill=255)
+    elif name == "anvil":
+        d.polygon([(24, 68), (220, 68), (220, 116), (166, 128), (160, 176), (196, 190), (196, 222), (60, 222),
+                   (60, 190), (100, 176), (94, 128), (60, 120)], fill=255)
+    elif name == "bell":
+        d.pieslice((60, 36, 196, 188), 180, 360, fill=255)
+        d.rectangle((60, 110, 196, 174), fill=255)
+        d.rounded_rectangle((36, 164, 220, 196), 14, fill=255)
+        oval(128, 214, 24)
+        oval(128, 34, 16)
+    elif name == "xp":
+        oval(128, 128, 100)
+        oval(128, 128, 74, fill=0)
+        d.polygon([(128, 66), (176, 128), (128, 190), (80, 128)], fill=255)
+    elif name == "pickup":
+        line([(128, 144), (128, 52)], 28)
+        d.polygon([(76, 90), (180, 90), (128, 24)], fill=255)
+        line([(44, 154), (44, 214), (212, 214), (212, 154)], 28)
+    elif name == "fire":
+        d.polygon([(128, 20), (178, 92), (192, 62), (214, 150), (190, 208), (128, 232), (66, 208), (44, 150),
+                   (64, 90), (92, 120)], fill=255)
+        d.polygon([(128, 128), (162, 180), (150, 212), (128, 220), (106, 212), (94, 180)], fill=0)
+    elif name == "lava":
+        for y in (164, 212):
+            line([(36, y), (68, y - 22), (100, y), (132, y - 22), (164, y), (196, y - 22), (222, y - 4)], 26)
+        oval(92, 88, 34)
+        oval(172, 60, 22)
+        oval(164, 112, 14)
+    elif name == "portal":
+        d.ellipse((52, 24, 204, 232), fill=255)
+        d.ellipse((78, 54, 178, 202), fill=0)
+        d.arc((100, 82, 156, 174), 90, 360, fill=255, width=18)
+    elif name == "thunder":
+        d.polygon([(148, 20), (52, 142), (116, 142), (92, 236), (206, 100), (136, 100), (180, 20)], fill=255)
+    elif name == "cave":
+        d.polygon([(20, 222), (52, 96), (108, 40), (170, 52), (216, 116), (236, 222)], fill=255)
+        d.pieslice((74, 120, 182, 260), 180, 360, fill=0)
+        d.rectangle((74, 190, 182, 222), fill=0)
+    elif name == "firework":
+        for i in range(8):
+            a = math.pi * i / 4
+            line([(128 + 46 * math.cos(a), 128 + 46 * math.sin(a)), (128 + 96 * math.cos(a), 128 + 96 * math.sin(a))], 22)
+        oval(128, 128, 22)
+    elif name == "bobber":
+        line([(128, 16), (128, 92)], 14)
+        d.pieslice((68, 80, 188, 200), 180, 360, fill=255)
+        d.arc((68, 80, 188, 200), 0, 180, fill=255, width=20)
+        line([(128, 196), (128, 232)], 18)
+    elif name == "boat":
+        d.polygon([(28, 150), (228, 150), (192, 214), (64, 214)], fill=255)
+        line([(120, 40), (120, 150)], 18)
+        d.polygon([(132, 40), (206, 130), (132, 130)], fill=255)
     else:
         d.arc((68, 36, 188, 156), 180, 90, fill=255, width=30)
         line([(128, 142), (128, 166)], 30)
@@ -192,6 +303,10 @@ def badge():
     smooth(rim, "rim")
 
 
+for name in ["break", "place", "hit", "fall", "hurt", "death", "attack", "jump", "splash", "eat", "open", "close",
+             "click", "equip", "anvil", "bell", "xp", "pickup", "fire", "lava", "portal", "thunder", "cave", "firework",
+             "bobber", "boat"]:
+    icon(name)
 for name in KINDS:
     icon(name)
     EN[f"gui.barelyheard.kind.{name}"] = name.capitalize()

@@ -72,6 +72,7 @@ public final class Radar {
                     merged = true;
                 } else if (marker.sound().kind() == sound.kind()
                         && marker.sound().faceName().equals(sound.faceName()) && marker.height() == height
+                        && SoundIcons.of(marker.sound().id(), sound.kind()).equals(SoundIcons.of(sound.id(), sound.kind()))
                         && Math.min(apart, 360 - apart) <= MERGE_DEGREES) {
                     all.set(i, new Marker(marker.sound(), marker.bearing(), Math.min(marker.distance(), distance),
                             height, marker.count() + 1, marker.age()));

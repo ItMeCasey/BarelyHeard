@@ -3,6 +3,7 @@ package com.itmecasey.barelyheard;
 import com.itmecasey.barelyheard.core.Muffling;
 import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
+import com.itmecasey.barelyheard.core.SoundIcons;
 import com.itmecasey.barelyheard.core.SoundKind;
 import com.itmecasey.barelyheard.core.Surroundings;
 import com.itmecasey.barelyheard.core.Volumes;
@@ -10,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -114,6 +116,24 @@ class CoreTest {
                                       double natural, int height) {
         return Surroundings.of(new Surroundings.Probe(false, underwater, false, sky, enclosed, distance, natural, 0, 0,
                 false, false, false, false, height));
+    }
+
+    @Test
+    void soundNamesPickTheirPicture() {
+        String[][] cases = {{"block.stone.break", "break"}, {"block.wood.place", "place"}, {"block.stone.hit", "hit"},
+                {"block.grass.step", "footsteps"}, {"entity.experience_orb.pickup", "xp"}, {"entity.player.levelup", "xp"},
+                {"entity.item.pickup", "pickup"}, {"entity.generic.explode", "explosion"},
+                {"entity.firework_rocket.blast", "firework"}, {"block.chest.open", "open"},
+                {"block.stone_button.click_on", "click"}, {"entity.player.attack.sweep", "attack"},
+                {"entity.generic.big_fall", "fall"}, {"entity.arrow.hit_player", "projectile"},
+                {"item.bucket.fill_lava", "lava"}, {"block.fire.ambient", "fire"}, {"ambient.cave", "cave"}};
+        for (String[] expected : cases) {
+            assertEquals(expected[1], SoundIcons.of("minecraft:" + expected[0], SoundKind.OTHER), expected[0]);
+        }
+        assertEquals("other", SoundIcons.of("minecraft:block.beacon.ambient", SoundKind.OTHER));
+        for (String name : SoundIcons.NAMES) {
+            assertNotNull(getClass().getResource("/assets/barelyheard/textures/gui/icon/" + name + ".png"), name);
+        }
     }
 
     private static Radar.Heard sound(double x, double z, long time) {

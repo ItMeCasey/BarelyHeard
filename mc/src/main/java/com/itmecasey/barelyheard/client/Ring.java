@@ -4,6 +4,7 @@ import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelyheard.Content;
 import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
+import com.itmecasey.barelyheard.core.SoundIcons;
 import com.itmecasey.barelyheard.version.Faces;
 import com.itmecasey.barelyheard.version.Mc;
 import net.minecraft.client.Minecraft;
@@ -59,7 +60,7 @@ public final class Ring {
                     Faces.draw(canvas, marker.sound().face(), x - half + 2, y - half + 2, box - 4);
                 } else {
                     int icon = Math.round(box * 0.6F);
-                    picture(canvas, "icon/" + marker.sound().kind().key(), x - icon / 2, y - icon / 2, icon, icon,
+                    picture(canvas, "icon/" + SoundIcons.of(marker.sound().id(), marker.sound().kind()), x - icon / 2, y - icon / 2, icon, icon,
                             color);
                 }
             }

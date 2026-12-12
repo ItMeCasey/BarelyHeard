@@ -26,3 +26,6 @@ Spend: none
 - [ ] Branding and CurseForge page text (w:2)
 - [ ] CurseForge project and first release (w:2)
 - [ ] Wiki written and deployed (w:2)
+
+## Changes requested
+- [~] Visualizer: an icon per sound action, read from the sound name, waiting for testing (w:2)
