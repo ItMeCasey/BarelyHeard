@@ -74,10 +74,12 @@ public final class Mc {
         }
     }
 
-    public static void scaled(Canvas canvas, int x, int y, float scale, Runnable draw) {
+    /** Draws with the origin at a point, turned clockwise and scaled. */
+    public static void turned(Canvas canvas, int x, int y, float radians, float scale, Runnable draw) {
         var pose = canvas.raw().pose();
         pose.pushMatrix();
         pose.translate(x, y);
+        pose.rotate(radians);
         pose.scale(scale, scale);
         draw.run();
         pose.popMatrix();

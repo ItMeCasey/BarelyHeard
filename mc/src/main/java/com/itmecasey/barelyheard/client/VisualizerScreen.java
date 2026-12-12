@@ -26,7 +26,7 @@ public class VisualizerScreen extends CoreScreen {
     private static final int WIDTH = 270;
     private static final String[] TABS = {"general", "types", "rules"};
     private static final String[] TOGGLES = {Settings.ENABLED, Settings.SHOW_ICON, Settings.SHOW_DISTANCE,
-            Settings.SHOW_METERS, Settings.SHOW_HEIGHT, Settings.SHOW_NAME, Settings.SHOW_SILENCED,
+            Settings.SHOW_METERS, Settings.SHOW_HEIGHT, Settings.SHOW_HEADS, Settings.SHOW_NAME, Settings.SHOW_SILENCED,
             Settings.SHOW_OWN};
     private static final String[] SLIDERS = {Settings.RADIUS, Settings.SCALE, Settings.OPACITY, Settings.DURATION,
             Settings.MARKERS, Settings.MIN_VOLUME, Settings.MAX_RANGE};
@@ -144,7 +144,7 @@ public class VisualizerScreen extends CoreScreen {
             String key = SLIDERS[i];
             Settings.Option option = Settings.options().stream().filter(o -> o.key().equals(key)).findFirst()
                     .orElseThrow();
-            addRenderableWidget(new ValueSlider(left + 100, top + 60 + i * 14, WIDTH - 116, option.min(),
+            addRenderableWidget(new ValueSlider(left + 100, top + 74 + i * 14, WIDTH - 116, option.min(),
                     option.max(), () -> Heard.SETTINGS.number(key), value -> Heard.SETTINGS.set(key, value),
                     Component.translatable("gui.barelyheard.show." + shortKey(key))));
         }
@@ -186,7 +186,7 @@ public class VisualizerScreen extends CoreScreen {
         if (tab == 0) {
             for (int i = 0; i < SLIDERS.length; i++) {
                 canvas.text(Component.translatable("gui.barelyheard.show." + shortKey(SLIDERS[i])), panelLeft() + 8,
-                        panelTop() + 100 + i * 14, canvas.color(Color.TEXT));
+                        panelTop() + 114 + i * 14, canvas.color(Color.TEXT));
             }
         } else if (style() != null) {
             canvas.text(modeName(style().mode()), panelLeft() + 118, panelTop() + 188, canvas.color(Color.TEXT_MUTED));

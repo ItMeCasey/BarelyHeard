@@ -1,28 +1,17 @@
 """Draws the mod's original textures and writes its JSON assets, data and translations."""
 import json
+import math
 import pathlib
+import shutil
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "common/src/main/resources"
 ASSETS = RES / "assets/barelyheard"
 
-ICONS = {
-    "footsteps": ["..##....", "..##....", "..##....", "......##", ".##...##", ".##...##", ".##.....", "........"],
-    "hostile": ["#......#", "##....##", "########", "#..##..#", "#..##..#", "########", ".#.##.#.", "........"],
-    "friendly": [".##..##.", "########", "########", "########", ".######.", "..####..", "...##...", "........"],
-    "players": ["..####..", "..####..", "..####..", "...##...", ".######.", "########", "########", "########"],
-    "explosion": ["#..#...#", ".#.#..#.", "..####..", "########", "..####..", "..####..", ".#..#.#.", "#...#..#"],
-    "container": [".######.", "########", "#......#", "########", "###..###", "#..##..#", "#......#", "########"],
-    "blocks": ["########", "#..#...#", "########", "#...#..#", "########", "#.#....#", "########", "........"],
-    "liquid": ["...##...", "...##...", "..####..", ".######.", "##.#####", "##.#####", ".######.", "..####.."],
-    "projectile": [".....###", "......##", ".....#.#", "....#...", "...#....", "#.#.....", ".##.....", ".###...."],
-    "vehicle": ["........", "........", "#......#", "#......#", "########", "########", ".##..##.", ".##..##."],
-    "weather": ["..###...", ".#####..", "########", "########", "........", ".#..#..#", "#..#..#.", "........"],
-    "ambient": ["...####.", "...#..#.", "...#..#.", "...#..#.", ".###.###", "####.###", ".##...#.", "........"],
-    "other": ["..####..", ".##..##.", ".....##.", "....##..", "...##...", "...##...", "........", "...##..."],
-}
+KINDS = ["footsteps", "hostile", "friendly", "players", "explosion", "container", "blocks", "liquid",
+         "projectile", "vehicle", "weather", "ambient", "other"]
 TRIM = {1: (232, 232, 232), 2: (216, 216, 216), 3: (250, 206, 66), 4: (86, 222, 214), 5: (138, 92, 150)}
 TRIM[1] = (176, 122, 72)
 EN = {
@@ -39,6 +28,7 @@ EN = {
     "gui.barelyheard.show.enabled": "Visualizer", "gui.barelyheard.show.icon": "Icons",
     "gui.barelyheard.show.distance": "Fade by distance", "gui.barelyheard.show.meters": "Meters",
     "gui.barelyheard.show.height": "Height", "gui.barelyheard.show.name": "Names",
+    "gui.barelyheard.show.heads": "Mob heads",
     "gui.barelyheard.show.silenced": "Silenced sounds", "gui.barelyheard.show.own": "Own sounds",
     "gui.barelyheard.show.radius": "Ring size", "gui.barelyheard.show.scale": "Icon size",
     "gui.barelyheard.show.opacity": "Opacity", "gui.barelyheard.show.duration": "Duration (ticks)",
@@ -60,14 +50,136 @@ def save(image, path):
     image.save(path)
 
 
-for name, rows in ICONS.items():
-    image = Image.new("RGBA", (8, 8))
-    for y, row in enumerate(rows):
-        for x, pixel in enumerate(row):
-            if pixel == "#":
-                image.putpixel((x, y), (255, 255, 255, 255))
-    save(image, ASSETS / f"textures/gui/glyph/{name}.png")
+shutil.rmtree(ASSETS / "textures/gui", ignore_errors=True)
+
+
+def smooth(image, name):
+    """A white, linear filtered visualizer texture."""
+    path = ASSETS / f"textures/gui/{name}.png"
+    save(image, path)
+    write(path.with_suffix(".png.mcmeta"), {"texture": {"blur": True, "clamp": True}})
+
+
+def icon(name):
+    size = 256
+    mask = Image.new("L", (size, size), 0)
+    d = ImageDraw.Draw(mask)
+
+    def oval(x, y, rx, ry=None, fill=255):
+        ry = rx if ry is None else ry
+        d.ellipse((x - rx, y - ry, x + rx, y + ry), fill=fill)
+
+    def line(points, width, fill=255):
+        d.line(points, fill=fill, width=width, joint="curve")
+        for x, y in (points[0], points[-1]):
+            oval(x, y, width / 2, fill=fill)
+
+    if name == "footsteps":
+        for x, y in ((86, 76), (170, 148)):
+            oval(x, y, 30, 44)
+            oval(x, y + 66, 22, 18)
+    elif name == "hostile":
+        oval(128, 112, 88, 84)
+        d.rounded_rectangle((76, 160, 180, 224), 20, fill=255)
+        oval(94, 118, 24, fill=0)
+        oval(162, 118, 24, fill=0)
+        d.polygon([(128, 140), (114, 170), (142, 170)], fill=0)
+    elif name == "friendly":
+        oval(86, 96, 52)
+        oval(170, 96, 52)
+        d.polygon([(40, 122), (216, 122), (128, 222)], fill=255)
+    elif name == "players":
+        oval(128, 76, 48)
+        d.pieslice((40, 134, 216, 306), 180, 360, fill=255)
+    elif name == "explosion":
+        points = []
+        for i in range(20):
+            r = 112 if i % 2 == 0 else 52
+            a = math.pi * i / 10
+            points.append((128 + r * math.sin(a), 128 - r * math.cos(a)))
+        d.polygon(points, fill=255)
+    elif name == "container":
+        d.rounded_rectangle((36, 56, 220, 208), 24, fill=255)
+        d.rectangle((36, 108, 220, 124), fill=0)
+        d.rounded_rectangle((108, 96, 148, 150), 10, fill=0)
+        d.rounded_rectangle((118, 106, 138, 140), 6, fill=255)
+    elif name == "blocks":
+        d.polygon([(128, 28), (218, 76), (128, 124), (38, 76)], fill=255)
+        d.polygon([(34, 92), (118, 138), (118, 230), (34, 182)], fill=255)
+        d.polygon([(222, 92), (138, 138), (138, 230), (222, 182)], fill=255)
+    elif name == "liquid":
+        oval(128, 160, 68)
+        d.polygon([(128, 24), (68, 128), (188, 128)], fill=255)
+    elif name == "projectile":
+        line([(52, 204), (176, 80)], 24)
+        d.polygon([(224, 32), (130, 58), (198, 126)], fill=255)
+        line([(52, 204), (48, 156)], 20)
+        line([(52, 204), (100, 208)], 20)
+    elif name == "vehicle":
+        d.polygon([(30, 80), (226, 80), (200, 170), (56, 170)], fill=255)
+        oval(84, 196, 26)
+        oval(172, 196, 26)
+    elif name == "weather":
+        oval(92, 106, 48)
+        oval(142, 86, 60)
+        oval(184, 114, 40)
+        d.rounded_rectangle((44, 104, 224, 154), 25, fill=255)
+        for x in (80, 132, 184):
+            line([(x, 180), (x - 20, 220)], 18)
+    elif name == "ambient":
+        oval(72, 190, 36, 28)
+        oval(178, 164, 36, 28)
+        line([(100, 186), (100, 68), (206, 42), (206, 160)], 18)
+        line([(100, 90), (206, 64)], 22)
+    else:
+        d.arc((68, 36, 188, 156), 180, 90, fill=255, width=30)
+        line([(128, 142), (128, 166)], 30)
+        oval(128, 212, 22)
+    image = Image.new("RGBA", (64, 64), (255, 255, 255, 0))
+    image.putalpha(mask.resize((64, 64), Image.LANCZOS))
+    smooth(image, f"icon/{name}")
+
+
+def fade(edge0, edge1, x):
+    t = max(0.0, min(1.0, (x - edge0) / (edge1 - edge0)))
+    return t * t * (3 - 2 * t)
+
+
+def arc():
+    """A thick arc, bright in the middle, fading along its ends and glowing inward. 8 texels to a GUI pixel."""
+    image = Image.new("RGBA", (256, 96), (255, 255, 255, 0))
+    radius, top = 480.0, 40.0
+    for y in range(96):
+        for x in range(256):
+            dx, dy = x + 0.5 - 128, y + 0.5 - (top + radius)
+            off = math.hypot(dx, dy) - radius
+            angle = abs(math.degrees(math.atan2(dx, -dy)))
+            core = 1 - fade(14, 20, abs(off))
+            glow = 0.45 * (1 - fade(0, 44, -off)) if off < 0 else 0
+            alpha = max(core, glow) * (1 - fade(5, 13.5, angle))
+            image.putpixel((x, y), (255, 255, 255, round(alpha * 255)))
+    smooth(image, "arc")
+
+
+def badge():
+    """The disc behind a marker's picture, and its rim."""
+    disc = Image.new("RGBA", (128, 128), (255, 255, 255, 0))
+    rim = disc.copy()
+    for y in range(128):
+        for x in range(128):
+            r = math.hypot(x + 0.5 - 64, y + 0.5 - 64)
+            inside = 1 - fade(59, 62, r)
+            disc.putpixel((x, y), (255, 255, 255, round(inside * (150 + 100 * fade(20, 60, r)))))
+            rim.putpixel((x, y), (255, 255, 255, round(inside * fade(51, 55, r) * 255)))
+    smooth(disc, "disc")
+    smooth(rim, "rim")
+
+
+for name in KINDS:
+    icon(name)
     EN[f"gui.barelyheard.kind.{name}"] = name.capitalize()
+arc()
+badge()
 
 for tier, trim in TRIM.items():
     image = Image.new("RGBA", (16, 16), (38, 36, 48, 255))

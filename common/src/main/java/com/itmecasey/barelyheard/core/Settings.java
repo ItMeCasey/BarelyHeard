@@ -27,6 +27,7 @@ public final class Settings {
     public static final String SHOW_METERS = bool("visualizer.meters", false);
     public static final String SHOW_HEIGHT = bool("visualizer.height", true);
     public static final String SHOW_NAME = bool("visualizer.name", false);
+    public static final String SHOW_HEADS = bool("visualizer.heads", true);
     public static final String SHOW_SILENCED = bool("visualizer.silenced", true);
     public static final String SHOW_OWN = bool("visualizer.own", false);
 

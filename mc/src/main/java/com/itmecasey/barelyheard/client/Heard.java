@@ -6,6 +6,7 @@ import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
 import com.itmecasey.barelyheard.core.SoundKind;
 import com.itmecasey.barelyheard.core.Volumes;
+import com.itmecasey.barelyheard.version.Faces;
 import com.itmecasey.barelyheard.version.Mc;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -178,8 +179,10 @@ public final class Heard {
                 return;
             }
         }
+        Object face = SETTINGS.on(Settings.SHOW_HEADS)
+                ? Faces.find(id, sound.getSource(), sound.getX(), sound.getY(), sound.getZ()) : null;
         int color = style.color() != 0 ? style.color() : byKind.color() != 0 ? byKind.color() : kind.color;
         RADAR.add(new Radar.Heard(kind, id, subtitle != null ? subtitle : Component.literal(id), sound.getX(),
-                sound.getY(), sound.getZ(), ticks, color, style.always()));
+                sound.getY(), sound.getZ(), ticks, color, style.always(), Faces.name(face), face));
     }
 }

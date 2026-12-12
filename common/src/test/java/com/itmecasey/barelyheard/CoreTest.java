@@ -85,6 +85,6 @@ class CoreTest {
     }
 
     private static Radar.Heard sound(double x, double z, long time) {
-        return new Radar.Heard(SoundKind.HOSTILE, "a:b", null, x, 0, z, time, 0, false);
+        return new Radar.Heard(SoundKind.HOSTILE, "a:b", null, x, 0, z, time, 0, false, "", null);
     }
 }

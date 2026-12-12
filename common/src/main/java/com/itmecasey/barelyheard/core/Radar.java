@@ -14,7 +14,7 @@ public final class Radar {
 
     /** One sound: where and when it played. {@code name} is whatever the caller wants to show for it. */
     public record Heard(SoundKind kind, String id, Object name, double x, double y, double z, long time, int color,
-                        boolean always) {
+                        boolean always, String faceName, Object face) {
     }
 
     /** One marker to draw. Bearing is degrees clockwise from straight ahead; height is -1 below, 0 level, 1 above. */
@@ -66,7 +66,8 @@ public final class Radar {
             for (int i = 0; i < all.size() && !merged; i++) {
                 Marker marker = all.get(i);
                 double apart = Math.abs(marker.bearing() - bearing);
-                if (marker.sound().kind() == sound.kind() && marker.height() == height
+                if (marker.sound().kind() == sound.kind() && marker.sound().faceName().equals(sound.faceName())
+                        && marker.height() == height
                         && Math.min(apart, 360 - apart) <= MERGE_DEGREES) {
                     all.set(i, new Marker(marker.sound(), marker.bearing(), Math.min(marker.distance(), distance),
                             height, marker.count() + 1, marker.age()));

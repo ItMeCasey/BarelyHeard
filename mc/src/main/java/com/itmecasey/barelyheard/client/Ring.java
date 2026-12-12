@@ -1,11 +1,10 @@
 package com.itmecasey.barelyheard.client;
 
 import com.itmecasey.barelycore.api.client.Canvas;
-import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.barelyheard.Content;
 import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
-import com.itmecasey.barelyheard.core.SoundKind;
+import com.itmecasey.barelyheard.version.Faces;
 import com.itmecasey.barelyheard.version.Mc;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -15,8 +14,9 @@ public final class Ring {
     private Ring() {
     }
 
-    public static Glyph glyph(SoundKind kind) {
-        return new Glyph(Content.ID, kind.key());
+    /** A whole smooth texture of the mod's, stretched over a box and tinted. */
+    private static void picture(Canvas canvas, String name, int x, int y, int width, int height, int tint) {
+        canvas.texture(Content.ID, "textures/gui/" + name + ".png", x, y, 0, 0, width, height, width, height, tint);
     }
 
     public static void draw(Canvas canvas, int screenWidth, int screenHeight) {
@@ -42,20 +42,25 @@ public final class Ring {
             }
             int color = alpha << 24 | marker.sound().color() & 0xFFFFFF;
             double angle = Math.toRadians(marker.bearing());
-            for (int step = -5; step <= 5; step++) {
-                double arc = angle + Math.toRadians(step * 2);
-                int x = centerX + (int) Math.round(Math.sin(arc) * radius);
-                int y = centerY - (int) Math.round(Math.cos(arc) * radius);
-                canvas.fill(x - 1, y - 1, x + 1, y + 1, color);
-            }
-            float size = (float) (scale * (0.7 + 0.3 * near));
-            double out = radius + 4 + Glyph.SIZE * size / 2;
+            Mc.turned(canvas, centerX, centerY, (float) angle, radius / 60.0F,
+                    () -> picture(canvas, "arc", -16, -65, 32, 12, color));
+            float size = (float) (scale * (0.75 + 0.25 * near));
+            int box = Math.round(18 * size);
+            int half = box / 2;
+            double out = radius + 6 + half;
             int x = centerX + (int) Math.round(Math.sin(angle) * out);
             int y = centerY - (int) Math.round(Math.cos(angle) * out);
-            int half = Math.round(Glyph.SIZE * size / 2);
-            if (settings.on(Settings.SHOW_ICON)) {
-                Mc.scaled(canvas, x, y, size, () -> canvas.glyph(glyph(marker.sound().kind()), -Glyph.SIZE / 2,
-                        -Glyph.SIZE / 2, color));
+            boolean head = settings.on(Settings.SHOW_HEADS) && marker.sound().face() != null;
+            if (head || settings.on(Settings.SHOW_ICON)) {
+                picture(canvas, "disc", x - half, y - half, box, box, alpha << 24 | 0x101420);
+                picture(canvas, "rim", x - half, y - half, box, box, color);
+                if (head) {
+                    Faces.draw(canvas, marker.sound().face(), x - half + 2, y - half + 2, box - 4);
+                } else {
+                    int icon = Math.round(box * 0.6F);
+                    picture(canvas, "icon/" + marker.sound().kind().key(), x - icon / 2, y - icon / 2, icon, icon,
+                            color);
+                }
             }
             if (settings.on(Settings.SHOW_HEIGHT) && marker.height() != 0) {
                 // a small triangle pointing up or down, right of the icon

@@ -31,6 +31,7 @@
   "gui.barelyheard.show.distance": "Fade by distance",
   "gui.barelyheard.show.duration": "Duration (ticks)",
   "gui.barelyheard.show.enabled": "Visualizer",
+  "gui.barelyheard.show.heads": "Mob heads",
   "gui.barelyheard.show.height": "Height",
   "gui.barelyheard.show.icon": "Icons",
   "gui.barelyheard.show.markers": "Most markers",
