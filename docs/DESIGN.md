@@ -36,8 +36,8 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 - Redstone control and a range outline toggle.
 - Look: a padded acoustic block, dark foam panels with a trim color per tier.
 - Recipes: tier 1 is wool around a note block; tiers 2-5 surround the previous tier with iron, gold, diamond, netherite.
-- The server tracks placed mufflers and sends nearby ones to each player, so range does not depend on loaded chunks on the client.
-  Sounds already playing change volume on entering or leaving.
+- The client reads the mufflers in its loaded chunks, so the mod sends no packets of its own; tier V needs a render distance
+  of at least 5 chunks to reach its full range. Sounds already playing change volume on entering or leaving.
 - No client-side zones on servers without the mod.
 
 ## 4. Visualizer
