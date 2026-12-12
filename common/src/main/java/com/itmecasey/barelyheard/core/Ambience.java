@@ -26,7 +26,8 @@ public final class Ambience {
     public static final List<String> PLACES = List.of("plains", "forest", "dark_forest", "pale_garden", "jungle",
             "swamp", "taiga", "snowy", "mountains", "desert", "savanna", "beach", "ocean", "river", "cherry",
             "mushroom", "caves", "lush_caves", "dripstone_caves", "deep_dark", "nether_wastes", "soul_sand_valley",
-            "crimson_forest", "warped_forest", "basalt_deltas", "end");
+            "crimson_forest", "warped_forest", "basalt_deltas", "end", "undergarden", "crystal_caves", "lush_end",
+            "sky_islands", "corrupted", "enchanted", "volcanic", "wasteland");
 
     /** Every block sound, in the order the settings list them. */
     public static final List<String> BLOCKS = List.of("torch", "soul_torch", "lantern", "candle", "campfire",
@@ -56,7 +57,15 @@ public final class Ambience {
             Map.entry("cherry", calls("wind_chime", Time.ANY)),
             Map.entry("mushroom", calls("drip", Time.ANY)),
             Map.entry("caves", calls("rocks_shift", Time.ANY, "bats", Time.ANY)),
-            Map.entry("deep_dark", calls("heartbeat", Time.ANY)));
+            Map.entry("deep_dark", calls("heartbeat", Time.ANY)),
+            Map.entry("undergarden", calls("undergarden_groan", Time.ANY)),
+            Map.entry("crystal_caves", calls("crystal_chime", Time.ANY)),
+            Map.entry("lush_end", calls("end_chirp", Time.ANY)),
+            Map.entry("sky_islands", calls("sky_gust", Time.ANY)),
+            Map.entry("corrupted", calls("skitter", Time.ANY)),
+            Map.entry("enchanted", calls("bell_shimmer", Time.ANY)),
+            Map.entry("volcanic", calls("lava_burst", Time.ANY)),
+            Map.entry("wasteland", calls("rubble_gust", Time.ANY)));
 
     private Ambience() {
     }
@@ -83,7 +92,8 @@ public final class Ambience {
 
     /** The groups that are heard as themselves however deep you are. */
     private static final List<String> OWN = List.of("caves", "deep_dark", "lush_caves", "dripstone_caves",
-            "nether_wastes", "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas", "end");
+            "nether_wastes", "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas", "end",
+            "undergarden", "crystal_caves", "lush_end");
 
     private static Map<String, String> modded() {
         Map<String, String> map = new HashMap<>();
@@ -119,7 +129,8 @@ public final class Ambience {
         if (listed == null && (name.equals("the_end") || name.startsWith("end_") || name.equals("small_end_islands"))) {
             listed = "end";
         }
-        if (listed != null && OWN.contains(listed)) {
+        boolean elsewhere = dimension.equals("minecraft:the_nether") || dimension.equals("minecraft:the_end");
+        if (listed != null && (elsewhere || OWN.contains(listed))) {
             return listed;
         }
         if (dimension.equals("minecraft:the_nether")) {
@@ -195,7 +206,7 @@ public final class Ambience {
     public static boolean underCover(String place) {
         return place != null && (place.endsWith("caves") || place.equals("deep_dark") || place.startsWith("nether")
                 || place.equals("soul_sand_valley") || place.endsWith("_forest") && !place.equals("dark_forest")
-                || place.equals("basalt_deltas"));
+                || place.equals("basalt_deltas") || place.equals("undergarden"));
     }
 
     /** The sound that runs all the time in a group. */

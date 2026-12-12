@@ -68,7 +68,9 @@ opened from the Effects screen. Biomes and blocks have their own checkbox, volum
 
 - Biomes: a loop for the biome, by day and night where it differs, faded at borders; one-off calls from random directions, never
   while it rains; quieter indoors, under water and in rain. Modded biomes from the mods in BIOME_MATRIX.md are listed by id in assets/barelyheard/biomes.txt; others match by
-  the words in their names, and the Nether and the End only ever play their own sounds.
+  the words in their names, and the Nether and the End only ever play their own sounds. Eight
+  extra sets (Undergarden, crystal caves, lush End, sky islands, corrupted, enchanted, volcanic, wasteland) cover modded
+  biomes nothing vanilla fits.
 - Blocks: loops from the nearest blocks within 8, quieter through walls; storm rattles on doors, gates and panes; wind on chains,
   signs, banners and leaves in rain; rain on the roof by its material.
 - Vanilla furnace, blast furnace, smoker and campfire crackles are replaced while ours are on.

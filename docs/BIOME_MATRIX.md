@@ -2,7 +2,7 @@
 
 Biome lists from each mod's source repository (default branch, so a list can differ a little between versions); versions from CurseForge, 2026-12-12. N NeoForge, F Forge, Fa Fabric.
 
-**OK** plays the right set today. **Remap** has a set that fits but today plays nothing or the wrong one. **New** needs its own sounds.
+**OK** plays the right set today. **Remap** has a set that fits but today plays nothing or the wrong one. **New** has a set of its own, added 2026-12-12.
 
 ## Totals
 

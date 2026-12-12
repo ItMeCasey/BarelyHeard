@@ -157,7 +157,7 @@ class CoreTest {
         assertEquals("lush_caves", Ambience.place("minecraft:lush_caves", true, "minecraft:overworld"));
         assertEquals("plains_night", Ambience.bed("plains", true));
         assertEquals(java.util.List.of("caves", "lush_caves", "dripstone_caves", "deep_dark", "nether_wastes",
-                "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas"),
+                "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas", "undergarden", "crystal_caves"),
                 Ambience.PLACES.stream().filter(Ambience::underCover).toList());
         assertEquals("beach", Ambience.bed("beach", true));
         assertEquals(java.util.List.of("trunk_creak"), Ambience.calls("forest", false).stream()
@@ -173,6 +173,10 @@ class CoreTest {
         assertEquals("caves", Ambience.place("terralith:brushland", true, "minecraft:overworld"));
         assertEquals(java.util.List.of(), Ambience.moddedBiomes().values().stream()
                 .filter(place -> !Ambience.PLACES.contains(place)).toList());
+        assertEquals("undergarden", Ambience.place("undergarden:depths", true, "undergarden:undergarden"));
+        assertEquals("volcanic", Ambience.place("biomesoplenty:erupting_inferno", false, "minecraft:the_nether"));
+        assertEquals("corrupted", Ambience.place("biomesoplenty:ominous_woods", false, "minecraft:overworld"));
+        assertEquals("caves", Ambience.place("biomesoplenty:ominous_woods", true, "minecraft:overworld"));
         // every name the code can play has a sound file and can be listed
         for (String place : Ambience.PLACES) {
             for (boolean night : new boolean[] {false, true}) {

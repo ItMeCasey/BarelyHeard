@@ -357,7 +357,7 @@ EN["gui.barelyheard.biomes"] = "Biomes"
 EN["gui.barelyheard.block_sounds"] = "Blocks"
 for key in ("plains forest dark_forest pale_garden jungle swamp taiga snowy mountains desert savanna beach ocean river "
             "cherry mushroom caves lush_caves dripstone_caves deep_dark nether_wastes soul_sand_valley crimson_forest "
-            "warped_forest basalt_deltas end").split():
+            "warped_forest basalt_deltas end " + "undergarden crystal_caves lush_end sky_islands corrupted enchanted volcanic wasteland").split():
     EN[f"gui.barelyheard.ambient.{key}"] = key.replace("_", " ").capitalize()
 for key in ("torch soul_torch lantern candle campfire soul_campfire furnace blast_furnace smoker magma lava "
             "door_rattle trapdoor_rattle gate_rattle pane_rattle chain sign_squeak rain_wood rain_stone rain_glass "

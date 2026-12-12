@@ -303,6 +303,70 @@
    }
   ]
  },
+ "undergarden": {
+  "sounds": [
+   {
+    "name": "barelyheard:undergarden",
+    "stream": true
+   }
+  ]
+ },
+ "crystal_caves": {
+  "sounds": [
+   {
+    "name": "barelyheard:crystal_caves",
+    "stream": true
+   }
+  ]
+ },
+ "lush_end": {
+  "sounds": [
+   {
+    "name": "barelyheard:lush_end",
+    "stream": true
+   }
+  ]
+ },
+ "sky_islands": {
+  "sounds": [
+   {
+    "name": "barelyheard:sky_islands",
+    "stream": true
+   }
+  ]
+ },
+ "corrupted": {
+  "sounds": [
+   {
+    "name": "barelyheard:corrupted",
+    "stream": true
+   }
+  ]
+ },
+ "enchanted": {
+  "sounds": [
+   {
+    "name": "barelyheard:enchanted",
+    "stream": true
+   }
+  ]
+ },
+ "volcanic": {
+  "sounds": [
+   {
+    "name": "barelyheard:volcanic",
+    "stream": true
+   }
+  ]
+ },
+ "wasteland": {
+  "sounds": [
+   {
+    "name": "barelyheard:wasteland",
+    "stream": true
+   }
+  ]
+ },
  "lark": {
   "sounds": [
    {
@@ -539,6 +603,70 @@
   "sounds": [
    {
     "name": "barelyheard:trunk_creak",
+    "stream": false
+   }
+  ]
+ },
+ "undergarden_groan": {
+  "sounds": [
+   {
+    "name": "barelyheard:undergarden_groan",
+    "stream": false
+   }
+  ]
+ },
+ "crystal_chime": {
+  "sounds": [
+   {
+    "name": "barelyheard:crystal_chime",
+    "stream": false
+   }
+  ]
+ },
+ "end_chirp": {
+  "sounds": [
+   {
+    "name": "barelyheard:end_chirp",
+    "stream": false
+   }
+  ]
+ },
+ "sky_gust": {
+  "sounds": [
+   {
+    "name": "barelyheard:sky_gust",
+    "stream": false
+   }
+  ]
+ },
+ "skitter": {
+  "sounds": [
+   {
+    "name": "barelyheard:skitter",
+    "stream": false
+   }
+  ]
+ },
+ "bell_shimmer": {
+  "sounds": [
+   {
+    "name": "barelyheard:bell_shimmer",
+    "stream": false
+   }
+  ]
+ },
+ "lava_burst": {
+  "sounds": [
+   {
+    "name": "barelyheard:lava_burst",
+    "stream": false
+   }
+  ]
+ },
+ "rubble_gust": {
+  "sounds": [
+   {
+    "name": "barelyheard:rubble_gust",
     "stream": false
    }
   ]
