@@ -39,7 +39,6 @@ final class BarelyHeardClient {
 
         bus.addListener((RegisterMenuScreensEvent event) -> event.register(Content.menu.get(), MufflerScreen::new));
         bus.addListener((RegisterKeyMappingsEvent event) -> {
-            event.registerCategory(Mc.KEYS);
             Heard.openKey = Mc.key("key.barelyheard.open", 'K');
             Heard.muteKey = Mc.key("key.barelyheard.mute_last");
             Heard.toggleKey = Mc.key("key.barelyheard.visualizer");

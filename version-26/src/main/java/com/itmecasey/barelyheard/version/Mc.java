@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 
 /** The client calls whose names differ between Minecraft versions. */
 public final class Mc {
-    public static final KeyMapping.Category KEYS = new KeyMapping.Category(
+    public static final KeyMapping.Category KEYS = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("barelyheard", "keys"));
 
     public interface OnSound {
@@ -92,7 +92,7 @@ public final class Mc {
     }
 
     public static void open(Screen screen) {
-        Minecraft.getInstance().gui.setScreen(screen);
+        Screens.open(screen);
     }
 
     public static void openPlacement(Screen parent) {

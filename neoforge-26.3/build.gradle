@@ -22,8 +22,10 @@ sourceSets {
         if (project.hasProperty('showcaseRecord')) {
             java.srcDir 'recorder'
         }
-        java.srcDirs '../common/src/main/java', '../mc/src/main/java', '../version-26/src/main/java'
-        resources.srcDirs '../common/src/main/resources', '../version-26/src/main/resources', '../data-packs/data-26'
+        java.srcDirs '../common/src/main/java', '../mc/src/main/java', '../version-26/src/main/java',
+                "../version-${minecraft_version}/src/main/java", '../neoforge/src/main/java'
+        resources.srcDirs '../common/src/main/resources', '../version-26/src/main/resources', '../data-packs/data-26',
+                "../version-${minecraft_version}/src/main/resources"
     }
 }
 
@@ -72,7 +74,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     ]
     inputs.properties replaceProperties
     expand replaceProperties
-    from 'src/main/templates'
+    from '../neoforge/src/main/templates'
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
