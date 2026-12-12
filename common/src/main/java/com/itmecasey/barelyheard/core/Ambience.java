@@ -140,6 +140,13 @@ public final class Ambience {
         return has(name, "plains", "meadow", "field", "prairie") ? "plains" : null;
     }
 
+    /** Whether a group belongs under a roof or in the Nether, so having no sky over you does not muffle it. */
+    public static boolean underCover(String place) {
+        return place != null && (place.endsWith("caves") || place.equals("deep_dark") || place.startsWith("nether")
+                || place.equals("soul_sand_valley") || place.endsWith("_forest") && !place.equals("dark_forest")
+                || place.equals("basalt_deltas"));
+    }
+
     /** The sound that runs all the time in a group. */
     public static String bed(String place, boolean night) {
         return DAY_AND_NIGHT.contains(place) ? place + (night ? "_night" : "_day") : place;

@@ -156,6 +156,9 @@ class CoreTest {
         assertEquals("caves", Ambience.place("minecraft:plains", true));
         assertEquals("lush_caves", Ambience.place("minecraft:lush_caves", true));
         assertEquals("plains_night", Ambience.bed("plains", true));
+        assertEquals(java.util.List.of("caves", "lush_caves", "dripstone_caves", "deep_dark", "nether_wastes",
+                "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas"),
+                Ambience.PLACES.stream().filter(Ambience::underCover).toList());
         assertEquals("beach", Ambience.bed("beach", true));
         assertEquals(java.util.List.of("trunk_creak"), Ambience.calls("forest", false).stream()
                 .filter(call -> !call.equals("woodpecker")).toList());

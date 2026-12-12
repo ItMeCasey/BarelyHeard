@@ -78,7 +78,7 @@ final class Ambient {
         boolean night = Mc.isNight(world);
         String bed = place == null ? null : Ambience.bed(place, night);
         float level = volume(Settings.AMBIENT_VOLUME);
-        if (!"caves".equals(place)) {
+        if (!Ambience.underCover(place)) {
             // indoors the outside is heard faintly, and rain covers most of the wildlife
             level *= sky ? 1.0F : 0.35F;
             level *= 1.0F - 0.5F * world.getRainLevel(1.0F);
