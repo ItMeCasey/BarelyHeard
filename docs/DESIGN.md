@@ -17,10 +17,12 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 
 ## 2. Volume control
 
-- 0-100% sliders for a single sound id (any mod's), and for groups: a whole mod, or a family such as all villager sounds.
+- 0-200% sliders for a single sound id (any mod's), and for groups: a whole mod, or a family such as all villager sounds.
 - Search, and a heard-recently list so a sound can be muted without knowing its name.
-- When a sound, its family and its mod all have sliders, the lowest one wins; vanilla category sliders still apply.
-- No profiles.
+- When a sound, its family and its mod all have sliders, the lowest of the set ones wins; vanilla category sliders still apply.
+- Above 100% only makes a difference for sounds that play below full volume.
+- One global set of settings. No profiles, no per-server overrides.
+- Opened by a keybind or a button on Music & Sounds; a mute-last-sound key (undo from the recent list).
 
 ## 3. Muffler Blocks
 
@@ -29,9 +31,10 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 | Radius (blocks) | 4 | 8 | 16 | 32 | 64 |
 
 - Applies while the **listener** is inside the radius (a cube extending that many blocks each way from the block), to everything heard, music included, menu clicks excluded.
-- One volume slider per block, silent to 100% on every tier. Anyone who can open the block can change it.
+- One volume slider per block, silent to 100% on every tier, 25% when placed. Anyone who can open the block can change it.
 - Overlapping mufflers do not stack: the quietest wins, then the player's own sliders multiply on top.
 - Redstone control and a range outline toggle.
+- Look: a padded acoustic block, dark foam panels with a trim color per tier.
 - Recipes: tier 1 is wool around a note block; tiers 2-5 surround the previous tier with iron, gold, diamond, netherite.
 - The server tracks placed mufflers and sends nearby ones to each player, so range does not depend on loaded chunks on the client.
   Sounds already playing change volume on entering or leaving.
@@ -46,6 +49,9 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
   per-sound always show, never show or recolor; minimum volume and maximum range.
 - Sounds silenced by the player or a muffler still show by default; a setting hides them.
 - Music and interface sounds have no direction and get no marker.
+- Off on first install, with a toggle key.
+- Same type from the same direction merges into one marker with a count; adjustable maximum, nearest first.
+- The player's own sounds are hidden by default.
 - Original icons.
 
 ## 5. Compatibility
