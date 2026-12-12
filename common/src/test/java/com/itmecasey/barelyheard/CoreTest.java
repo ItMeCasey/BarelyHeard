@@ -84,6 +84,21 @@ class CoreTest {
         assertEquals(0, radar.markers(100, 40, 0, 0, 0, 0, 8).size());
     }
 
+    @Test
+    void aMovingCreatureKeepsOneMarker() {
+        Radar radar = new Radar();
+        Object chicken = new Object();
+        for (int step = 0; step < 6; step++) {
+            radar.add(new Radar.Heard(SoundKind.FOOTSTEPS, "a:step", null, 10 - step * 4, 0, 5, step, 0, false,
+                    "a:chicken", chicken));
+        }
+        radar.add(new Radar.Heard(SoundKind.FRIENDLY, "a:cluck", null, -14, 0, 5, 6, 0, false, "a:chicken", chicken));
+        List<Radar.Marker> markers = radar.markers(7, 40, 0, 0, 0, 0, 8);
+        assertEquals(1, markers.size());
+        assertEquals(1, markers.get(0).count());
+        assertEquals("a:cluck", markers.get(0).sound().id());
+    }
+
     private static Radar.Heard sound(double x, double z, long time) {
         return new Radar.Heard(SoundKind.HOSTILE, "a:b", null, x, 0, z, time, 0, false, "", null);
     }

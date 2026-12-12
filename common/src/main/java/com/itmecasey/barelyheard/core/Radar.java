@@ -8,7 +8,7 @@ import java.util.List;
 
 /** The sounds heard lately, and how they are grouped into markers around the crosshair. */
 public final class Radar {
-    /** Sounds within this angle of each other and of the same kind share a marker. */
+    /** Sounds within this angle of each other and of the same kind share a marker; one creature always does. */
     private static final double MERGE_DEGREES = 20;
     private static final int KEPT = 256;
 
@@ -66,8 +66,12 @@ public final class Radar {
             for (int i = 0; i < all.size() && !merged; i++) {
                 Marker marker = all.get(i);
                 double apart = Math.abs(marker.bearing() - bearing);
-                if (marker.sound().kind() == sound.kind() && marker.sound().faceName().equals(sound.faceName())
-                        && marker.height() == height
+                // one creature has one marker, however far it has moved since its older sounds
+                boolean same = sound.face() != null && marker.sound().face() == sound.face();
+                if (same) {
+                    merged = true;
+                } else if (marker.sound().kind() == sound.kind()
+                        && marker.sound().faceName().equals(sound.faceName()) && marker.height() == height
                         && Math.min(apart, 360 - apart) <= MERGE_DEGREES) {
                     all.set(i, new Marker(marker.sound(), marker.bearing(), Math.min(marker.distance(), distance),
                             height, marker.count() + 1, marker.age()));

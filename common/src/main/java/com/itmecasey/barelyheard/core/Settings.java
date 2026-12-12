@@ -34,6 +34,7 @@ public final class Settings {
     public static final String OFFSET_X = number("visualizer.offsetX", 0, -4000, 4000);
     public static final String OFFSET_Y = number("visualizer.offsetY", 0, -4000, 4000);
     public static final String RADIUS = number("visualizer.radius", 60, 20, 200);
+    public static final String THICKNESS = number("visualizer.thickness", 4, 1, 10);
     public static final String SCALE = number("visualizer.scale", 100, 50, 300);
     public static final String OPACITY = number("visualizer.opacity", 90, 10, 100);
     public static final String DURATION = number("visualizer.duration", 40, 5, 200);

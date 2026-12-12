@@ -17,7 +17,7 @@ TRIM[1] = (176, 122, 72)
 EN = {
     "gui.barelyheard.title": "Barely Heard", "gui.barelyheard.visualizer": "Visualizer",
     "gui.barelyheard.volume": "Volume", "gui.barelyheard.reset": "Reset", "gui.barelyheard.scope": "Scope",
-    "gui.barelyheard.range": "Show range", "gui.barelyheard.radius": "Radius: %s", "gui.barelyheard.place": "Position",
+    "gui.barelyheard.range": "Show range", "gui.barelyheard.mute": "Mute", "gui.barelyheard.unmute": "Unmute", "gui.barelyheard.radius": "Radius: %s", "gui.barelyheard.place": "Position",
     "gui.barelyheard.color": "Color", "gui.barelyheard.show": "Show", "gui.barelyheard.muted": "Muted: %s",
     "gui.barelyheard.tab.recent": "Recent", "gui.barelyheard.tab.sounds": "Sounds",
     "gui.barelyheard.tab.groups": "Groups", "gui.barelyheard.tab.mods": "Mods",
@@ -30,7 +30,7 @@ EN = {
     "gui.barelyheard.show.height": "Height", "gui.barelyheard.show.name": "Names",
     "gui.barelyheard.show.heads": "Mob heads",
     "gui.barelyheard.show.silenced": "Silenced sounds", "gui.barelyheard.show.own": "Own sounds",
-    "gui.barelyheard.show.radius": "Ring size", "gui.barelyheard.show.scale": "Icon size",
+    "gui.barelyheard.show.radius": "Ring size", "gui.barelyheard.show.thickness": "Arc thickness", "gui.barelyheard.show.scale": "Icon size",
     "gui.barelyheard.show.opacity": "Opacity", "gui.barelyheard.show.duration": "Duration (ticks)",
     "gui.barelyheard.show.markers": "Most markers", "gui.barelyheard.show.minvolume": "Min volume",
     "gui.barelyheard.show.maxrange": "Max range",
@@ -145,20 +145,20 @@ def fade(edge0, edge1, x):
     return t * t * (3 - 2 * t)
 
 
-def arc():
-    """A thick arc, bright in the middle, fading along its ends and glowing inward. 8 texels to a GUI pixel."""
-    image = Image.new("RGBA", (256, 96), (255, 255, 255, 0))
-    radius, top = 480.0, 40.0
-    for y in range(96):
+def arc(thickness):
+    """An arc this many GUI pixels thick, fading along its ends and glowing inward. 8 texels to a GUI pixel."""
+    image = Image.new("RGBA", (256, 128), (255, 255, 255, 0))
+    radius, top, half = 480.0, 48.0, thickness * 4
+    for y in range(128):
         for x in range(256):
             dx, dy = x + 0.5 - 128, y + 0.5 - (top + radius)
             off = math.hypot(dx, dy) - radius
             angle = abs(math.degrees(math.atan2(dx, -dy)))
-            core = 1 - fade(14, 20, abs(off))
-            glow = 0.45 * (1 - fade(0, 44, -off)) if off < 0 else 0
+            core = 1 - fade(half - 3, half + 3, abs(off))
+            glow = 0.45 * (1 - fade(0, half + 28, -off)) if off < 0 else 0
             alpha = max(core, glow) * (1 - fade(5, 13.5, angle))
             image.putpixel((x, y), (255, 255, 255, round(alpha * 255)))
-    smooth(image, "arc")
+    smooth(image, f"arc/{thickness}")
 
 
 def badge():
@@ -178,7 +178,8 @@ def badge():
 for name in KINDS:
     icon(name)
     EN[f"gui.barelyheard.kind.{name}"] = name.capitalize()
-arc()
+for thickness in range(1, 11):
+    arc(thickness)
 badge()
 
 for tier, trim in TRIM.items():

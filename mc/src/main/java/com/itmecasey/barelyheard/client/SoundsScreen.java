@@ -10,8 +10,10 @@ import com.itmecasey.barelycore.api.theme.Theme.Color;
 import com.itmecasey.barelyheard.core.Volumes;
 import com.itmecasey.barelyheard.version.Mc;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TreeSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -28,6 +30,9 @@ public class SoundsScreen extends CoreScreen {
     /** On the recent tab, which of the chosen sound's three sliders is being set. */
     private Volumes.Scope recentScope = Volumes.Scope.SOUND;
     private List<String> names = List.of();
+    /** What a muted slider was at before the Mute button, so Unmute can put it back. */
+    private final Map<String, Integer> beforeMute = new HashMap<>();
+    private TextButton mute;
 
     public SoundsScreen() {
         super(Component.translatable("gui.barelyheard.title"), WIDTH, 216);
@@ -103,7 +108,7 @@ public class SoundsScreen extends CoreScreen {
         addRenderableWidget(new ScrollList(left, top + 32, WIDTH - 16, 110, this::entries, () -> selected,
                 index -> selected = index));
         int controls = top + 160;
-        addRenderableWidget(new ValueSlider(left, controls, 150, 0, Volumes.MAX, () -> {
+        addRenderableWidget(new ValueSlider(left, controls, 120, 0, Volumes.MAX, () -> {
             String name = chosen();
             Integer value = name == null ? null : Volumes.get(Heard.SETTINGS, scope(), name);
             return value == null ? Volumes.NORMAL : value;
@@ -112,18 +117,47 @@ public class SoundsScreen extends CoreScreen {
                 Volumes.set(Heard.SETTINGS, scope(), chosen(), value);
             }
         }, Component.translatable("gui.barelyheard.volume")));
-        addRenderableWidget(new TextButton(left + 154, controls, 40,
+        mute = addRenderableWidget(new TextButton(left + 123, controls, 42,
+                Component.translatable("gui.barelyheard.mute"), this::toggleMute));
+        addRenderableWidget(new TextButton(left + 168, controls, 36,
                 Component.translatable("gui.barelyheard.reset"), () -> {
             if (chosen() != null) {
                 Volumes.set(Heard.SETTINGS, scope(), chosen(), null);
             }
         }));
-        addRenderableWidget(new TextButton(left + 197, controls, WIDTH - 16 - 197,
+        addRenderableWidget(new TextButton(left + 207, controls, WIDTH - 16 - 207,
                 Component.translatable("gui.barelyheard.scope"), () -> {
             if (tab == 0) {
                 recentScope = Volumes.Scope.values()[(recentScope.ordinal() + 1) % 3];
             }
         }));
+    }
+
+    private boolean muted() {
+        String name = chosen();
+        return name != null && Integer.valueOf(0).equals(Volumes.get(Heard.SETTINGS, scope(), name));
+    }
+
+    private void toggleMute() {
+        String name = chosen();
+        if (name == null) {
+            return;
+        }
+        String key = scope() + " " + name;
+        if (muted()) {
+            Volumes.set(Heard.SETTINGS, scope(), name, beforeMute.remove(key));
+        } else {
+            Integer before = Volumes.get(Heard.SETTINGS, scope(), name);
+            if (before != null) {
+                beforeMute.put(key, before);
+            }
+            Volumes.set(Heard.SETTINGS, scope(), name, 0);
+        }
+    }
+
+    @Override
+    protected void updateWidgets() {
+        mute.setMessage(Component.translatable(muted() ? "gui.barelyheard.unmute" : "gui.barelyheard.mute"));
     }
 
     @Override

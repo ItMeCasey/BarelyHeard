@@ -28,7 +28,7 @@ public class VisualizerScreen extends CoreScreen {
     private static final String[] TOGGLES = {Settings.ENABLED, Settings.SHOW_ICON, Settings.SHOW_DISTANCE,
             Settings.SHOW_METERS, Settings.SHOW_HEIGHT, Settings.SHOW_HEADS, Settings.SHOW_NAME, Settings.SHOW_SILENCED,
             Settings.SHOW_OWN};
-    private static final String[] SLIDERS = {Settings.RADIUS, Settings.SCALE, Settings.OPACITY, Settings.DURATION,
+    private static final String[] SLIDERS = {Settings.RADIUS, Settings.THICKNESS, Settings.SCALE, Settings.OPACITY, Settings.DURATION,
             Settings.MARKERS, Settings.MIN_VOLUME, Settings.MAX_RANGE};
 
     private final Screen parent;
@@ -38,7 +38,7 @@ public class VisualizerScreen extends CoreScreen {
     private List<String> sounds = List.of();
 
     public VisualizerScreen(Screen parent) {
-        super(Component.translatable("gui.barelyheard.visualizer"), WIDTH, 216);
+        super(Component.translatable("gui.barelyheard.visualizer"), WIDTH, 232);
         this.parent = parent;
     }
 

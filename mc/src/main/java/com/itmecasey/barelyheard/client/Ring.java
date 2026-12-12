@@ -31,6 +31,7 @@ public final class Ring {
         int centerX = screenWidth / 2 + settings.number(Settings.OFFSET_X);
         int centerY = screenHeight / 2 + settings.number(Settings.OFFSET_Y);
         int radius = settings.number(Settings.RADIUS);
+        int thickness = settings.number(Settings.THICKNESS);
         float scale = settings.number(Settings.SCALE) / 100.0F;
         for (Radar.Marker marker : markers) {
             double fade = marker.age() < 0.6 ? 1 : Math.max(0, (1 - marker.age()) / 0.4);
@@ -43,11 +44,11 @@ public final class Ring {
             int color = alpha << 24 | marker.sound().color() & 0xFFFFFF;
             double angle = Math.toRadians(marker.bearing());
             Mc.turned(canvas, centerX, centerY, (float) angle, radius / 60.0F,
-                    () -> picture(canvas, "arc", -16, -65, 32, 12, color));
+                    () -> picture(canvas, "arc/" + thickness, -16, -66, 32, 16, color));
             float size = (float) (scale * (0.75 + 0.25 * near));
             int box = Math.round(18 * size);
             int half = box / 2;
-            double out = radius + 6 + half;
+            double out = radius + 4 + thickness / 2.0 + half;
             int x = centerX + (int) Math.round(Math.sin(angle) * out);
             int y = centerY - (int) Math.round(Math.cos(angle) * out);
             boolean head = settings.on(Settings.SHOW_HEADS) && marker.sound().face() != null;
