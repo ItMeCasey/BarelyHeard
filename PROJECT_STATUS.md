@@ -2,7 +2,7 @@
 <!-- status-format: 1 -->
 Updated: 2026-12-12
 Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; all three features built on NeoForge 26.3 for testing before porting.
-Spend: ElevenLabs sound effects (about 2,500 credits)
+Spend: ElevenLabs sound effects (about 2,700 credits)
 
 ## Design
 - [x] Design questions answered (w:2)
@@ -29,7 +29,7 @@ Spend: ElevenLabs sound effects (about 2,500 credits)
 
 ## Changes requested
 - [~] Visualizer: an icon per sound action, read from the sound name, waiting for testing (w:2)
-- [~] Ambient sounds: 68 biome sounds generated, 64 marked good, 4 redone and waiting to be marked (w:2)
+- [x] Ambient sounds: 68 biome sounds generated and marked good (w:2)
 - [ ] Ambient sounds in game: day and night loops, one-off calls, weather mix, indoor muffling, biome fades, own slider, per-biome switches (w:4)
-- [~] Block sounds: 38 generated (fire, storm rattles, workstations, living blocks), waiting to be marked (w:2)
+- [~] Block sounds: 36 generated (fire, storm rattles, workstations, living blocks), 32 marked good, 4 redone and waiting to be marked (w:2)
 - [ ] Block sounds in game: near blocks only, muffled through walls, per-sound switches, replace vanilla furnace and campfire sounds (w:3)
