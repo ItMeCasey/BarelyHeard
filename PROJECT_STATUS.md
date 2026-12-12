@@ -2,7 +2,7 @@
 <!-- status-format: 1 -->
 Updated: 2026-12-12
 Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; all three features built on NeoForge 26.3 for testing before porting.
-Spend: ElevenLabs sound effects (about 5,100 credits)
+Spend: ElevenLabs sound effects (about 1,500 credits)
 
 ## Design
 - [x] Design questions answered (w:2)
