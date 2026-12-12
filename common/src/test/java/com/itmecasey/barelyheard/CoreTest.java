@@ -4,6 +4,7 @@ import com.itmecasey.barelyheard.core.Muffling;
 import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
 import com.itmecasey.barelyheard.core.SoundKind;
+import com.itmecasey.barelyheard.core.Surroundings;
 import com.itmecasey.barelyheard.core.Volumes;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -97,6 +98,22 @@ class CoreTest {
         assertEquals(1, markers.size());
         assertEquals(1, markers.get(0).count());
         assertEquals("a:cluck", markers.get(0).sound().id());
+    }
+
+    @Test
+    void placesAreRecognized() {
+        assertEquals(Surroundings.OPEN, place(false, true, 0.45, 3, 0.0, 70));
+        assertEquals(Surroundings.CAVE, place(false, false, 0.95, 5, 0.9, 20));
+        assertEquals(Surroundings.CAVERN, place(false, false, 0.9, 14, 0.9, 0));
+        assertEquals(Surroundings.ROOM, place(false, false, 1.0, 3, 0.0, 70));
+        assertEquals(Surroundings.MOUNTAINS, place(false, true, 0.4, 4, 0.8, 180));
+        assertEquals(Surroundings.UNDERWATER, place(true, false, 1.0, 3, 0.9, 40));
+    }
+
+    private static Surroundings place(boolean underwater, boolean sky, double enclosed, double distance,
+                                      double natural, int height) {
+        return Surroundings.of(new Surroundings.Probe(false, underwater, false, sky, enclosed, distance, natural, 0, 0,
+                false, false, false, false, height));
     }
 
     private static Radar.Heard sound(double x, double z, long time) {

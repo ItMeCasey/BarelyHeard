@@ -1,8 +1,12 @@
 package com.itmecasey.barelyheard.version;
 
 import com.itmecasey.barelycore.api.client.Canvas;
+import com.itmecasey.barelyheard.mixin.ChannelAccessor;
+import com.itmecasey.barelyheard.mixin.SoundEngineAccessor;
+import com.itmecasey.barelyheard.mixin.SoundManagerAccessor;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.List;
+import java.util.function.IntConsumer;
 import java.util.function.BiConsumer;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -10,6 +14,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEventListener;
 import net.minecraft.client.sounds.WeighedSoundEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -58,6 +63,23 @@ public final class Mc {
         for (SoundSource source : SoundSource.values()) {
             Minecraft.getInstance().getSoundManager().refreshCategoryVolume(source);
         }
+    }
+
+    /** Runs on the sound thread: first the one job, then the other for every sound source that is playing. */
+    public static void onSoundThread(Runnable first, IntConsumer source) {
+        var engine = ((SoundManagerAccessor) Minecraft.getInstance().getSoundManager()).barelyheard$engine();
+        ((SoundEngineAccessor) engine).barelyheard$channels().executeOnChannels(channels -> {
+            first.run();
+            channels.forEach(channel -> source.accept(((ChannelAccessor) channel).barelyheard$source()));
+        });
+    }
+
+    public static String dimension(Level level) {
+        return level.dimension().identifier().toString();
+    }
+
+    public static String biome(Level level, BlockPos pos) {
+        return level.getBiome(pos).unwrapKey().map(key -> key.identifier().toString()).orElse("");
     }
 
     public static void open(Screen screen) {

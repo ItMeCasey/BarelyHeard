@@ -12,6 +12,7 @@ Spend: none
 - [~] Per-sound mute and volume control, built on NeoForge 26.3, waiting for testing (w:4)
 - [~] Muffler blocks, five tiers, server self test passes on NeoForge 26.3 (w:4)
 - [~] Sound visualizer with customization, built on NeoForge 26.3, waiting for testing (w:5)
+- [~] Effects tab: reverb and muffling by place, on NeoForge 26.3, waiting for testing (w:3)
 
 ## Compatibility and builds
 - [ ] Fifteen loader and version builds (w:5)

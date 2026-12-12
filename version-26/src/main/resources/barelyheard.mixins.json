@@ -3,7 +3,11 @@
   "package": "com.itmecasey.barelyheard.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ChannelAccessor",
+    "ChannelMixin",
     "HudMixin",
+    "SoundEngineAccessor",
+    "SoundManagerAccessor",
     "SoundEngineMixin"
   ],
   "injectors": {

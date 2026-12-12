@@ -54,13 +54,20 @@ Per-sound volume control, muffler blocks and an on-screen sound visualizer.
 - The player's own sounds are hidden by default.
 - Original icons.
 
-## 5. Compatibility
+## 5. Effects by place
+
+Added by Casey on 2026-12-12. Reverb and muffling that follow where the listener is: room, padded room, hall, cave, cavern,
+deep dark, ravine, mountains, forest, snow, powder snow, Nether, End, underwater, lava. Open air has none. Off on first
+install; one strength slider; each place can be turned off. Music and interface sounds are never changed. Client only, so it
+works on any server.
+
+## 6. Compatibility
 
 - BEI, JEI, REI, EMI (where each has a build): muffler recipes and information pages.
 - SMWTI, and Jade where SMWTI has no build: tier, radius, volume, redstone state.
 - ModJS first: sound events, reading and setting volumes, muffler reads and events. Then the KubeJS bridge; recipes are datapack JSON.
 
-## 6. Settings storage
+## 7. Settings storage
 
 The native config system on Forge and NeoForge. Fabric has none, so the Fabric builds use their own small config file (approved
 exception to the setup guide; no extra dependency).

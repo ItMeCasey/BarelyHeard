@@ -88,17 +88,22 @@ public class SoundsScreen extends CoreScreen {
     protected void initWidgets() {
         int left = panelLeft() + 8;
         int top = panelTop() + 20;
+        int[] widths = {38, 38, 38, 30};
+        int x = left;
         for (int i = 0; i < TABS.length; i++) {
             int index = i;
-            addRenderableWidget(new TextButton(left + i * 51, top, 49,
+            addRenderableWidget(new TextButton(x, top, widths[i],
                     Component.translatable("gui.barelyheard.tab." + TABS[i]), () -> {
                 tab = index;
                 selected = -1;
                 refill();
             }));
+            x += widths[i] + 2;
         }
-        addRenderableWidget(new TextButton(left + 4 * 51, top, WIDTH - 16 - 4 * 51,
+        addRenderableWidget(new TextButton(x, top, 54,
                 Component.translatable("gui.barelyheard.visualizer"), () -> Mc.open(new VisualizerScreen(this))));
+        addRenderableWidget(new TextButton(x + 56, top, left + WIDTH - 16 - x - 56,
+                Component.translatable("gui.barelyheard.effects"), () -> Mc.open(new EffectsScreen(this))));
         addRenderableWidget(new SearchBox(left, top + 16, WIDTH - 16, text -> {
             search = text;
             selected = -1;

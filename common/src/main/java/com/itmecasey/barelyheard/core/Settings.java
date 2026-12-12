@@ -42,6 +42,10 @@ public final class Settings {
     public static final String MIN_VOLUME = number("visualizer.minVolume", 0, 0, 100);
     public static final String MAX_RANGE = number("visualizer.maxRange", 128, 4, 256);
 
+    public static final String EFFECTS = bool("effects.enabled", false);
+    public static final String EFFECT_STRENGTH = number("effects.strength", 100, 0, 100);
+    public static final String EFFECTS_OFF = list("effects.off");
+
     public static final String TYPE_STYLES = list("visualizer.types");
     public static final String SOUND_STYLES = list("visualizer.sounds");
 

@@ -100,6 +100,7 @@ public final class Heard {
             Mc.refreshVolumes();
         }
         keys(minecraft);
+        Place.tick(minecraft, ticks);
         if (minecraft.level != null && ticks % 8 == 0) {
             Outlines.draw(minecraft);
         }
