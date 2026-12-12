@@ -34,7 +34,7 @@ EN = {
     "gui.barelyheard.place.underwater": "Underwater",
     "gui.barelyheard.place.lava": "Lava",
     "gui.barelyheard.place.open": "Open air",
-    "gui.barelyheard.range": "Show range", "gui.barelyheard.mute": "Mute", "gui.barelyheard.unmute": "Unmute", "gui.barelyheard.radius": "Radius: %s", "gui.barelyheard.place": "Position",
+    "gui.barelyheard.changed": "Changed", "gui.barelyheard.range": "Show range", "gui.barelyheard.mute": "Mute", "gui.barelyheard.unmute": "Unmute", "gui.barelyheard.radius": "Radius: %s", "gui.barelyheard.place": "Position",
     "gui.barelyheard.color": "Color", "gui.barelyheard.show": "Show", "gui.barelyheard.muted": "Muted: %s",
     "gui.barelyheard.tab.recent": "Recent", "gui.barelyheard.tab.sounds": "Sounds",
     "gui.barelyheard.tab.groups": "Groups", "gui.barelyheard.tab.mods": "Mods",

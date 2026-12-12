@@ -3,6 +3,7 @@ package com.itmecasey.barelyheard.client;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.SearchBox;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
+import com.itmecasey.barelycore.api.client.widget.CheckBox;
 import com.itmecasey.barelycore.api.client.widget.ScrollList;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.client.widget.ValueSlider;
@@ -26,6 +27,8 @@ public class SoundsScreen extends CoreScreen {
 
     private int tab;
     private String search = "";
+    /** Lists only the sounds, groups or mods whose volume is not the normal one. */
+    private boolean changedOnly;
     private int selected = -1;
     /** On the recent tab, which of the chosen sound's three sliders is being set. */
     private Volumes.Scope recentScope = Volumes.Scope.SOUND;
@@ -56,7 +59,17 @@ public class SoundsScreen extends CoreScreen {
         }
         String wanted = search.toLowerCase(Locale.ROOT);
         names = all.stream().filter(name -> wanted.isEmpty() || name.toLowerCase(Locale.ROOT).contains(wanted)
-                || Heard.name(name).getString().toLowerCase(Locale.ROOT).contains(wanted)).toList();
+                || Heard.name(name).getString().toLowerCase(Locale.ROOT).contains(wanted))
+                .filter(name -> !changedOnly || volume(name) != Volumes.NORMAL).toList();
+    }
+
+    /** What a row of the open tab is set to, counting on the recent tab every slider that touches the sound. */
+    private int volume(String name) {
+        if (tab == 0) {
+            return Volumes.percent(Heard.SETTINGS, name);
+        }
+        Integer value = Volumes.get(Heard.SETTINGS, scope(), name);
+        return value == null ? Volumes.NORMAL : value;
     }
 
     /** The name the selected slider is filed under, or null with nothing selected. */
@@ -70,13 +83,12 @@ public class SoundsScreen extends CoreScreen {
     private List<ScrollList.Entry> entries() {
         List<ScrollList.Entry> rows = new ArrayList<>(names.size());
         for (String name : names) {
-            Integer value = tab == 0 ? Integer.valueOf(Volumes.percent(Heard.SETTINGS, name))
-                    : Volumes.get(Heard.SETTINGS, scope(), name);
+            int value = volume(name);
             String label = name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
             if (tab == 0) {
                 label = Heard.name(name).getString();
             }
-            boolean set = value != null && value != Volumes.NORMAL;
+            boolean set = value != Volumes.NORMAL;
             String text = set ? value + "%  " + label : label;
             rows.add(new ScrollList.Entry(new ItemStack(set ? Items.REDSTONE_TORCH : Items.NOTE_BLOCK),
                     Component.literal(text)));
@@ -104,11 +116,16 @@ public class SoundsScreen extends CoreScreen {
                 Component.translatable("gui.barelyheard.visualizer"), () -> Mc.open(new VisualizerScreen(this))));
         addRenderableWidget(new TextButton(x + 56, top, left + WIDTH - 16 - x - 56,
                 Component.translatable("gui.barelyheard.effects"), () -> Mc.open(new EffectsScreen(this))));
-        addRenderableWidget(new SearchBox(left, top + 16, WIDTH - 16, text -> {
+        addRenderableWidget(new SearchBox(left, top + 16, WIDTH - 90, text -> {
             search = text;
             selected = -1;
             refill();
         }));
+        addRenderableWidget(new CheckBox(left + WIDTH - 86, top + 17, () -> changedOnly, () -> {
+            changedOnly = !changedOnly;
+            selected = -1;
+            refill();
+        }, Component.translatable("gui.barelyheard.changed")));
         refill();
         addRenderableWidget(new ScrollList(left, top + 32, WIDTH - 16, 110, this::entries, () -> selected,
                 index -> selected = index));
@@ -134,6 +151,10 @@ public class SoundsScreen extends CoreScreen {
                 Volumes.reset(Heard.SETTINGS, names.get(selected));
             } else {
                 Volumes.set(Heard.SETTINGS, scope(), chosen(), null);
+            }
+            if (changedOnly) {
+                selected = -1;
+                refill();
             }
         }));
         addRenderableWidget(new TextButton(left + 207, controls, WIDTH - 16 - 207,
