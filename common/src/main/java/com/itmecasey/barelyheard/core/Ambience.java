@@ -1,6 +1,10 @@
 package com.itmecasey.barelyheard.core;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -74,23 +78,70 @@ public final class Ambience {
         return false;
     }
 
-    /**
-     * The group for a biome, or null for one that matches nothing. Goes by the words in the name, so modded biomes are
-     * picked up too. Underground with no sky over you, any biome that is not its own kind of cave sounds like caves.
-     */
-    public static String place(String biome, boolean underground) {
-        String name = biome.substring(biome.indexOf(':') + 1);
-        for (String own : new String[] {"deep_dark", "lush_caves", "dripstone_caves", "nether_wastes",
-                "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas"}) {
-            if (name.equals(own)) {
-                return own;
+    /** Modded biomes by id, from assets/barelyheard/biomes.txt. */
+    private static final Map<String, String> MODDED = modded();
+
+    /** The groups that are heard as themselves however deep you are. */
+    private static final List<String> OWN = List.of("caves", "deep_dark", "lush_caves", "dripstone_caves",
+            "nether_wastes", "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas", "end");
+
+    private static Map<String, String> modded() {
+        Map<String, String> map = new HashMap<>();
+        try (var in = Ambience.class.getResourceAsStream("/assets/barelyheard/biomes.txt")) {
+            for (String line : new String(in.readAllBytes(), StandardCharsets.UTF_8).split("\\R")) {
+                String[] parts = line.trim().split(" ");
+                if (parts.length == 2) {
+                    map.put(parts[0], parts[1]);
+                }
             }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
-        if (name.equals("the_end") || name.startsWith("end_") || name.equals("small_end_islands")) {
+        return Map.copyOf(map);
+    }
+
+    /** The modded biomes that are listed by id. */
+    public static Map<String, String> moddedBiomes() {
+        return MODDED;
+    }
+
+    /**
+     * The group for a biome, or null for one that matches nothing. Listed biomes go by their id and the rest by the
+     * words in their names. Underground with no sky over you, any biome that is not its own kind of place sounds like
+     * caves. The Nether and the End never borrow the sounds of the overworld.
+     */
+    public static String place(String biome, boolean underground, String dimension) {
+        String name = biome.substring(biome.indexOf(':') + 1);
+        String listed = MODDED.get(biome);
+        if (listed == null && OWN.contains(name)) {
+            listed = name;
+        }
+        if (listed == null && (name.equals("the_end") || name.startsWith("end_") || name.equals("small_end_islands"))) {
+            listed = "end";
+        }
+        if (listed != null && OWN.contains(listed)) {
+            return listed;
+        }
+        if (dimension.equals("minecraft:the_nether")) {
+            if (has(name, "crimson", "wart")) {
+                return "crimson_forest";
+            }
+            if (has(name, "warped")) {
+                return "warped_forest";
+            }
+            if (has(name, "soul", "bone")) {
+                return "soul_sand_valley";
+            }
+            return has(name, "basalt", "delta", "volcan") ? "basalt_deltas" : "nether_wastes";
+        }
+        if (dimension.equals("minecraft:the_end")) {
             return "end";
         }
         if (underground) {
             return "caves";
+        }
+        if (listed != null) {
+            return listed;
         }
         if (has(name, "mushroom")) {
             return "mushroom";

@@ -150,11 +150,11 @@ class CoreTest {
 
     @Test
     void biomesAndBlocksPickTheirAmbience() {
-        assertEquals("dark_forest", Ambience.place("minecraft:dark_forest", false));
-        assertEquals("taiga", Ambience.place("minecraft:old_growth_pine_taiga", false));
-        assertEquals("beach", Ambience.place("minecraft:snowy_beach", false));
-        assertEquals("caves", Ambience.place("minecraft:plains", true));
-        assertEquals("lush_caves", Ambience.place("minecraft:lush_caves", true));
+        assertEquals("dark_forest", Ambience.place("minecraft:dark_forest", false, "minecraft:overworld"));
+        assertEquals("taiga", Ambience.place("minecraft:old_growth_pine_taiga", false, "minecraft:overworld"));
+        assertEquals("beach", Ambience.place("minecraft:snowy_beach", false, "minecraft:overworld"));
+        assertEquals("caves", Ambience.place("minecraft:plains", true, "minecraft:overworld"));
+        assertEquals("lush_caves", Ambience.place("minecraft:lush_caves", true, "minecraft:overworld"));
         assertEquals("plains_night", Ambience.bed("plains", true));
         assertEquals(java.util.List.of("caves", "lush_caves", "dripstone_caves", "deep_dark", "nether_wastes",
                 "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas"),
@@ -166,6 +166,13 @@ class CoreTest {
         assertEquals("trapdoor_rattle", Ambience.block("oak_trapdoor", false).sound());
         assertNull(Ambience.block("furnace", false));
         assertNull(Ambience.block("stone", false));
+        assertEquals("warped_forest", Ambience.place("betternether:nether_jungle", false, "minecraft:the_nether"));
+        assertEquals("nether_wastes", Ambience.place("other:swampland", false, "minecraft:the_nether"));
+        assertEquals("end", Ambience.place("other:umbrella_jungle", false, "minecraft:the_end"));
+        assertEquals("savanna", Ambience.place("terralith:brushland", false, "minecraft:overworld"));
+        assertEquals("caves", Ambience.place("terralith:brushland", true, "minecraft:overworld"));
+        assertEquals(java.util.List.of(), Ambience.moddedBiomes().values().stream()
+                .filter(place -> !Ambience.PLACES.contains(place)).toList());
         // every name the code can play has a sound file and can be listed
         for (String place : Ambience.PLACES) {
             for (boolean night : new boolean[] {false, true}) {

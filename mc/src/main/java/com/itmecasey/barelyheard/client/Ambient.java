@@ -71,7 +71,7 @@ final class Ambient {
         Surroundings here = Place.here();
         boolean underground = !sky && at.getY() < world.getSeaLevel()
                 && (here == Surroundings.CAVE || here == Surroundings.CAVERN || here == Surroundings.DEEP_DARK);
-        String place = Heard.SETTINGS.on(Settings.AMBIENT) ? Ambience.place(Mc.biome(world, at), underground) : null;
+        String place = Heard.SETTINGS.on(Settings.AMBIENT) ? Ambience.place(Mc.biome(world, at), underground, Mc.dimension(world)) : null;
         if (place != null && Heard.SETTINGS.map(Settings.AMBIENT_OFF).containsKey(place)) {
             place = null;
         }
