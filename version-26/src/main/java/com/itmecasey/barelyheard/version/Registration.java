@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.function.BiConsumer;
+import java.util.function.Function;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -50,9 +51,10 @@ public final class Registration {
         }
     }
 
-    public static void blockEntities(BiConsumer<Identifier, BlockEntityType<?>> register) {
-        BlockEntityType<MufflerBlockEntity> type = new BlockEntityType<>(MufflerBlockEntity::new,
-                Set.copyOf(MUFFLERS));
+    /** The loader builds the type, since vanilla keeps the constructor to itself. */
+    public static void blockEntities(Function<Set<Block>, BlockEntityType<MufflerBlockEntity>> builder,
+            BiConsumer<Identifier, BlockEntityType<?>> register) {
+        BlockEntityType<MufflerBlockEntity> type = builder.apply(Set.copyOf(MUFFLERS));
         Content.mufflerEntity = () -> type;
         register.accept(id("muffler"), type);
     }

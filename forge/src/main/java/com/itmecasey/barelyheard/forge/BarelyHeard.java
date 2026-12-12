@@ -2,9 +2,11 @@ package com.itmecasey.barelyheard.forge;
 
 import com.itmecasey.barelyheard.Content;
 import com.itmecasey.barelyheard.SelfTest;
+import com.itmecasey.barelyheard.block.MufflerBlockEntity;
 import com.itmecasey.barelyheard.version.Registration;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -33,7 +35,8 @@ public final class BarelyHeard {
     private static void register(RegisterEvent event) {
         event.register(Registries.BLOCK, helper -> Registration.blocks(helper::register));
         event.register(Registries.ITEM, helper -> Registration.items(helper::register));
-        event.register(Registries.BLOCK_ENTITY_TYPE, helper -> Registration.blockEntities(helper::register));
+        event.register(Registries.BLOCK_ENTITY_TYPE, helper -> Registration.blockEntities(
+                blocks -> new BlockEntityType<>(MufflerBlockEntity::new, blocks), helper::register));
         event.register(Registries.MENU, helper -> Registration.menus(helper::register));
     }
 }
