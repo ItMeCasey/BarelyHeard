@@ -1,12 +1,12 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-12
-Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; design in progress.
+Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; design spec written, waiting for approval.
 Spend: none
 
 ## Design
-- [~] Design questions answered (w:2)
-- [ ] Design spec approved (w:2)
+- [x] Design questions answered (w:2)
+- [~] Design spec approved (w:2)
 
 ## Features
 - [ ] Per-sound mute and volume control (w:4)
@@ -18,6 +18,7 @@ Spend: none
 - [ ] BEI, JEI, REI and EMI (w:2)
 - [ ] ModJS (w:3)
 - [ ] KubeJS (w:2)
+- [ ] SMWTI and Jade (w:2)
 
 ## Release
 - [ ] CI build and release workflows (w:2)

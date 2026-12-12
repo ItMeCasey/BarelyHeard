@@ -1,0 +1,60 @@
+# Barely Heard: design
+
+Status: draft, waiting for Casey's approval.
+
+## 1. What it is
+
+Per-sound volume control, muffler blocks and an on-screen sound visualizer.
+
+| | |
+|---|---|
+| Mod id / package | `barelyheard` / `com.itmecasey.barelyheard` |
+| Builds | Fabric, Forge and NeoForge on 1.20.1, 1.21.1, 26.1.2, 26.2, 26.3 (fifteen); 26.4 once BarelyCore has it |
+| Layout | one Gradle build and jar per `<loader>-<mc>`, as in BarelyCore |
+| Requires | Barely Core; Fabric API on Fabric |
+| Side | Volume control and visualizer work client-only on any server; muffler blocks need the mod on the server |
+| License / version | MIT / `YYYY.M.increment` |
+
+## 2. Volume control
+
+- 0-100% sliders for a single sound id (any mod's), and for groups: a whole mod, or a family such as all villager sounds.
+- Search, and a heard-recently list so a sound can be muted without knowing its name.
+- Sound, family and mod sliders multiply; vanilla category sliders still apply.
+- No profiles.
+
+## 3. Muffler Blocks
+
+| Tier | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Radius (blocks) | 4 | 8 | 16 | 32 | 64 |
+
+- Applies while the **listener** is inside the radius (a sphere), to everything heard, music included, menu clicks excluded.
+- One volume slider per block, silent to 100% on every tier. Anyone who can open the block can change it.
+- Overlapping mufflers do not stack: the quietest wins, then the player's own sliders multiply on top.
+- Redstone control and a range outline toggle.
+- Recipes: tier 1 is wool around a note block; tiers 2-5 surround the previous tier with iron, gold, diamond, netherite.
+- The server tracks placed mufflers and sends nearby ones to each player, so range does not depend on loaded chunks on the client.
+  Sounds already playing change volume on entering or leaving.
+- No client-side zones on servers without the mod.
+
+## 4. Visualizer
+
+- One style: a ring around the crosshair with markers pointing toward each sound, fading out.
+- Shows every positioned sound the client plays, walls or not. No server restriction.
+- Each toggleable: type icon and color, distance, height (above or below), sound name.
+- Customization: position, ring radius, icon size, opacity, duration; color and on/off per sound type;
+  per-sound always show, never show or recolor; minimum volume and maximum range.
+- Sounds silenced by the player or a muffler still show by default; a setting hides them.
+- Music and interface sounds have no direction and get no marker.
+- Original icons.
+
+## 5. Compatibility
+
+- BEI, JEI, REI, EMI (where each has a build): muffler recipes and information pages.
+- SMWTI, and Jade where SMWTI has no build: tier, radius, volume, redstone state.
+- ModJS first: sound events, reading and setting volumes, muffler reads and events. Then the KubeJS bridge; recipes are datapack JSON.
+
+## 6. Settings storage
+
+The loader's native config system. Fabric has none, so Forge Config API Port is planned there (availability for all five
+versions not yet checked).
