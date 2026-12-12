@@ -136,6 +136,16 @@ class CoreTest {
         }
     }
 
+    @Test
+    void resetReturnsASoundToNormalUnderALouderGroup() {
+        Settings settings = new Settings();
+        String id = "minecraft:block.grass.step";
+        Volumes.set(settings, Volumes.Scope.FAMILY, Volumes.family(id), 200);
+        Volumes.set(settings, Volumes.Scope.SOUND, id, 100);
+        Volumes.reset(settings, id);
+        assertEquals(Volumes.NORMAL, Volumes.percent(settings, id));
+    }
+
     private static Radar.Heard sound(double x, double z, long time) {
         return new Radar.Heard(SoundKind.HOSTILE, "a:b", null, x, 0, z, time, 0, false, "", null);
     }

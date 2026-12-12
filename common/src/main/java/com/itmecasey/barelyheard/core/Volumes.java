@@ -58,6 +58,13 @@ public final class Volumes {
         settings.put(scope.key, name, percent == null ? null : Integer.toString(Math.max(0, Math.min(MAX, percent))));
     }
 
+    /** Removes every slider that touches the sound, its own, its group's and its mod's, so it plays at normal. */
+    public static void reset(Settings settings, String id) {
+        for (Scope scope : Scope.values()) {
+            set(settings, scope, scope.of(id), null);
+        }
+    }
+
     /** The lowest of the sliders set for the sound, its family and its mod; 100 if none is set. */
     public static int percent(Settings settings, String id) {
         Integer lowest = null;

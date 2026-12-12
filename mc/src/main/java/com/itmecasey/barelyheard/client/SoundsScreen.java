@@ -126,7 +126,13 @@ public class SoundsScreen extends CoreScreen {
                 Component.translatable("gui.barelyheard.mute"), this::toggleMute));
         addRenderableWidget(new TextButton(left + 168, controls, 36,
                 Component.translatable("gui.barelyheard.reset"), () -> {
-            if (chosen() != null) {
+            if (chosen() == null) {
+                return;
+            }
+            // a heard sound goes back to normal outright, or a louder group would take over from the slider removed
+            if (tab == 0) {
+                Volumes.reset(Heard.SETTINGS, names.get(selected));
+            } else {
                 Volumes.set(Heard.SETTINGS, scope(), chosen(), null);
             }
         }));
