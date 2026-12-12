@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMM",
+    "MPM",
+    "MMM"
+  ],
+  "key": {
+    "M": "minecraft:gold_ingot",
+    "P": "barelyheard:muffler_2"
+  },
+  "result": {
+    "id": "barelyheard:muffler_3"
+  }
+}

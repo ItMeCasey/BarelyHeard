@@ -1,17 +1,17 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-12
-Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; design spec written, waiting for approval.
+Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; all three features built on NeoForge 26.3 for testing before porting.
 Spend: none
 
 ## Design
 - [x] Design questions answered (w:2)
-- [~] Design spec approved (w:2)
+- [x] Design spec approved (w:2)
 
 ## Features
-- [ ] Per-sound mute and volume control (w:4)
-- [ ] Muffler blocks, five tiers (w:4)
-- [ ] Sound visualizer with customization (w:5)
+- [~] Per-sound mute and volume control, built on NeoForge 26.3, waiting for testing (w:4)
+- [~] Muffler blocks, five tiers, server self test passes on NeoForge 26.3 (w:4)
+- [~] Sound visualizer with customization, built on NeoForge 26.3, waiting for testing (w:5)
 
 ## Compatibility and builds
 - [ ] Fifteen loader and version builds (w:5)

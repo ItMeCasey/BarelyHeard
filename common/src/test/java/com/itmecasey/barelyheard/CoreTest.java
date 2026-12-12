@@ -1,0 +1,90 @@
+package com.itmecasey.barelyheard;
+
+import com.itmecasey.barelyheard.core.Muffling;
+import com.itmecasey.barelyheard.core.Radar;
+import com.itmecasey.barelyheard.core.Settings;
+import com.itmecasey.barelyheard.core.SoundKind;
+import com.itmecasey.barelyheard.core.Volumes;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+class CoreTest {
+    private static final String VILLAGER = "minecraft:entity.villager.ambient";
+
+    @Test
+    void lowestSetSliderWins() {
+        Settings settings = new Settings();
+        assertEquals(100, Volumes.percent(settings, VILLAGER));
+        Volumes.set(settings, Volumes.Scope.SOUND, VILLAGER, 150);
+        assertEquals(150, Volumes.percent(settings, VILLAGER));
+        Volumes.set(settings, Volumes.Scope.FAMILY, "minecraft:entity.villager", 60);
+        Volumes.set(settings, Volumes.Scope.MOD, "minecraft", 80);
+        assertEquals(60, Volumes.percent(settings, VILLAGER));
+        assertEquals(80, Volumes.percent(settings, "minecraft:block.stone.break"));
+        Volumes.set(settings, Volumes.Scope.FAMILY, "minecraft:entity.villager", null);
+        assertEquals(80, Volumes.percent(settings, VILLAGER));
+    }
+
+    @Test
+    void families() {
+        assertEquals("minecraft:entity.villager", Volumes.family(VILLAGER));
+        assertEquals("mod:hum", Volumes.family("mod:hum.loop"));
+        assertEquals("mod:beep", Volumes.family("mod:beep"));
+    }
+
+    @Test
+    void badConfigValuesFallBack() {
+        Settings settings = new Settings();
+        settings.load(Settings.RADIUS, 9999);
+        settings.load(Settings.ENABLED, "yes");
+        settings.load(Settings.SOUND_VOLUMES, List.of("junk", "a:b=x"));
+        assertEquals(200, settings.number(Settings.RADIUS));
+        assertFalse(settings.on(Settings.ENABLED));
+        assertEquals(100, Volumes.percent(settings, "a:b"));
+    }
+
+    @Test
+    void cubeReach() {
+        assertTrue(Muffling.reaches(1, 4, 4, 4));
+        assertFalse(Muffling.reaches(1, 5, 0, 0));
+        assertEquals(64, Muffling.radius(5));
+        assertTrue(Muffling.active(Muffling.IGNORE, true));
+        assertFalse(Muffling.active(Muffling.NEEDS_SIGNAL, false));
+        assertFalse(Muffling.active(Muffling.NEEDS_NO_SIGNAL, true));
+    }
+
+    @Test
+    void kinds() {
+        assertEquals(SoundKind.FOOTSTEPS, SoundKind.of("minecraft:block.stone.step", "players"));
+        assertEquals(SoundKind.EXPLOSION, SoundKind.of("minecraft:entity.generic.explode", "blocks"));
+        assertEquals(SoundKind.HOSTILE, SoundKind.of("minecraft:entity.zombie.ambient", "HOSTILE"));
+    }
+
+    @Test
+    void bearingsAreClockwiseFromAhead() {
+        assertEquals(0, Radar.bearing(0, 5, 0), 0.001);
+        assertEquals(90, Radar.bearing(-5, 0, 0), 0.001);
+        assertEquals(0, Radar.bearing(5, 0, -90), 0.001);
+    }
+
+    @Test
+    void markersMergeExpireAndCap() {
+        Radar radar = new Radar();
+        radar.add(sound(0, 10, 0));
+        radar.add(sound(0.5, 10, 0));
+        radar.add(sound(-10, 0, 0));
+        List<Radar.Marker> markers = radar.markers(5, 40, 0, 0, 0, 0, 8);
+        assertEquals(2, markers.size());
+        assertEquals(2, markers.stream().mapToInt(Radar.Marker::count).max().orElse(0));
+        assertEquals(1, radar.markers(5, 40, 0, 0, 0, 0, 1).size());
+        assertEquals(0, radar.markers(100, 40, 0, 0, 0, 0, 8).size());
+    }
+
+    private static Radar.Heard sound(double x, double z, long time) {
+        return new Radar.Heard(SoundKind.HOSTILE, "a:b", null, x, 0, z, time, 0, false);
+    }
+}

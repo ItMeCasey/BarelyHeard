@@ -1,6 +1,6 @@
 # Barely Heard: design
 
-Status: draft, waiting for Casey's approval.
+Status: approved by Casey on 2026-12-12.
 
 ## 1. What it is
 

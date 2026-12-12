@@ -1,0 +1,138 @@
+package com.itmecasey.barelyheard.client;
+
+import com.itmecasey.barelycore.api.client.Canvas;
+import com.itmecasey.barelycore.api.client.SearchBox;
+import com.itmecasey.barelycore.api.client.screen.CoreScreen;
+import com.itmecasey.barelycore.api.client.widget.ScrollList;
+import com.itmecasey.barelycore.api.client.widget.TextButton;
+import com.itmecasey.barelycore.api.client.widget.ValueSlider;
+import com.itmecasey.barelycore.api.theme.Theme.Color;
+import com.itmecasey.barelyheard.core.Volumes;
+import com.itmecasey.barelyheard.version.Mc;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.TreeSet;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/** Volume sliders for single sounds, sound families and whole mods. */
+public class SoundsScreen extends CoreScreen {
+    private static final int WIDTH = 270;
+    private static final String[] TABS = {"recent", "sounds", "groups", "mods"};
+
+    private int tab;
+    private String search = "";
+    private int selected = -1;
+    /** On the recent tab, which of the chosen sound's three sliders is being set. */
+    private Volumes.Scope recentScope = Volumes.Scope.SOUND;
+    private List<String> names = List.of();
+
+    public SoundsScreen() {
+        super(Component.translatable("gui.barelyheard.title"), WIDTH, 216);
+    }
+
+    private Volumes.Scope scope() {
+        return switch (tab) {
+            case 1 -> Volumes.Scope.SOUND;
+            case 2 -> Volumes.Scope.FAMILY;
+            case 3 -> Volumes.Scope.MOD;
+            default -> recentScope;
+        };
+    }
+
+    private void refill() {
+        List<String> all = tab == 0 ? Heard.recent() : Mc.allSounds();
+        if (tab >= 2) {
+            TreeSet<String> groups = new TreeSet<>();
+            all.forEach(id -> groups.add(scope().of(id)));
+            all = new ArrayList<>(groups);
+        }
+        String wanted = search.toLowerCase(Locale.ROOT);
+        names = all.stream().filter(name -> wanted.isEmpty() || name.toLowerCase(Locale.ROOT).contains(wanted)
+                || Heard.name(name).getString().toLowerCase(Locale.ROOT).contains(wanted)).toList();
+    }
+
+    /** The name the selected slider is filed under, or null with nothing selected. */
+    private String chosen() {
+        if (selected < 0 || selected >= names.size()) {
+            return null;
+        }
+        return tab == 0 ? recentScope.of(names.get(selected)) : names.get(selected);
+    }
+
+    private List<ScrollList.Entry> entries() {
+        List<ScrollList.Entry> rows = new ArrayList<>(names.size());
+        for (String name : names) {
+            Integer value = tab == 0 ? Integer.valueOf(Volumes.percent(Heard.SETTINGS, name))
+                    : Volumes.get(Heard.SETTINGS, scope(), name);
+            String label = name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
+            if (tab == 0) {
+                label = Heard.name(name).getString();
+            }
+            boolean set = value != null && value != Volumes.NORMAL;
+            String text = set ? value + "%  " + label : label;
+            rows.add(new ScrollList.Entry(new ItemStack(set ? Items.REDSTONE_TORCH : Items.NOTE_BLOCK),
+                    Component.literal(text)));
+        }
+        return rows;
+    }
+
+    @Override
+    protected void initWidgets() {
+        int left = panelLeft() + 8;
+        int top = panelTop() + 20;
+        for (int i = 0; i < TABS.length; i++) {
+            int index = i;
+            addRenderableWidget(new TextButton(left + i * 51, top, 49,
+                    Component.translatable("gui.barelyheard.tab." + TABS[i]), () -> {
+                tab = index;
+                selected = -1;
+                refill();
+            }));
+        }
+        addRenderableWidget(new TextButton(left + 4 * 51, top, WIDTH - 16 - 4 * 51,
+                Component.translatable("gui.barelyheard.visualizer"), () -> Mc.open(new VisualizerScreen(this))));
+        addRenderableWidget(new SearchBox(left, top + 16, WIDTH - 16, text -> {
+            search = text;
+            selected = -1;
+            refill();
+        }));
+        refill();
+        addRenderableWidget(new ScrollList(left, top + 32, WIDTH - 16, 110, this::entries, () -> selected,
+                index -> selected = index));
+        int controls = top + 160;
+        addRenderableWidget(new ValueSlider(left, controls, 150, 0, Volumes.MAX, () -> {
+            String name = chosen();
+            Integer value = name == null ? null : Volumes.get(Heard.SETTINGS, scope(), name);
+            return value == null ? Volumes.NORMAL : value;
+        }, value -> {
+            if (chosen() != null) {
+                Volumes.set(Heard.SETTINGS, scope(), chosen(), value);
+            }
+        }, Component.translatable("gui.barelyheard.volume")));
+        addRenderableWidget(new TextButton(left + 154, controls, 40,
+                Component.translatable("gui.barelyheard.reset"), () -> {
+            if (chosen() != null) {
+                Volumes.set(Heard.SETTINGS, scope(), chosen(), null);
+            }
+        }));
+        addRenderableWidget(new TextButton(left + 197, controls, WIDTH - 16 - 197,
+                Component.translatable("gui.barelyheard.scope"), () -> {
+            if (tab == 0) {
+                recentScope = Volumes.Scope.values()[(recentScope.ordinal() + 1) % 3];
+            }
+        }));
+    }
+
+    @Override
+    protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
+        super.drawBackground(canvas, mouseX, mouseY, partialTick);
+        String name = chosen();
+        if (name != null) {
+            canvas.text(Component.literal(canvas.font().plainSubstrByWidth(name, WIDTH - 16)), panelLeft() + 8,
+                    panelTop() + 168, canvas.color(Color.TEXT_MUTED));
+        }
+    }
+}

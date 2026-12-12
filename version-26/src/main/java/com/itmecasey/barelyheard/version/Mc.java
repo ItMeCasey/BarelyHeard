@@ -1,0 +1,89 @@
+package com.itmecasey.barelyheard.version;
+
+import com.itmecasey.barelycore.api.client.Canvas;
+import com.mojang.blaze3d.platform.InputConstants;
+import java.util.List;
+import java.util.function.BiConsumer;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.SoundEventListener;
+import net.minecraft.client.sounds.WeighedSoundEvents;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+
+/** The client calls whose names differ between Minecraft versions. */
+public final class Mc {
+    public static final KeyMapping.Category KEYS = new KeyMapping.Category(
+            Identifier.fromNamespaceAndPath("barelyheard", "keys"));
+
+    public interface OnSound {
+        void play(SoundInstance sound, WeighedSoundEvents event, float range);
+    }
+
+    private Mc() {
+    }
+
+    public static KeyMapping key(String name) {
+        return new KeyMapping(name, InputConstants.UNKNOWN.getValue(), KEYS);
+    }
+
+    public static KeyMapping key(String name, int code) {
+        return new KeyMapping(name, code, KEYS);
+    }
+
+    public static SoundEventListener listener(OnSound onSound) {
+        return onSound::play;
+    }
+
+    public static String soundId(SoundInstance sound) {
+        return sound.getIdentifier().toString();
+    }
+
+    public static float volume(SoundInstance sound) {
+        return sound.getVolume();
+    }
+
+    public static List<String> allSounds() {
+        return Minecraft.getInstance().getSoundManager().getAvailableSounds().stream().map(Identifier::toString)
+                .sorted().toList();
+    }
+
+    /** Hands the current loudness to everything already playing. */
+    public static void refreshVolumes() {
+        for (SoundSource source : SoundSource.values()) {
+            Minecraft.getInstance().getSoundManager().refreshCategoryVolume(source);
+        }
+    }
+
+    public static void open(Screen screen) {
+        Minecraft.getInstance().gui.setScreen(screen);
+    }
+
+    public static void openPlacement(Screen parent) {
+        open(new PlaceScreen(parent));
+    }
+
+    public static void overlay(Component message) {
+        if (Minecraft.getInstance().player != null) {
+            Minecraft.getInstance().player.sendOverlayMessage(message);
+        }
+    }
+
+    public static void scaled(Canvas canvas, int x, int y, float scale, Runnable draw) {
+        var pose = canvas.raw().pose();
+        pose.pushMatrix();
+        pose.translate(x, y);
+        pose.scale(scale, scale);
+        draw.run();
+        pose.popMatrix();
+    }
+
+    public static void dot(Level level, double x, double y, double z) {
+        level.addParticle(new DustParticleOptions(0x2EC4D6, 1.0F), true, true, x, y, z, 0, 0, 0);
+    }
+}

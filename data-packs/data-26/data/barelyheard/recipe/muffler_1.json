@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "WWW",
+    "WNW",
+    "WWW"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "N": "minecraft:note_block"
+  },
+  "result": {
+    "id": "barelyheard:muffler_1"
+  }
+}
