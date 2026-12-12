@@ -2,6 +2,7 @@ package com.itmecasey.barelyheard.client;
 
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.screen.CoreScreen;
+import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.client.widget.ScrollList;
 import com.itmecasey.barelycore.api.client.widget.ValueSlider;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
@@ -63,6 +64,8 @@ public class EffectsScreen extends CoreScreen {
                 () -> Heard.SETTINGS.number(Settings.EFFECT_STRENGTH),
                 value -> Heard.SETTINGS.set(Settings.EFFECT_STRENGTH, value),
                 Component.translatable("gui.barelyheard.strength")));
+        addRenderableWidget(new TextButton(left + 70, top, WIDTH - 86,
+                Component.translatable("gui.barelyheard.ambience"), () -> Mc.open(new AmbienceScreen(this))));
         // a click turns a place on or off
         addRenderableWidget(new ScrollList(left, top + 46, WIDTH - 16, 140, this::rows, () -> -1,
                 index -> Heard.SETTINGS.put(Settings.EFFECTS_OFF, PLACES[index].key(),

@@ -60,7 +60,11 @@ public final class Heard {
 
     /** What a sound should be multiplied by: the player's slider, then the quietest muffler around the player. */
     public static float gain(SoundInstance sound) {
-        float gain = Volumes.percent(SETTINGS, Mc.soundId(sound)) / 100.0F;
+        String id = Mc.soundId(sound);
+        if (Ambient.replaces(id)) {
+            return 0;
+        }
+        float gain = Volumes.percent(SETTINGS, id) / 100.0F;
         if (!isInterface(sound)) {
             gain *= muffled / 100.0F;
         }
@@ -77,8 +81,9 @@ public final class Heard {
     }
 
     private static boolean isInterface(SoundInstance sound) {
+        // the biome beds are heard everywhere like a menu click, but mufflers and history treat them as sounds
         return sound.isRelative() && sound.getAttenuation() == SoundInstance.Attenuation.NONE
-                && sound.getSource() != SoundSource.MUSIC;
+                && sound.getSource() != SoundSource.MUSIC && !Mc.soundId(sound).startsWith("barelyheard:");
     }
 
     public static void tick() {
@@ -101,6 +106,7 @@ public final class Heard {
         }
         keys(minecraft);
         Place.tick(minecraft, ticks);
+        Ambient.tick(minecraft, ticks);
         if (minecraft.level != null && ticks % 8 == 0) {
             Outlines.draw(minecraft);
         }
@@ -156,7 +162,9 @@ public final class Heard {
                 HISTORY_NAMES.remove(HISTORY_NAMES.keySet().iterator().next());
             }
         }
+        // ambience is not something to point at
         if (minecraft.player == null || !SETTINGS.on(Settings.ENABLED) || sound.isRelative()
+                || id.startsWith("barelyheard:")
                 || sound.getAttenuation() == SoundInstance.Attenuation.NONE || sound.getSource() == SoundSource.MUSIC) {
             return;
         }

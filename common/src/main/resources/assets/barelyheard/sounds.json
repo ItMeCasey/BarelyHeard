@@ -1,0 +1,870 @@
+{
+ "plains_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:plains_day",
+    "stream": true
+   }
+  ]
+ },
+ "plains_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:plains_night",
+    "stream": true
+   }
+  ]
+ },
+ "forest_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:forest_day",
+    "stream": true
+   }
+  ]
+ },
+ "forest_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:forest_night",
+    "stream": true
+   }
+  ]
+ },
+ "dark_forest_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:dark_forest_day",
+    "stream": true
+   }
+  ]
+ },
+ "dark_forest_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:dark_forest_night",
+    "stream": true
+   }
+  ]
+ },
+ "pale_garden": {
+  "sounds": [
+   {
+    "name": "barelyheard:pale_garden",
+    "stream": true
+   }
+  ]
+ },
+ "jungle_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:jungle_day",
+    "stream": true
+   }
+  ]
+ },
+ "jungle_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:jungle_night",
+    "stream": true
+   }
+  ]
+ },
+ "swamp_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:swamp_day",
+    "stream": true
+   }
+  ]
+ },
+ "swamp_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:swamp_night",
+    "stream": true
+   }
+  ]
+ },
+ "taiga_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:taiga_day",
+    "stream": true
+   }
+  ]
+ },
+ "taiga_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:taiga_night",
+    "stream": true
+   }
+  ]
+ },
+ "snowy_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:snowy_day",
+    "stream": true
+   }
+  ]
+ },
+ "snowy_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:snowy_night",
+    "stream": true
+   }
+  ]
+ },
+ "mountains_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:mountains_day",
+    "stream": true
+   }
+  ]
+ },
+ "mountains_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:mountains_night",
+    "stream": true
+   }
+  ]
+ },
+ "desert_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:desert_day",
+    "stream": true
+   }
+  ]
+ },
+ "desert_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:desert_night",
+    "stream": true
+   }
+  ]
+ },
+ "savanna_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:savanna_day",
+    "stream": true
+   }
+  ]
+ },
+ "savanna_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:savanna_night",
+    "stream": true
+   }
+  ]
+ },
+ "beach": {
+  "sounds": [
+   {
+    "name": "barelyheard:beach",
+    "stream": true
+   }
+  ]
+ },
+ "ocean": {
+  "sounds": [
+   {
+    "name": "barelyheard:ocean",
+    "stream": true
+   }
+  ]
+ },
+ "river_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:river_day",
+    "stream": true
+   }
+  ]
+ },
+ "river_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:river_night",
+    "stream": true
+   }
+  ]
+ },
+ "cherry_day": {
+  "sounds": [
+   {
+    "name": "barelyheard:cherry_day",
+    "stream": true
+   }
+  ]
+ },
+ "cherry_night": {
+  "sounds": [
+   {
+    "name": "barelyheard:cherry_night",
+    "stream": true
+   }
+  ]
+ },
+ "mushroom": {
+  "sounds": [
+   {
+    "name": "barelyheard:mushroom",
+    "stream": true
+   }
+  ]
+ },
+ "caves": {
+  "sounds": [
+   {
+    "name": "barelyheard:caves",
+    "stream": true
+   }
+  ]
+ },
+ "lush_caves": {
+  "sounds": [
+   {
+    "name": "barelyheard:lush_caves",
+    "stream": true
+   }
+  ]
+ },
+ "dripstone_caves": {
+  "sounds": [
+   {
+    "name": "barelyheard:dripstone_caves",
+    "stream": true
+   }
+  ]
+ },
+ "deep_dark": {
+  "sounds": [
+   {
+    "name": "barelyheard:deep_dark",
+    "stream": true
+   }
+  ]
+ },
+ "nether_wastes": {
+  "sounds": [
+   {
+    "name": "barelyheard:nether_wastes",
+    "stream": true
+   }
+  ]
+ },
+ "soul_sand_valley": {
+  "sounds": [
+   {
+    "name": "barelyheard:soul_sand_valley",
+    "stream": true
+   }
+  ]
+ },
+ "crimson_forest": {
+  "sounds": [
+   {
+    "name": "barelyheard:crimson_forest",
+    "stream": true
+   }
+  ]
+ },
+ "warped_forest": {
+  "sounds": [
+   {
+    "name": "barelyheard:warped_forest",
+    "stream": true
+   }
+  ]
+ },
+ "basalt_deltas": {
+  "sounds": [
+   {
+    "name": "barelyheard:basalt_deltas",
+    "stream": true
+   }
+  ]
+ },
+ "end": {
+  "sounds": [
+   {
+    "name": "barelyheard:end",
+    "stream": true
+   }
+  ]
+ },
+ "lark": {
+  "sounds": [
+   {
+    "name": "barelyheard:lark",
+    "stream": false
+   }
+  ]
+ },
+ "bees": {
+  "sounds": [
+   {
+    "name": "barelyheard:bees",
+    "stream": false
+   }
+  ]
+ },
+ "woodpecker": {
+  "sounds": [
+   {
+    "name": "barelyheard:woodpecker",
+    "stream": false
+   }
+  ]
+ },
+ "owl": {
+  "sounds": [
+   {
+    "name": "barelyheard:owl",
+    "stream": false
+   }
+  ]
+ },
+ "crow": {
+  "sounds": [
+   {
+    "name": "barelyheard:crow",
+    "stream": false
+   }
+  ]
+ },
+ "twig_snap": {
+  "sounds": [
+   {
+    "name": "barelyheard:twig_snap",
+    "stream": false
+   }
+  ]
+ },
+ "whispers": {
+  "sounds": [
+   {
+    "name": "barelyheard:whispers",
+    "stream": false
+   }
+  ]
+ },
+ "parrot": {
+  "sounds": [
+   {
+    "name": "barelyheard:parrot",
+    "stream": false
+   }
+  ]
+ },
+ "monkey": {
+  "sounds": [
+   {
+    "name": "barelyheard:monkey",
+    "stream": false
+   }
+  ]
+ },
+ "frog": {
+  "sounds": [
+   {
+    "name": "barelyheard:frog",
+    "stream": false
+   }
+  ]
+ },
+ "loon": {
+  "sounds": [
+   {
+    "name": "barelyheard:loon",
+    "stream": false
+   }
+  ]
+ },
+ "raven": {
+  "sounds": [
+   {
+    "name": "barelyheard:raven",
+    "stream": false
+   }
+  ]
+ },
+ "wolf_howl": {
+  "sounds": [
+   {
+    "name": "barelyheard:wolf_howl",
+    "stream": false
+   }
+  ]
+ },
+ "snow_drop": {
+  "sounds": [
+   {
+    "name": "barelyheard:snow_drop",
+    "stream": false
+   }
+  ]
+ },
+ "ice_groan": {
+  "sounds": [
+   {
+    "name": "barelyheard:ice_groan",
+    "stream": false
+   }
+  ]
+ },
+ "eagle": {
+  "sounds": [
+   {
+    "name": "barelyheard:eagle",
+    "stream": false
+   }
+  ]
+ },
+ "rockfall": {
+  "sounds": [
+   {
+    "name": "barelyheard:rockfall",
+    "stream": false
+   }
+  ]
+ },
+ "coyote": {
+  "sounds": [
+   {
+    "name": "barelyheard:coyote",
+    "stream": false
+   }
+  ]
+ },
+ "rattlesnake": {
+  "sounds": [
+   {
+    "name": "barelyheard:rattlesnake",
+    "stream": false
+   }
+  ]
+ },
+ "hyena": {
+  "sounds": [
+   {
+    "name": "barelyheard:hyena",
+    "stream": false
+   }
+  ]
+ },
+ "gull": {
+  "sounds": [
+   {
+    "name": "barelyheard:gull",
+    "stream": false
+   }
+  ]
+ },
+ "buoy_bell": {
+  "sounds": [
+   {
+    "name": "barelyheard:buoy_bell",
+    "stream": false
+   }
+  ]
+ },
+ "whale": {
+  "sounds": [
+   {
+    "name": "barelyheard:whale",
+    "stream": false
+   }
+  ]
+ },
+ "fish_splash": {
+  "sounds": [
+   {
+    "name": "barelyheard:fish_splash",
+    "stream": false
+   }
+  ]
+ },
+ "wind_chime": {
+  "sounds": [
+   {
+    "name": "barelyheard:wind_chime",
+    "stream": false
+   }
+  ]
+ },
+ "rocks_shift": {
+  "sounds": [
+   {
+    "name": "barelyheard:rocks_shift",
+    "stream": false
+   }
+  ]
+ },
+ "bats": {
+  "sounds": [
+   {
+    "name": "barelyheard:bats",
+    "stream": false
+   }
+  ]
+ },
+ "heartbeat": {
+  "sounds": [
+   {
+    "name": "barelyheard:heartbeat",
+    "stream": false
+   }
+  ]
+ },
+ "drip": {
+  "sounds": [
+   {
+    "name": "barelyheard:drip",
+    "stream": false
+   }
+  ]
+ },
+ "trunk_creak": {
+  "sounds": [
+   {
+    "name": "barelyheard:trunk_creak",
+    "stream": false
+   }
+  ]
+ },
+ "b_torch": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_torch",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_soul_torch": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_soul_torch",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_lantern": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_lantern",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_candle": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_candle",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_campfire": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_campfire",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_soul_campfire": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_soul_campfire",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_furnace": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_furnace",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_blast_furnace": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_blast_furnace",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_smoker": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_smoker",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_magma": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_magma",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_lava": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_lava",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_door_rattle": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_door_rattle",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_trapdoor_rattle": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_trapdoor_rattle",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_gate_rattle": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_gate_rattle",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_pane_rattle": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_pane_rattle",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_chain": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_chain",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_sign_squeak": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_sign_squeak",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_rain_wood": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_rain_wood",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_rain_stone": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_rain_stone",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_rain_glass": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_rain_glass",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_rain_copper": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_rain_copper",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_banner": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_banner",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_leaves": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_leaves",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_brewing_stand": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_brewing_stand",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_enchanting_table": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_enchanting_table",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_beacon": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_beacon",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_portal": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_portal",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_grindstone": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_grindstone",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_barrel": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_barrel",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_bee_nest": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_bee_nest",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_cauldron_drip": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_cauldron_drip",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_water_lap": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_water_lap",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_sculk": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_sculk",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_amethyst": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_amethyst",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_end_rod": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_end_rod",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ },
+ "b_ice_creak": {
+  "sounds": [
+   {
+    "name": "barelyheard:b_ice_creak",
+    "stream": false,
+    "attenuation_distance": 12
+   }
+  ]
+ }
+}

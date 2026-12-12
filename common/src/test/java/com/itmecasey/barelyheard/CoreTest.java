@@ -1,5 +1,6 @@
 package com.itmecasey.barelyheard;
 
+import com.itmecasey.barelyheard.core.Ambience;
 import com.itmecasey.barelyheard.core.Muffling;
 import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
@@ -12,6 +13,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -144,6 +146,35 @@ class CoreTest {
         Volumes.set(settings, Volumes.Scope.SOUND, id, 100);
         Volumes.reset(settings, id);
         assertEquals(Volumes.NORMAL, Volumes.percent(settings, id));
+    }
+
+    @Test
+    void biomesAndBlocksPickTheirAmbience() {
+        assertEquals("dark_forest", Ambience.place("minecraft:dark_forest", false));
+        assertEquals("taiga", Ambience.place("minecraft:old_growth_pine_taiga", false));
+        assertEquals("beach", Ambience.place("minecraft:snowy_beach", false));
+        assertEquals("caves", Ambience.place("minecraft:plains", true));
+        assertEquals("lush_caves", Ambience.place("minecraft:lush_caves", true));
+        assertEquals("plains_night", Ambience.bed("plains", true));
+        assertEquals("beach", Ambience.bed("beach", true));
+        assertEquals(java.util.List.of("trunk_creak"), Ambience.calls("forest", false).stream()
+                .filter(call -> !call.equals("woodpecker")).toList());
+        assertEquals("door_rattle", Ambience.block("oak_door", false).sound());
+        assertEquals("trapdoor_rattle", Ambience.block("oak_trapdoor", false).sound());
+        assertNull(Ambience.block("furnace", false));
+        assertNull(Ambience.block("stone", false));
+        // every name the code can play has a sound file and can be listed
+        for (String place : Ambience.PLACES) {
+            for (boolean night : new boolean[] {false, true}) {
+                assertSound(Ambience.bed(place, night));
+                Ambience.calls(place, night).forEach(this::assertSound);
+            }
+        }
+        Ambience.BLOCKS.forEach(name -> assertSound("b_" + name));
+    }
+
+    private void assertSound(String name) {
+        assertNotNull(getClass().getResource("/assets/barelyheard/sounds/" + name + ".ogg"), name);
     }
 
     private static Radar.Heard sound(double x, double z, long time) {

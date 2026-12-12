@@ -61,13 +61,25 @@ deep dark, ravine, mountains, forest, snow, powder snow, Nether, End, underwater
 install; one strength slider; each place can be turned off. Music and interface sounds are never changed. Client only, so it
 works on any server.
 
-## 6. Compatibility
+## 6. Ambient sounds
+
+Added by Casey on 2026-12-12. Original sounds (ElevenLabs), each approved on a listening page. Client only, off on first install,
+opened from the Effects screen. Biomes and blocks have their own checkbox, volume slider and per-sound list.
+
+- Biomes: a loop for the biome, by day and night where it differs, faded at borders; one-off calls from random directions, never
+  while it rains; quieter indoors, under water and in rain. Modded biomes match by the words in their names.
+- Blocks: loops from the nearest blocks within 8, quieter through walls; storm rattles on doors, gates and panes; wind on chains,
+  signs, banners and leaves in rain; rain on the roof by its material.
+- Vanilla furnace, blast furnace, smoker and campfire crackles are replaced while ours are on.
+- No visualizer markers. Volume sliders and mufflers apply to them like to any sound.
+
+## 7. Compatibility
 
 - BEI, JEI, REI, EMI (where each has a build): muffler recipes and information pages.
 - SMWTI, and Jade where SMWTI has no build: tier, radius, volume, redstone state.
 - ModJS first: sound events, reading and setting volumes, muffler reads and events. Then the KubeJS bridge; recipes are datapack JSON.
 
-## 7. Settings storage
+## 8. Settings storage
 
 The native config system on Forge and NeoForge. Fabric has none, so the Fabric builds use their own small config file (approved
 exception to the setup guide; no extra dependency).

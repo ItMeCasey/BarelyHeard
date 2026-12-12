@@ -17,6 +17,7 @@ import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -47,6 +48,14 @@ public final class Mc {
 
     public static String soundId(SoundInstance sound) {
         return sound.getIdentifier().toString();
+    }
+
+    public static SoundEvent sound(String id) {
+        return SoundEvent.createVariableRangeEvent(Identifier.parse(id));
+    }
+
+    public static boolean isNight(Level level) {
+        return level.isDarkOutside() && level.getThunderLevel(1.0F) < 0.2F;
     }
 
     public static float volume(SoundInstance sound) {

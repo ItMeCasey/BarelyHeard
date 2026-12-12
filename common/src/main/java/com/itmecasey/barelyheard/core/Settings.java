@@ -46,6 +46,13 @@ public final class Settings {
     public static final String EFFECT_STRENGTH = number("effects.strength", 100, 0, 100);
     public static final String EFFECTS_OFF = list("effects.off");
 
+    public static final String AMBIENT = bool("ambient.biomes", false);
+    public static final String AMBIENT_VOLUME = number("ambient.biomeVolume", 100, 0, 100);
+    public static final String AMBIENT_OFF = list("ambient.biomesOff");
+    public static final String BLOCK_SOUNDS = bool("ambient.blocks", false);
+    public static final String BLOCKS_VOLUME = number("ambient.blockVolume", 100, 0, 100);
+    public static final String BLOCKS_OFF = list("ambient.blocksOff");
+
     public static final String TYPE_STYLES = list("visualizer.types");
     public static final String SOUND_STYLES = list("visualizer.sounds");
 
