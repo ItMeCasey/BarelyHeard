@@ -99,3 +99,28 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// optional: recipe viewers and in-world info
+sourceSets.main.java.srcDir '../compat/jei-1'
+sourceSets.main.java.srcDir '../compat/smwti'
+repositories {
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+dependencies {
+    compileOnly("mezz.jei:jei-1.20.1-common-api:15.75.0.244") { transitive = false }
+    compileOnly files('libs/smwti-api-1.20.1-forge-2026.11.2.jar')
+}
+
+sourceSets.main.java.srcDir '../compat/rei'
+sourceSets.main.java.srcDir '../compat/rei-forge'
+sourceSets.main.java.srcDir '../compat/emi'
+repositories {
+    maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    compileOnly fg.deobf("curse.maven:roughly-enough-items-310111:5846923")
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
+    compileOnly fg.deobf("curse.maven:emi-580555:8081375")
+}

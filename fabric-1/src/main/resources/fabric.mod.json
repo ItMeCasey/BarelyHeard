@@ -10,6 +10,10 @@
   "entrypoints": {
     "main": ["com.itmecasey.barelyheard.fabric.BarelyHeard"],
     "client": ["com.itmecasey.barelyheard.fabric.BarelyHeardClient"],
+    "rei_client": ["com.itmecasey.barelyheard.compat.rei.HeardReiPlugin"],
+    "jade": ["com.itmecasey.barelyheard.compat.jade.HeardJadePlugin"],
+    "emi": ["com.itmecasey.barelyheard.compat.emi.HeardEmiPlugin"],
+    "jei_mod_plugin": ["com.itmecasey.barelyheard.compat.jei.HeardJeiPlugin"],
     "fabric-gametest": ["com.itmecasey.barelyheard.fabric.PlaceholderTest"]
   },
   "mixins": ["barelyheard.mixins.json"],

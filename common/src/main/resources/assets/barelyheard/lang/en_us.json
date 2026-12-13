@@ -165,5 +165,13 @@
   "key.barelyheard.open": "Open Barely Heard",
   "key.barelyheard.visualizer": "Toggle visualizer",
   "key.categories.barelyheard": "Barely Heard",
-  "key.category.barelyheard.keys": "Barely Heard"
+  "key.category.barelyheard.keys": "Barely Heard",
+  "info.barelyheard.muffler": "Lowers the sounds you hear within %s blocks.",
+  "overlay.barelyheard.radius": "Radius: %s",
+  "overlay.barelyheard.volume": "Volume: %s%%",
+  "overlay.barelyheard.redstone.0": "Redstone: ignored",
+  "overlay.barelyheard.redstone.1": "Redstone: needs signal",
+  "overlay.barelyheard.redstone.2": "Redstone: needs no signal",
+  "overlay.barelyheard.on": "On",
+  "overlay.barelyheard.off": "Off"
 }

@@ -9,7 +9,10 @@
   "environment": "*",
   "entrypoints": {
     "main": ["com.itmecasey.barelyheard.fabric.BarelyHeard"],
-    "client": ["com.itmecasey.barelyheard.fabric.BarelyHeardClient"]
+    "client": ["com.itmecasey.barelyheard.fabric.BarelyHeardClient"],
+    "rei_client": ["com.itmecasey.barelyheard.compat.rei.HeardReiPlugin"],
+    "jade": ["com.itmecasey.barelyheard.compat.jade.HeardJadePlugin"],
+    "jei_mod_plugin": ["com.itmecasey.barelyheard.compat.jei.HeardJeiPlugin"]
   },
   "mixins": ["barelyheard.mixins.json"],
   "depends": {

@@ -90,3 +90,26 @@ dependencies {
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
+
+// optional: recipe viewers and in-world info
+sourceSets.main.java.srcDir '../compat/jei-26'
+sourceSets.main.java.srcDir '../compat/smwti'
+repositories {
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+dependencies {
+    compileOnly("mezz.jei:jei-26.2-common-api:30.48.0.244") { transitive = false }
+    compileOnly files('libs/smwti-api-26.2-neoforge-2026.11.3.jar')
+}
+
+sourceSets.main.java.srcDir '../compat/rei'
+sourceSets.main.java.srcDir '../compat/rei-forge'
+repositories {
+    maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+dependencies {
+    compileOnly "curse.maven:roughly-enough-items-310111:8271756"
+    compileOnly "me.shedaniel.cloth:basic-math:0.6.1"
+    compileOnly "curse.maven:architectury-api-419699:9111233"
+}

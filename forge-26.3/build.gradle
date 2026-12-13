@@ -81,3 +81,14 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+
+// optional: recipe viewers and in-world info
+sourceSets.main.java.srcDir '../compat/jei-26'
+sourceSets.main.java.srcDir '../compat/smwti'
+repositories {
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+dependencies {
+    compileOnly("mezz.jei:jei-26.3-common-api:31.25.0.136") { transitive = false }
+    compileOnly files('libs/smwti-api-26.3-forge-2026.11.3.jar')
+}
