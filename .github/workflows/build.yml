@@ -54,6 +54,8 @@ jobs:
           java-version: |
             8
             ${{ matrix.java }}
+      # Keeps downloaded plugins and libraries between runs; only runs on main save them, tags read them.
+      - uses: gradle/actions/setup-gradle@v5
       - name: Gradle settings for CI
         working-directory: .
         run: |
@@ -61,7 +63,14 @@ jobs:
           cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
           echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
       - run: chmod +x gradlew
-      - run: ./gradlew build --no-daemon
+      # The modding Mavens now and then fail to answer GitHub's runners, so a failed build is tried again.
+      - name: Build
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew build --no-daemon && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep 60
+          done
       - name: Load it on a server
         run: |
           mkdir -p run
