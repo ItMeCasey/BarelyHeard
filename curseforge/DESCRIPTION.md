@@ -4,6 +4,10 @@
 
 ![Feature overview](https://raw.githubusercontent.com/ItMeCasey/BarelyHeard/main/branding/banners/features.png)
 
+![Showcase](https://raw.githubusercontent.com/ItMeCasey/BarelyHeard/main/branding/banners/h_showcase.png)
+
+<iframe width="800" height="450" src="https://www.youtube.com/embed/MonShzjRTsA" title="Barely Heard sound showcase" frameborder="0" allowfullscreen></iframe>
+
 ![Volume](https://raw.githubusercontent.com/ItMeCasey/BarelyHeard/main/branding/banners/h_volume.png)
 
 - A 0-200% slider for any single sound, from any mod.

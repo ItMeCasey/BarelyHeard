@@ -193,7 +193,7 @@ const ASSETS = {
   }],
 };
 for (const [k, label] of Object.entries({features: "Features", volume: "Volume", mufflers: "Muffler Blocks", visualizer: "Visualizer",
-    places: "Effects by place", ambient: "Ambient sounds", settings: "Controls", compat: "Compatibility", faq: "FAQ"})) {
+    places: "Effects by place", ambient: "Ambient sounds", settings: "Controls", compat: "Compatibility", faq: "FAQ", showcase: "Showcase"})) {
   ASSETS["h_" + k] = [800, 46, (r) => {
     r.style.cssText += "display:flex;align-items:center;gap:14px;padding:0 16px;border-top:2px solid var(--cyan)";
     r.append(iconImg(30), half(drawPixelTitle(label, 5)));
