@@ -3,6 +3,7 @@ package com.itmecasey.barelyheard;
 import com.itmecasey.barelyheard.block.MufflerBlockEntity;
 import com.itmecasey.barelyheard.block.MufflerMenu;
 import com.itmecasey.barelyheard.core.Muffling;
+import com.itmecasey.barelyheard.version.Recipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
@@ -51,8 +52,7 @@ public final class SelfTest {
             }
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
-        long recipes = server.getRecipeManager().getRecipes().stream()
-                .filter(holder -> holder.id().toString().contains(Content.ID + ":muffler_")).count();
+        long recipes = Recipes.count(server, Content.ID + ":muffler_");
         check("five recipes loaded", recipes == Muffling.TIERS);
         LOG.info("SELFTEST DONE failures={}", failures);
         server.halt(false);

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.itmecasey.barelyheard.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ChannelAccessor",
+    "ChannelMixin",
+    "HudMixin",
+    "SoundEngineAccessor",
+    "SoundManagerAccessor",
+    "SoundEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

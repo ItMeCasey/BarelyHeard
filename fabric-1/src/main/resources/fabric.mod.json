@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "barelyheard",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.barelyheard.fabric.BarelyHeard"],
+    "client": ["com.itmecasey.barelyheard.fabric.BarelyHeardClient"],
+    "fabric-gametest": ["com.itmecasey.barelyheard.fabric.PlaceholderTest"]
+  },
+  "mixins": ["barelyheard.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "~${minecraft}",
+    "fabric-api": "*",
+    "barelycore": ">=2026.12.1"
+  }
+}

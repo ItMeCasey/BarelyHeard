@@ -1,0 +1,93 @@
+package com.itmecasey.barelyheard.forge;
+
+import com.itmecasey.barelyheard.Content;
+import com.itmecasey.barelyheard.client.Heard;
+import com.itmecasey.barelyheard.client.MufflerScreen;
+import com.itmecasey.barelyheard.client.SoundsScreen;
+import com.itmecasey.barelyheard.core.Settings;
+import com.itmecasey.barelyheard.version.Mc;
+import com.itmecasey.barelyheard.version.SoundMenu;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+final class BarelyHeardClient {
+    private static final Map<String, ForgeConfigSpec.ConfigValue<Object>> VALUES = new LinkedHashMap<>();
+    private static ForgeConfigSpec spec;
+
+    private BarelyHeardClient() {
+    }
+
+    static void init(IEventBus bus) {
+        spec = spec();
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, spec);
+        bus.addListener((ModConfigEvent.Loading event) -> read(event.getConfig()));
+        bus.addListener((ModConfigEvent.Reloading event) -> read(event.getConfig()));
+        Heard.SETTINGS.saver(BarelyHeardClient::write);
+
+        bus.addListener((FMLClientSetupEvent event) ->
+                event.enqueueWork(() -> MenuScreens.register(Content.menu.get(), MufflerScreen::new)));
+        bus.addListener((RegisterKeyMappingsEvent event) -> {
+            Heard.openKey = Mc.key("key.barelyheard.open", 'K');
+            Heard.muteKey = Mc.key("key.barelyheard.mute_last");
+            Heard.toggleKey = Mc.key("key.barelyheard.visualizer");
+            event.register(Heard.openKey);
+            event.register(Heard.muteKey);
+            event.register(Heard.toggleKey);
+        });
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> {
+            if (event.phase == TickEvent.Phase.END) {
+                Heard.tick();
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((ScreenEvent.Init.Post event) -> {
+            var screen = event.getScreen();
+            if (SoundMenu.is(screen)) {
+                event.addListener(Button.builder(Component.translatable("gui.barelyheard.title"),
+                        button -> Mc.open(new SoundsScreen())).bounds(screen.width - 106, 6, 100, 20).build());
+            }
+        });
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static ForgeConfigSpec spec() {
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
+        for (Settings.Option option : Settings.options()) {
+            Object value = switch (option.kind()) {
+                case BOOL -> builder.define(option.key(), (boolean) (Boolean) option.fallback());
+                case INT -> builder.defineInRange(option.key(), (int) (Integer) option.fallback(), option.min(),
+                        option.max());
+                case LIST -> builder.defineListAllowEmpty(option.key(), List.<String>of(),
+                        entry -> entry instanceof String);
+            };
+            VALUES.put(option.key(), (ForgeConfigSpec.ConfigValue) value);
+        }
+        return builder.build();
+    }
+
+    private static void read(ModConfig config) {
+        if (config.getSpec() == spec) {
+            VALUES.forEach((key, value) -> Heard.SETTINGS.load(key, value.get()));
+        }
+    }
+
+    private static void write() {
+        if (spec.isLoaded()) {
+            VALUES.forEach((key, value) -> value.set(Heard.SETTINGS.raw(key)));
+            spec.save();
+        }
+    }
+}

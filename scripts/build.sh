@@ -8,7 +8,10 @@ for target in "$@"; do
     if [ -z "$NO_SELFTEST" ]; then
         case "$target" in fabric-*) tasks="build runGameTest" ;; *) tasks="build runGameTestServer" ;; esac
     fi
-    bash /c/Users/casey/.claude/tools/gradle-slot.sh bash -c "cd $target && ./gradlew $tasks --no-daemon --console=plain" > "$log" 2>&1
+    java_home=$JAVA_HOME
+    # the 1.20.1 Gradle and the old Fabric loader cannot read Java 25
+    case "$target" in *-1.20.1|fabric-1.21.1) java_home=$(cygpath -w "$(ls -d "$HOME"/.gradle/jdks/eclipse_adoptium-21-*/jdk-21* | head -1)") ;; esac
+    JAVA_HOME=$java_home bash /c/Users/casey/.claude/tools/gradle-slot.sh bash -c "cd $target && ./gradlew $tasks --no-daemon --console=plain" > "$log" 2>&1
     result=$(grep -E "^BUILD " "$log" | tail -1)
     test=$(grep -o "SELFTEST DONE.*" "$log" | tail -1)
     # Forge and Fabric end their test servers with a non-zero code after our tests halt it; the test line is the verdict
