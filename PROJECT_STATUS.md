@@ -23,7 +23,9 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 - [~] SMWTI and Jade readout built on all builds, not seen in game (w:2)
 
 ## Release
-- [~] CI: build passes for all fourteen on GitHub, release workflow not yet run (w:2)
+- [~] CI: build passes; release runs fail on GitHub plugin downloads (w:2)
+- [x] GitHub prerelease 2026.12.1, fourteen jars built on this PC (w:1)
+- [ ] CurseForge upload of 2026.12.1, refused until Barely Core is approved (w:2)
 - [x] Branding and CurseForge page text (w:2)
 - [~] CurseForge project created, first release not uploaded (w:2)
 - [~] Wiki pages written locally, not deployed (w:2)
