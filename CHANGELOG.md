@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.2
+
+- Fixed: on Forge 26.1.2, 26.2, 26.3 and 1.21.1, volume settings, muffler blocks and the visualizer did nothing.
+- Fixed: the visualizer did not draw on Forge 1.20.1.
+- Fixed: a crash when a creature's head was drawn for a creature that was not nearby.
+
 ## 2026.12.1
 
 - First release, for Fabric, Forge and NeoForge on 1.21.1, 26.1.2, 26.2 and 26.3, and Fabric and Forge on 1.20.1.

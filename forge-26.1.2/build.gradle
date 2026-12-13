@@ -29,12 +29,18 @@ minecraft {
         configureEach {
             workingDir = layout.projectDirectory.dir('run')
             systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            args '--mixin.config=barelyheard.mixins.json'
         }
         register('client')
         register('gameTestServer') {
             systemProperty 'barelyheard.selftest', 'true'
         }
     }
+}
+
+// Forge finds mixins by this manifest entry (not by mods.toml); without it none of them load
+tasks.named('jar', Jar) {
+    manifest { attributes('MixinConfigs': 'barelyheard.mixins.json') }
 }
 
 repositories {

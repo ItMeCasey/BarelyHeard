@@ -13,7 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 abstract class HudMixin {
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    // every return, not only the last: Forge draws its own layers and returns early
+    @Inject(method = "extractRenderState", at = @At("RETURN"))
     private void barelyheard$ring(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo info) {
         if (!Minecraft.getInstance().options.hideGui) {
             graphics.nextStratum();

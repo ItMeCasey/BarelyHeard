@@ -1,0 +1,9 @@
+// Added by scripts/clienttest.sh: opens the test world and runs ClientTest in it.
+allprojects {
+    afterEvaluate {
+        tasks.matching { it.name == 'runClient' }.configureEach {
+            args '--quickPlaySingleplayer', 'clienttest'
+            systemProperty 'barelyheard.clienttest', 'true'
+        }
+    }
+}

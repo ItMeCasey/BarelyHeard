@@ -38,3 +38,9 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 - [~] Ambient sounds in game: built on NeoForge 26.3, not yet heard in game (w:4)
 - [x] Block sounds: 36 generated and approved (w:2)
 - [~] Block sounds in game: built on NeoForge 26.3, not yet heard in game (w:3)
+
+## 2026.12.2 fixes
+- [x] Forge mixins registered, Forge HUD drawn, stand-in head crash fixed (w:4)
+- [x] In-world client test passes on all 14 builds (scripts/clienttest.sh) (w:3)
+- [ ] 2026.12.2 released (w:1)
+- [ ] 2026.12.1 files removed from CurseForge once approved (w:1)

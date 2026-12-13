@@ -23,6 +23,8 @@ public final class Faces {
     /** Stand-ins for creatures that are gone by the time their sound plays, one of each kind per world. */
     private static final Map<String, LivingEntity> STAND_INS = new HashMap<>();
     private static ClientLevel standInLevel;
+    /** Kinds of creature whose head could not be drawn; their markers go without one instead of crashing the game. */
+    public static final java.util.Set<String> BROKEN = new java.util.HashSet<>();
 
     private Faces() {
     }
@@ -89,9 +91,18 @@ public final class Faces {
     }
 
     public static void draw(Canvas canvas, Object face, int x, int y, int size) {
-        if (!(face instanceof LivingEntity entity)) {
+        if (!(face instanceof LivingEntity entity) || BROKEN.contains(typeName(entity))) {
             return;
         }
+        try {
+            render(canvas, entity, x, y, size);
+        } catch (RuntimeException e) {
+            BROKEN.add(typeName(entity));
+            System.out.println("Barely Heard cannot draw the head of " + typeName(entity) + ": " + e);
+        }
+    }
+
+    private static void render(Canvas canvas, LivingEntity entity, int x, int y, int size) {
         float scale = Math.max(0.01F, entity.getScale());
         // how many blocks across the picture shows
         float span = Math.max(0.55F, Math.min(4.0F, entity.getBbWidth() / scale * 0.95F)) * scale;

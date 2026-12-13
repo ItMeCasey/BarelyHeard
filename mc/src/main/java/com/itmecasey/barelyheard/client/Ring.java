@@ -23,6 +23,9 @@ public final class Ring {
     public static void draw(Canvas canvas, int screenWidth, int screenHeight) {
         Minecraft minecraft = Minecraft.getInstance();
         Settings settings = Heard.SETTINGS;
+        if (ClientTest.ON) {
+            ClientTest.draw(canvas);
+        }
         if (minecraft.player == null || !settings.on(Settings.ENABLED)) {
             return;
         }

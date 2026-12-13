@@ -79,7 +79,11 @@ public final class Heard {
     }
 
     /** The loudness to hand the sound engine in place of the sound's own. */
+    /** How often the sound engine has asked for a volume; the client test fails if the hook never runs. */
+    static int adjusted;
+
     public static float adjust(SoundInstance sound, float volume) {
+        adjusted++;
         float gain = gain(sound);
         if (gain == 0 && sound.isLooping()) {
             return ALMOST_SILENT;
@@ -114,6 +118,9 @@ public final class Heard {
         keys(minecraft);
         Place.tick(minecraft, ticks);
         Ambient.tick(minecraft, ticks);
+        if (ClientTest.ON) {
+            ClientTest.tick(minecraft);
+        }
         if (minecraft.level != null && ticks % 8 == 0) {
             Outlines.draw(minecraft);
         }
