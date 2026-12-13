@@ -75,10 +75,8 @@ def main():
         metadata = {"changelog": changelog, "changelogType": "markdown", "gameVersions": ids,
                     "releaseType": args.release_type,
                     "displayName": f"Barely Heard {args.version} ({' and '.join(loaders)} {minecraft})"}
-        # add "barely-core" once CurseForge has approved it: until then it rejects the upload (error 1018)
-        needs = ["fabric-api"] if loader == "fabric" else []
-        if needs:  # an empty list is rejected (error 1002)
-            metadata["relations"] = {"projects": [{"slug": slug, "type": "requiredDependency"} for slug in needs]}
+        needs = ["barely-core"] + (["fabric-api"] if loader == "fabric" else [])
+        metadata["relations"] = {"projects": [{"slug": slug, "type": "requiredDependency"} for slug in needs]}
         print(f"{metadata['displayName']}: {path.name} ({path.stat().st_size // 1024} KiB) ids {ids}")
         if not args.dry_run:
             body, content_type = multipart(json.dumps(metadata), path)
