@@ -16,7 +16,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-PROJECT_ID = 1869992
+PROJECT_ID = 1871076
 API = "https://minecraft.curseforge.com/api"
 LOADERS = {"fabric": "Fabric", "forge": "Forge", "neoforge": "NeoForge"}
 JAVA = {"1.20.1": "Java 17", "1.21.1": "Java 21", "26.1.2": "Java 25", "26.2": "Java 25", "26.3": "Java 25"}

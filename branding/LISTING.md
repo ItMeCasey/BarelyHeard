@@ -6,9 +6,9 @@ Files are in `branding/icon/` and `branding/banners/`.
 
 | Field | CurseForge |
 |---|---|
-| Project ID | 1869992 |
+| Project ID | 1871076 |
 | Name | Barely Heard |
-| Slug / URL | `barelyheard` |
+| Slug / URL | `barely-heard` |
 | Mod id | `barelyheard` |
 | Summary | A volume slider for every sound, muffler blocks that quiet an area, and a ring around your crosshair that shows where sounds come from. |
 | Logo | `icon/icon_512.png` |
