@@ -29,7 +29,7 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 - [ ] Add the Barely Core dependency to the CurseForge files once Barely Core is approved (w:1)
 - [x] Branding and CurseForge page text (w:2)
 - [~] CurseForge project created, first release not uploaded (w:2)
-- [~] Wiki pages written locally, not deployed (w:2)
+- [x] Wiki written and deployed at itmecasey.com/wiki/barelyheard (w:2)
 
 ## Changes requested
 - [~] Visualizer: an icon per sound action, read from the sound name, waiting for testing (w:2)
