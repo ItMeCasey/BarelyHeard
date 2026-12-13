@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-12
+Updated: 2026-12-13
 Summary: New mod with per-sound volume control, muffler blocks and a sound visualizer; all fourteen builds pass the server self test, and integrations are being added.
 Spend: ElevenLabs sound effects (about 3,800 credits)
 
@@ -42,5 +42,5 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 ## 2026.12.2 fixes
 - [x] Forge mixins registered, Forge HUD drawn, stand-in head crash fixed (w:4)
 - [x] In-world client test passes on all 14 builds (scripts/clienttest.sh) (w:3)
-- [ ] 2026.12.2 released (w:1)
+- [x] 2026.12.2 released (w:1)
 - [ ] 2026.12.1 files removed from CurseForge once approved (w:1)

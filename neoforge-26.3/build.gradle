@@ -116,6 +116,17 @@ dependencies {
 sourceSets.main.java.srcDir '../compat/rei'
 sourceSets.main.java.srcDir '../compat/rei-forge'
 repositories {
+    // our mirror first, cursemaven only for a file that is not on it
+    def mirrorUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+    def mirrorPass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+    if (mirrorUser && mirrorPass) {
+        maven {
+            name = 'ItMeCasey mirror'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = mirrorUser; password = mirrorPass }
+            content { includeGroup 'curse.maven' }
+        }
+    }
     maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
     maven { url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
 }
