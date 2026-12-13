@@ -1,6 +1,7 @@
 package com.itmecasey.barelyheard.fabric;
 
 import com.itmecasey.barelyheard.SelfTest;
+import com.itmecasey.barelyheard.script.Bridges;
 import com.itmecasey.barelyheard.block.MufflerBlockEntity;
 import com.itmecasey.barelyheard.version.Registration;
 import net.fabricmc.api.ModInitializer;
@@ -24,6 +25,7 @@ public final class BarelyHeard implements ModInitializer {
         Registration.menus((id, type) -> Registry.register(BuiltInRegistries.MENU, id, type));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
                 .register(output -> Registration.MUFFLERS.forEach(output::accept));
+        Bridges.install(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir());
         if (Boolean.getBoolean("barelyheard.selftest")) {
             ServerLifecycleEvents.SERVER_STARTED.register(server -> {
                 SelfTest.run(server);

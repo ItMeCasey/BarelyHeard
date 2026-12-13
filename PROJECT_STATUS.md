@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-12
-Summary: New mod with per-sound volume control, five tiers of muffler blocks and a sound visualizer; all three features built on NeoForge 26.3 for testing before porting.
+Summary: New mod with per-sound volume control, muffler blocks and a sound visualizer; all fourteen builds pass the server self test, and integrations are being added.
 Spend: ElevenLabs sound effects (about 3,800 credits)
 
 ## Design
@@ -15,16 +15,17 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 - [~] Effects tab: reverb and muffling by place, on NeoForge 26.3, waiting for testing (w:3)
 
 ## Compatibility and builds
-- [ ] Fifteen loader and version builds (w:5)
+- [x] Fourteen loader and version builds, server self test (w:5)
+- [ ] Client check of the builds other than NeoForge 26.3 (w:2)
 - [ ] BEI, JEI, REI and EMI (w:2)
-- [ ] ModJS (w:3)
-- [ ] KubeJS (w:2)
+- [x] ModJS (w:3)
+- [~] KubeJS helper script, not tried with KubeJS (w:2)
 - [ ] SMWTI and Jade (w:2)
 
 ## Release
 - [ ] CI build and release workflows (w:2)
-- [ ] Branding and CurseForge page text (w:2)
-- [ ] CurseForge project and first release (w:2)
+- [x] Branding and CurseForge page text (w:2)
+- [~] CurseForge project created, first release not uploaded (w:2)
 - [ ] Wiki written and deployed (w:2)
 
 ## Changes requested

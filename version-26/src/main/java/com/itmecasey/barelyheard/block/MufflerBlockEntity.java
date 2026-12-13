@@ -3,6 +3,7 @@ package com.itmecasey.barelyheard.block;
 import com.itmecasey.barelyheard.Content;
 import com.itmecasey.barelyheard.client.Mufflers;
 import com.itmecasey.barelyheard.core.Muffling;
+import com.itmecasey.barelyheard.script.Scripts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -61,6 +62,7 @@ public class MufflerBlockEntity extends BlockEntity implements MenuProvider {
 
     private void changed() {
         setChanged();
+        Scripts.mufflerChanged(this);
         if (level != null) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }

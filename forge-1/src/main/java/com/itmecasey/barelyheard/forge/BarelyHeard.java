@@ -2,6 +2,7 @@ package com.itmecasey.barelyheard.forge;
 
 import com.itmecasey.barelyheard.Content;
 import com.itmecasey.barelyheard.SelfTest;
+import com.itmecasey.barelyheard.script.Bridges;
 import com.itmecasey.barelyheard.block.MufflerBlockEntity;
 import com.itmecasey.barelyheard.version.Registration;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +30,7 @@ public final class BarelyHeard {
                 Registration.MUFFLERS.forEach(block -> event.accept(() -> block));
             }
         });
+        Bridges.install(net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get());
         if (Boolean.getBoolean("barelyheard.selftest")) {
             bus.addListener((RegisterGameTestsEvent event) -> event.register(PlaceholderTest.class));
             MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {

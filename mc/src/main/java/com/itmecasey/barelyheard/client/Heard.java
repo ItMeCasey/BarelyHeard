@@ -6,6 +6,9 @@ import com.itmecasey.barelyheard.core.Radar;
 import com.itmecasey.barelyheard.core.Settings;
 import com.itmecasey.barelyheard.core.SoundKind;
 import com.itmecasey.barelyheard.core.Volumes;
+import com.itmecasey.barelyheard.script.ScriptEvents;
+import com.itmecasey.barelyheard.script.Scripts;
+import com.itmecasey.barelyheard.script.SoundEvent;
 import com.itmecasey.barelyheard.version.Faces;
 import com.itmecasey.barelyheard.version.Mc;
 import java.util.ArrayList;
@@ -29,7 +32,7 @@ public final class Heard {
     /** Keeps a silenced loop playing, so it comes back when it is no longer silenced. */
     private static final float ALMOST_SILENT = 0.0001F;
 
-    public static final Settings SETTINGS = new Settings();
+    public static final Settings SETTINGS = Scripts.SETTINGS;
     public static final Radar RADAR = new Radar();
     /** The mufflers whose range this player is looking at. */
     public static final Set<BlockPos> OUTLINES = new LinkedHashSet<>();
@@ -43,6 +46,10 @@ public final class Heard {
     private static int muffled = Volumes.NORMAL;
     private static int seenRevision;
     private static boolean listening;
+
+    static {
+        Scripts.recent(Heard::recent);
+    }
 
     private Heard() {
     }
@@ -160,6 +167,10 @@ public final class Heard {
             HISTORY_NAMES.put(id, subtitle != null ? subtitle : Component.literal(id));
             if (HISTORY_NAMES.size() > HISTORY) {
                 HISTORY_NAMES.remove(HISTORY_NAMES.keySet().iterator().next());
+            }
+            if (ScriptEvents.listening(ScriptEvents.SOUND_HEARD)) {
+                ScriptEvents.fire(ScriptEvents.SOUND_HEARD, new SoundEvent(id, sound.getSource().getName(),
+                        sound.getX(), sound.getY(), sound.getZ()));
             }
         }
         // ambience is not something to point at
