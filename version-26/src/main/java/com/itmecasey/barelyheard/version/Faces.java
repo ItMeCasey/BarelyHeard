@@ -77,7 +77,13 @@ public final class Faces {
         return STAND_INS.computeIfAbsent(name, key -> {
             for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
                 if (BuiltInRegistries.ENTITY_TYPE.getKey(type).toString().equals(key)) {
-                    return type.create(level, EntitySpawnReason.LOAD) instanceof LivingEntity living ? living : null;
+                    if (!(type.create(level, EntitySpawnReason.LOAD) instanceof LivingEntity living)) {
+                        return null;
+                    }
+                    // never added to the world, so it gets no ID, and drawing one without an ID crashes the game;
+                    // negative numbers are never used by the server
+                    living.setId(-1 - STAND_INS.size());
+                    return living;
                 }
             }
             return null;
