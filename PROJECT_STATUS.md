@@ -16,17 +16,17 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 
 ## Compatibility and builds
 - [x] Fourteen loader and version builds, server self test (w:5)
-- [ ] Client check of the builds other than NeoForge 26.3 (w:2)
+- [x] All fourteen clients start to the title screen (w:2)
 - [~] BEI, JEI, REI and EMI pages built on all builds, not seen in game (w:2)
 - [x] ModJS (w:3)
 - [~] KubeJS helper script, not tried with KubeJS (w:2)
 - [~] SMWTI and Jade readout built on all builds, not seen in game (w:2)
 
 ## Release
-- [~] CI build and release workflows (w:2)
+- [~] CI: build passes for all fourteen on GitHub, release workflow not yet run (w:2)
 - [x] Branding and CurseForge page text (w:2)
 - [~] CurseForge project created, first release not uploaded (w:2)
-- [ ] Wiki written and deployed (w:2)
+- [~] Wiki pages written locally, not deployed (w:2)
 
 ## Changes requested
 - [~] Visualizer: an icon per sound action, read from the sound name, waiting for testing (w:2)
