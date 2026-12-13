@@ -6,6 +6,7 @@ Files are in `branding/icon/` and `branding/banners/`.
 
 | Field | CurseForge |
 |---|---|
+| Project ID | 1869992 |
 | Name | Barely Heard |
 | Slug / URL | `barelyheard` |
 | Mod id | `barelyheard` |
