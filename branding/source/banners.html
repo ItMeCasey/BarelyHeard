@@ -1,0 +1,211 @@
+<!doctype html>
+<!--
+  Renders the Barely Heard banners. Each asset is picked by the URL hash, e.g. banners.html#banner.
+  render_banners.py screenshots every asset with headless Chrome. The panels are drawn art, not game screenshots.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg0:#0f0e1a; --bg1:#1a1830; --edge:#2e2a46; --cyan:#2ec4d6; --text:#f4f2ff; --muted:#a9a4c8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg0); overflow:hidden; }
+  body { font-family:"Bahnschrift","Segoe UI",sans-serif; color:var(--text); }
+  .stage { position:relative; overflow:hidden;
+    background: radial-gradient(ellipse at 18% 40%, rgba(46,196,214,.16), transparent 55%),
+      radial-gradient(ellipse at 85% 70%, rgba(122,168,255,.10), transparent 50%),
+      linear-gradient(160deg, var(--bg1), var(--bg0)); }
+  .stage::before { content:""; position:absolute; inset:0; background-size:32px 32px;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); }
+  .stage > * { position:relative; }
+  canvas { image-rendering:pixelated; display:block; }
+  .icon { image-rendering:pixelated; display:block; filter:drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+  .col { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+  .row { display:flex; align-items:center; gap:14px; }
+  .tag { font-size:28px; color:var(--muted); letter-spacing:.5px; }
+  .meta { display:flex; gap:12px; flex-wrap:wrap; }
+  .pill { font-size:20px; padding:6px 14px; border-radius:999px; border:1px solid var(--edge);
+    background:rgba(255,255,255,.04); color:var(--muted); }
+  .pill.on { color:var(--bg0); background:var(--cyan); border-color:var(--cyan); font-weight:600; }
+  .panel { display:flex; flex-direction:column; gap:14px; width:540px; height:360px; padding:22px 26px;
+    border-radius:6px; background:rgba(16,14,28,.94); border:2px solid #3a3360;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.6), 0 18px 40px rgba(0,0,0,.45); }
+  .panel h2 { font-size:28px; font-weight:600; }
+  .panel p { font-size:20px; color:var(--muted); margin-top:auto; }
+  .line { font-size:20px; display:flex; justify-content:space-between; margin-bottom:6px; }
+  .track { height:14px; background:#2a2640; border:1px solid #000; position:relative; }
+  .track i { position:absolute; inset:0 auto 0 0; background:linear-gradient(#2ec4d6,#1b7f95); }
+  .track b { position:absolute; top:-5px; width:10px; height:22px; background:#f4f2ff; border:2px solid #08070f; margin-left:-5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const FONT = {
+  A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],
+  B:["####.","#...#","#...#","####.","#...#","#...#","####."],
+  C:[".###.","#...#","#....","#....","#....","#...#",".###."],
+  D:["####.","#...#","#...#","#...#","#...#","#...#","####."],
+  E:["#####","#....","#....","####.","#....","#....","#####"],
+  F:["#####","#....","#....","####.","#....","#....","#...."],
+  G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],
+  H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],
+  I:["###",".#.",".#.",".#.",".#.",".#.","###"],
+  J:["..###","...#.","...#.","...#.","#..#.","#..#.",".##.."],
+  K:["#...#","#..#.","#.#..","##...","#.#..","#..#.","#...#"],
+  L:["#....","#....","#....","#....","#....","#....","#####"],
+  M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],
+  N:["#...#","##..#","#.#.#","#..##","#...#","#...#","#...#"],
+  O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],
+  P:["####.","#...#","#...#","####.","#....","#....","#...."],
+  Q:[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"],
+  R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],
+  S:[".####","#....","#....",".###.","....#","....#","####."],
+  T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],
+  U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+  V:["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."],
+  W:["#...#","#...#","#...#","#.#.#","#.#.#","##.##","#...#"],
+  X:["#...#","#...#",".#.#.","..#..",".#.#.","#...#","#...#"],
+  Y:["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."],
+  Z:["#####","....#","...#.","..#..",".#...","#....","#####"],
+  "?":[".###.","#...#","....#","..##.","..#..",".....","..#.."],
+  "!":["#","#","#","#","#",".","#"],
+  ".":[".",".",".",".",".",".","#"],
+  "-":["....","....","....","####","....","....","...."],
+  " ":["...","...","...","...","...","...","..."],
+};
+const GRADIENT = ["#b4f6ff","#96ecf8","#6fdcea","#2ec4d6","#28abc0","#2295ab","#1b7f95"];
+
+function drawPixelTitle(str, s) {
+  const cols = [];
+  for (const ch of str.toUpperCase()) cols.push(FONT[ch] || FONT["?"], null);
+  const w = cols.reduce((n, g) => n + (g ? g[0].length : 1), 0);
+  const c = document.createElement("canvas");
+  c.width = (w + 1) * s; c.height = 8 * s;
+  const ctx = c.getContext("2d");
+  for (const pass of ["shadow", "face"]) {
+    let x = 0;
+    for (const g of cols) {
+      if (!g) { x += 1; continue; }
+      g.forEach((row, y) => [...row].forEach((p, i) => {
+        if (p !== "#") return;
+        const off = pass === "shadow" ? s * .6 : 0;
+        ctx.fillStyle = pass === "shadow" ? "#08070f" : GRADIENT[y];
+        ctx.fillRect((x + i) * s + off, y * s + off, s, s);
+      }));
+      x += g[0].length;
+    }
+  }
+  return c;
+}
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) k === "style" ? (e.style.cssText = v) : e.setAttribute(k, v);
+  e.append(...kids);
+  return e;
+}
+function half(c) { c.style.width = c.width / 2 + "px"; c.style.height = c.height / 2 + "px"; return c; }
+function iconImg(px) { return el("img", {class: "icon", src: "../icon/icon_512.png", width: px, height: px}); }
+function canvas(w, h, paint) { const c = el("canvas", {width: w, height: h}); paint(c.getContext("2d")); return c; }
+
+// ---------- drawn art ----------
+// The visualizer ring: arcs around a crosshair, one color per kind of sound.
+function ring(size) {
+  return canvas(size, size, (x) => {
+    const c = size / 2, r = size * .36;
+    x.strokeStyle = "rgba(255,255,255,.12)"; x.lineWidth = 2;
+    x.beginPath(); x.arc(c, c, r, 0, 7); x.stroke();
+    x.fillStyle = "#f4f2ff"; x.fillRect(c - 12, c - 2, 24, 4); x.fillRect(c - 2, c - 12, 4, 24);
+    for (const [deg, color, alpha] of [[-60, "#ff4b4b", 1], [15, "#ffd84b", .85], [105, "#e8e8e8", .5], [190, "#6fe06f", .9], [240, "#8fd8e8", .4]]) {
+      const a = deg * Math.PI / 180;
+      x.globalAlpha = alpha; x.strokeStyle = color; x.lineWidth = size * .04;
+      x.beginPath(); x.arc(c, c, r, a - .24, a + .24); x.stroke();
+      x.fillStyle = color;
+      const s = Math.round(size * .06);
+      x.fillRect(c + Math.cos(a) * r * 1.26 - s / 2, c + Math.sin(a) * r * 1.26 - s / 2, s, s);
+    }
+    x.globalAlpha = 1;
+  });
+}
+// A muffler block face: dark foam wedges inside a trim color.
+function muffler(trim, size) {
+  return canvas(16, 16, (x) => {
+    x.fillStyle = trim; x.fillRect(0, 0, 16, 16);
+    x.fillStyle = "#14121e"; x.fillRect(2, 2, 12, 12);
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+      const px = 2 + i * 4, py = 2 + j * 4;
+      x.fillStyle = "#3a3654"; x.fillRect(px, py, 4, 1); x.fillRect(px, py, 1, 4);
+      x.fillStyle = "#2a2640"; x.fillRect(px + 1, py + 1, 2, 2);
+    }
+  });
+}
+function block(trim, size) { const c = muffler(trim); c.style.width = c.style.height = size + "px"; return c; }
+const TIERS = [["I", "#e9e9f0", 4], ["II", "#c9ccd6", 8], ["III", "#f2c24a", 16], ["IV", "#5fe0d8", 32], ["V", "#6a5a62", 64]];
+function tiers(size, gap) {
+  const row = el("div", {style: `display:flex;align-items:flex-end;gap:${gap}px`});
+  TIERS.forEach(([n, trim, radius], i) => row.append(el("div", {style: "display:flex;flex-direction:column;align-items:center;gap:8px"},
+    block(trim, size + i * 6), el("div", {style: "font-size:19px;color:var(--muted)"}, `${n} · ${radius}`))));
+  return row;
+}
+function slider(name, value) {
+  const pct = value / 2;
+  return el("div", {}, el("div", {class: "line"}, el("span", {}, name), el("span", {style: "color:var(--muted)"}, value + "%")),
+    el("div", {class: "track"}, el("i", {style: `width:${pct}%`}), el("b", {style: `left:${pct}%`})));
+}
+function chips(list, on) {
+  return el("div", {class: "chips"}, ...list.map((t, i) => el("span", {class: i === on ? "pill on" : "pill"}, t)));
+}
+function panel(title, caption, ...body) { return el("div", {class: "panel"}, el("h2", {}, title), ...body, el("p", {}, caption)); }
+
+const ASSETS = {
+  banner: [800, 150, (r) => {
+    r.style.cssText += "display:flex;align-items:center;gap:24px;padding:0 28px";
+    r.append(iconImg(104), el("div", {class: "col", style: "gap:10px"}, half(drawPixelTitle("Barely Heard", 10)),
+      el("div", {class: "tag", style: "font-size:17px"}, "Every sound at the volume you want")));
+    r.append(el("div", {style: "margin-left:auto"}, ring(128)));
+  }],
+  social: [1280, 640, (r) => {
+    r.style.cssText += "display:flex;align-items:center;gap:40px;padding:0 70px";
+    r.append(el("div", {class: "col", style: "gap:30px"}, iconImg(150), drawPixelTitle("Barely Heard", 11),
+      el("div", {class: "tag"}, "Sound sliders, muffler blocks and a sound visualizer"),
+      el("div", {class: "meta"}, el("span", {class: "pill on"}, "Minecraft"), el("span", {class: "pill"}, "Fabric · Forge · NeoForge"),
+        el("span", {class: "pill"}, "MIT license"))));
+    r.append(el("div", {style: "margin-left:auto"}, ring(360)));
+  }],
+  features: [1920, 1080, (r) => {
+    r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px";
+    r.append(el("div", {class: "row", style: "gap:36px"}, iconImg(130), el("div", {class: "col"},
+      drawPixelTitle("Barely Heard", 10), el("div", {class: "tag"}, "Hear what you want, see where it came from"))));
+    const grid = el("div", {style: "display:grid;grid-template-columns:repeat(3,auto);gap:36px"});
+    grid.append(
+      panel("A slider for every sound", "Per sound, family or whole mod", slider("Villagers", 30), slider("Rain", 55), slider("Cave sounds", 160)),
+      panel("Muffler blocks", "Five tiers, radius 4 to 64 blocks", el("div", {style: "margin:38px auto 0"}, tiers(58, 16))),
+      panel("Sound visualizer", "Markers point toward each sound", el("div", {style: "margin:-6px auto -10px"}, ring(240))),
+      panel("Effects by place", "Reverb and muffling that follow you", chips(["Room", "Hall", "Cave", "Cavern", "Ravine", "Forest", "Snow", "Nether", "The End", "Underwater", "Deep dark", "Lava"], 2)),
+      panel("Ambient sounds", "Original biome and block sounds", chips(["Forest", "Desert", "Ocean", "Jungle", "Swamp", "Lush caves", "Campfire", "Lantern", "Rain on glass", "Leaves"], 0)),
+      panel("Recently heard", "Mute a sound without knowing its name",
+        ...["Zombie groans", "Piston extends", "Chicken clucks", "Water flows"].map((n, i) =>
+          el("div", {class: "row", style: "justify-content:space-between"}, el("span", {style: "font-size:21px"}, n),
+            el("span", {class: i === 2 ? "pill on" : "pill"}, i === 2 ? "Unmute" : "Mute")))));
+    r.append(grid);
+  }],
+};
+for (const [k, label] of Object.entries({features: "Features", volume: "Volume", mufflers: "Muffler Blocks", visualizer: "Visualizer",
+    places: "Effects by place", ambient: "Ambient sounds", settings: "Controls", compat: "Compatibility", faq: "FAQ"})) {
+  ASSETS["h_" + k] = [800, 46, (r) => {
+    r.style.cssText += "display:flex;align-items:center;gap:14px;padding:0 16px;border-top:2px solid var(--cyan)";
+    r.append(iconImg(30), half(drawPixelTitle(label, 5)));
+  }];
+}
+
+const name = location.hash.slice(1) || "banner";
+const [w, h, build] = ASSETS[name];
+const root = document.getElementById("root");
+root.className = "stage";
+root.style.cssText = `width:${w}px;height:${h}px`;
+build(root);
+</script>
+</body>
+</html>
