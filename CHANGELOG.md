@@ -1,0 +1,10 @@
+# Changelog
+
+## 2026.12.1
+
+- First release, for Fabric, Forge and NeoForge on 1.21.1, 26.1.2, 26.2 and 26.3, and Fabric and Forge on 1.20.1.
+- A volume slider for every sound, group and mod, from 0 to 200%.
+- Muffler blocks in five tiers.
+- A sound visualizer around the crosshair, with customization.
+- Reverb and muffling by place, and optional biome and block sounds.
+- Muffler pages in JEI, REI and EMI, a muffler readout in SMWTI and Jade, and ModJS and KubeJS scripting.
