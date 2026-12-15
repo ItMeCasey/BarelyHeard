@@ -3,7 +3,7 @@
 #   scripts/clienttest.sh neoforge-26.3 fabric-26.3 ...
 # Each build opens a fresh copy of a vanilla world of its Minecraft version (scripts/testworld.py).
 repo=$(cd "$(dirname "$0")/.." && pwd)
-tool=C:/Users/casey/.claude/tools/launch-isolated.ps1
+tool=$(cygpath -m "$HOME")/.claude/tools/launch-isolated.ps1
 for t in "$@"; do
     cd "$repo/$t" || continue
     rm -rf run/saves/clienttest; mkdir -p run/saves run/logs
@@ -17,7 +17,7 @@ for t in "$@"; do
     cp -r "$TEMP/bh-testworlds/$mc/world" run/saves/clienttest || { echo "== $t: no test world"; continue; }
     dir=$(cygpath -w "$repo/$t")
     powershell -NoProfile -File "$tool" -Run -WorkDir "$dir" \
-        -Command "C:\\PROGRA~1\\Git\\bin\\bash.exe C:/Users/casey/.claude/tools/gradle-slot.sh ./gradlew runClient -I ../scripts/clienttest.init.gradle --no-daemon --console=plain" >/dev/null 2>&1
+        -Command "C:\\PROGRA~1\\Git\\bin\\bash.exe $(cygpath -m "$HOME")/.claude/tools/gradle-slot.sh ./gradlew runClient -I ../scripts/clienttest.init.gradle --no-daemon --console=plain" >/dev/null 2>&1
     log="$LOCALAPPDATA/launch-isolated/MCTest.log"
     result="TIMEOUT"
     for i in $(seq 1 90); do
