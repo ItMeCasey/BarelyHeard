@@ -42,5 +42,5 @@
       }
     }
   },
-  "forbidden_in_jar": "/dev/|ShotTour"
+  "strip_from_jar": "(^|/)SelfTest(\\$[^/]*)?\\.class$"
 }
