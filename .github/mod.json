@@ -1,0 +1,46 @@
+{
+  "id": "barelyheard",
+  "name": "Barely Heard",
+  "curseforge": {
+    "project_id": 1871076,
+    "requires": [
+      "barely-core"
+    ],
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
+  },
+  "selftest": {
+    "task": "runGameTestServer",
+    "timeout": 900,
+    "modules": {
+      "fabric-1.19.2": {
+        "task": "runGameTest"
+      },
+      "fabric-1.19.4": {
+        "task": "runGameTest"
+      },
+      "fabric-1.20.1": {
+        "task": "runGameTest"
+      },
+      "fabric-1.21.1": {
+        "task": "runGameTest"
+      },
+      "fabric-26.1.2": {
+        "task": "runGameTest"
+      },
+      "fabric-26.2": {
+        "task": "runGameTest"
+      },
+      "fabric-26.3": {
+        "task": "runGameTest"
+      },
+      "fabric-26.4": {
+        "task": "runGameTest"
+      }
+    }
+  },
+  "forbidden_in_jar": "/dev/|ShotTour"
+}
