@@ -1,0 +1,411 @@
+{
+  "name": "Barely Heard",
+  "jar": "neoforge-1.21.1/build/libs/barelyheard-neoforge-mc1.21.1-*.jar",
+  "with": [
+    "../BarelyCore/neoforge-1.21.1/build/libs/barelycore-neoforge-mc1.21.1-*.jar"
+  ],
+  "preset": "homestead",
+  "files": {
+    "config/barelyheard-client.toml": "[visualizer]\nenabled = true\nname = true\nheads = true\nradius = 54\nscale = 130\nthickness = 5\nopacity = 100\nduration = 60\nmarkers = 12\n"
+  },
+  "setup": [
+    {
+      "cmd": "gamerule doDaylightCycle false"
+    },
+    {
+      "cmd": "gamerule doWeatherCycle false"
+    },
+    {
+      "cmd": "gamerule doMobSpawning false"
+    },
+    {
+      "cmd": "gamerule announceAdvancements false"
+    },
+    {
+      "cmd": "difficulty easy"
+    },
+    {
+      "cmd": "time set 4200"
+    },
+    {
+      "cmd": "weather clear"
+    },
+    {
+      "cmd": "kill @e[type=!player]"
+    },
+    {
+      "cmd": "clear @s"
+    },
+    {
+      "cmd": "fill -4 -60 6 4 -56 6 minecraft:spruce_planks"
+    },
+    {
+      "cmd": "fill -1 -60 6 1 -59 6 minecraft:dark_oak_planks"
+    },
+    {
+      "cmd": "fill -3 -58 6 -2 -57 6 minecraft:glass"
+    },
+    {
+      "cmd": "fill 2 -58 6 3 -57 6 minecraft:glass"
+    },
+    {
+      "cmd": "summon minecraft:creeper 0.5 -60 -12.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[0f,0f]}"
+    },
+    {
+      "cmd": "summon minecraft:cow 7.5 -60 -6 {NoAI:1b,Silent:1b,Rotation:[90f,0f]}"
+    },
+    {
+      "cmd": "summon minecraft:villager -7.5 -60 -6 {NoAI:1b,Silent:1b,Rotation:[-90f,0f]}"
+    },
+    {
+      "cmd": "summon minecraft:pig 6.5 -60 -11 {NoAI:1b,Silent:1b,Rotation:[50f,0f]}"
+    },
+    {
+      "hud": true
+    },
+    {
+      "cmd": "tp @s 0.5 -60 -7 0 -3"
+    },
+    {
+      "wait": 30
+    }
+  ],
+  "shots": [
+    {
+      "file": "visualizer_demo.gif",
+      "record": "demo",
+      "title": "Hear where it came from",
+      "description": "A creeper hisses somewhere behind you. The ring shows which way to turn.",
+      "zoom": 1.25,
+      "focus": [
+        0.35,
+        0.46
+      ],
+      "steps": [
+        {
+          "wait": 120
+        },
+        {
+          "record": "demo"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "cmd": "playsound minecraft:entity.cow.ambient neutral @s 7.5 -59 -6 4"
+        },
+        {
+          "wait": 16
+        },
+        {
+          "cmd": "playsound minecraft:entity.villager.ambient neutral @s -7.5 -59 -6 4"
+        },
+        {
+          "wait": 20
+        },
+        {
+          "cmd": "playsound minecraft:entity.creeper.primed hostile @s 0.5 -59 -12.5 4"
+        },
+        {
+          "wait": 24
+        },
+        {
+          "pan": {
+            "yaw": 180,
+            "ticks": 28
+          }
+        },
+        {
+          "cmd": "playsound minecraft:entity.creeper.primed hostile @s 0.5 -59 -12.5 4"
+        },
+        {
+          "wait": 24
+        },
+        {
+          "pan": {
+            "yaw": -180,
+            "ticks": 28
+          }
+        },
+        {
+          "wait": 8
+        },
+        {
+          "record": null
+        }
+      ]
+    },
+    {
+      "file": "visualizer_surrounded.gif",
+      "record": "surrounded",
+      "title": "Every sound at once",
+      "description": "Each sound gets its own marker with the mob's face, and they turn with you.",
+      "zoom": 1.25,
+      "focus": [
+        0.35,
+        0.46
+      ],
+      "steps": [
+        {
+          "cmd": "kill @e[type=!player]"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "cmd": "summon minecraft:sheep 0.5 -60 -2.0 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[180f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:villager -3.3 -60 -3.2 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[-135f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:chicken -4.8 -60 -7.0 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[-90f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:wolf -3.3 -60 -10.8 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[-45f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:creeper 0.5 -60 -12.3 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[0f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:pig 4.3 -60 -10.8 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[45f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:cow 5.8 -60 -7.0 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[90f,0f]}"
+        },
+        {
+          "cmd": "summon minecraft:cat 4.3 -60 -3.2 {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[135f,0f]}"
+        },
+        {
+          "cmd": "tp @s 0.5 -60 -7 0 -3"
+        },
+        {
+          "wait": 30
+        },
+        {
+          "wait": 120
+        },
+        {
+          "record": "surrounded"
+        },
+        {
+          "wait": 10
+        },
+        {
+          "cmd": "playsound minecraft:entity.sheep.ambient neutral @s 0.5 -59 -2.0 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.villager.ambient neutral @s -3.3 -59 -3.2 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.chicken.ambient neutral @s -4.8 -59 -7.0 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.wolf.ambient neutral @s -3.3 -59 -10.8 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.creeper.primed hostile @s 0.5 -59 -12.3 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.pig.ambient neutral @s 4.3 -59 -10.8 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.cow.ambient neutral @s 5.8 -59 -7.0 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.cat.ambient neutral @s 4.3 -59 -3.2 4"
+        },
+        {
+          "wait": 4
+        },
+        {
+          "cmd": "playsound minecraft:entity.sheep.ambient neutral @s 0.5 -59 -2.0 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.villager.ambient neutral @s -3.3 -59 -3.2 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.chicken.ambient neutral @s -4.8 -59 -7.0 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.wolf.ambient neutral @s -3.3 -59 -10.8 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.creeper.primed hostile @s 0.5 -59 -12.3 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.pig.ambient neutral @s 4.3 -59 -10.8 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.cow.ambient neutral @s 5.8 -59 -7.0 4"
+        },
+        {
+          "cmd": "playsound minecraft:entity.cat.ambient neutral @s 4.3 -59 -3.2 4"
+        },
+        {
+          "pan": {
+            "yaw": 360,
+            "ticks": 72
+          }
+        },
+        {
+          "wait": 14
+        },
+        {
+          "record": null
+        }
+      ]
+    },
+    {
+      "file": "settings_tour.gif",
+      "record": "settings",
+      "title": "Tune all of it in game",
+      "description": "Volumes for any sound, group or mod, the visualizer, effects by place and ambient sounds.",
+      "zoom": 1.2,
+      "focus": [
+        0.4,
+        0.5
+      ],
+      "steps": [
+        {
+          "cmd": "kill @e[type=!player]"
+        },
+        {
+          "cmd": "tp @s 0.5 -60 -7 0 -3"
+        },
+        {
+          "gui_scale": 3
+        },
+        {
+          "wait": 30
+        },
+        {
+          "cmd": "playsound minecraft:entity.cow.ambient neutral @s 2 -59 -5 4"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "cmd": "playsound minecraft:entity.pig.ambient neutral @s 2 -59 -5 4"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "cmd": "playsound minecraft:entity.villager.ambient neutral @s 2 -59 -5 4"
+        },
+        {
+          "wait": 5
+        },
+        {
+          "cmd": "playsound minecraft:entity.sheep.ambient neutral @s 2 -59 -5 4"
+        },
+        {
+          "wait": 100
+        },
+        {
+          "press": "key.barelyheard.open"
+        },
+        {
+          "wait": 20
+        },
+        {
+          "record": "settings"
+        },
+        {
+          "wait": 14
+        },
+        {
+          "click": "Sounds"
+        },
+        {
+          "wait": 15
+        },
+        {
+          "click": "Groups"
+        },
+        {
+          "wait": 15
+        },
+        {
+          "click": "Mods"
+        },
+        {
+          "wait": 15
+        },
+        {
+          "click": "Visualizer"
+        },
+        {
+          "wait": 18
+        },
+        {
+          "click": "Types"
+        },
+        {
+          "wait": 15
+        },
+        {
+          "click": "Sounds"
+        },
+        {
+          "wait": 15
+        },
+        {
+          "close": true
+        },
+        {
+          "wait": 2
+        },
+        {
+          "press": "key.barelyheard.open"
+        },
+        {
+          "wait": 3
+        },
+        {
+          "click": "Effects"
+        },
+        {
+          "wait": 17
+        },
+        {
+          "click": "Ambient sounds"
+        },
+        {
+          "wait": 16
+        },
+        {
+          "record": null
+        },
+        {
+          "close": true
+        },
+        {
+          "wait": 5
+        }
+      ]
+    }
+  ]
+}
