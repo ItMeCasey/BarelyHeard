@@ -1,5 +1,7 @@
 ![Barely Heard](https://raw.githubusercontent.com/ItMeCasey/BarelyHeard/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/A2ZGTyuf6x)
+
 **Set the volume of any single sound, quiet an area with muffler blocks, and see where every sound came from.**
 
 ![Feature overview](https://raw.githubusercontent.com/ItMeCasey/BarelyHeard/main/branding/banners/features.png)
