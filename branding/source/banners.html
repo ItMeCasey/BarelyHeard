@@ -163,15 +163,14 @@ const ASSETS = {
   banner: [800, 150, (r) => {
     r.style.cssText += "display:flex;align-items:center;gap:24px;padding:0 28px";
     r.append(iconImg(104), el("div", {class: "col", style: "gap:10px"}, half(drawPixelTitle("Barely Heard", 10)),
-      el("div", {class: "tag", style: "font-size:17px"}, "Every sound at the volume you want")));
+      el("div", {class: "tag", style: "font-size:21px"}, "Every sound at the volume you want")));
     r.append(el("div", {style: "margin-left:auto"}, ring(128)));
   }],
   social: [1280, 640, (r) => {
     r.style.cssText += "display:flex;align-items:center;gap:40px;padding:0 70px";
     r.append(el("div", {class: "col", style: "gap:30px"}, iconImg(150), drawPixelTitle("Barely Heard", 11),
       el("div", {class: "tag"}, "Sound sliders, muffler blocks and a sound visualizer"),
-      el("div", {class: "meta"}, el("span", {class: "pill on"}, "Minecraft"), el("span", {class: "pill"}, "Fabric · Forge · NeoForge"),
-        el("span", {class: "pill"}, "MIT license"))));
+      el("div", {class: "meta"}, el("span", {class: "pill on"}, "Minecraft"))));
     r.append(el("div", {style: "margin-left:auto"}, ring(360)));
   }],
   features: [1920, 1080, (r) => {
