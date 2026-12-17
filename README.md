@@ -1,5 +1,7 @@
 ![Barely Heard](branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/A2ZGTyuf6x)
+
 A Minecraft mod for sound control: per-sound mute and volume, muffler blocks, an on-screen sound visualizer, reverb and
 muffling by place, and optional ambient biome and block sounds.
 
