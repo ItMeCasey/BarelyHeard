@@ -1,0 +1,55 @@
+folder: BarelyHeard
+name: Barely Heard
+discord: https://discord.gg/A2ZGTyuf6x
+wiki: https://itmecasey.com/wiki/barelyheard/
+summary: Set the volume of any single sound, quiet an area with muffler blocks, and see where every sound came from.
+sections:
+- header: showcase
+  title: Showcase
+  text: <iframe width="800" height="450" src="https://www.youtube.com/embed/MonShzjRTsA" title="Barely Heard sound showcase" frameborder="0"
+    allowfullscreen></iframe>
+- header: volume
+  title: Volume
+  text: '- A 0-200% slider for any single sound, from any mod.
+
+    - Group sliders for a whole mod or a family, such as all villager sounds.
+
+    - Search and a recently heard list, so you can mute a sound without knowing its name.
+
+    - A mute-last-sound key.'
+- header: mufflers
+  title: Muffler blocks
+  text: '- Five tiers, with a range from 4 to 64 blocks.
+
+    - Everything you hear inside the range is turned down, music included.
+
+    - Each block has its own volume, redstone control and a range outline.'
+- header: visualizer
+  title: Visualizer
+  text: A ring around your crosshair that points toward each sound, with icons, colors, distance and height. Move it, resize it and
+    filter what it shows. Off until you turn it on.
+- header: places
+  title: Effects by place
+  text: 'Reverb and muffling that follow where you are: rooms, halls, caves, ravines, forests, snow, the Nether, the End, under water
+    and more. Off until you turn it on.'
+- header: ambient
+  title: Ambient sounds
+  text: 'Original sounds for biomes and blocks: day and night loops, campfires, portals, rain on the roof and storms rattling the windows.
+    Off until you turn them on.'
+- header: compat
+  title: Compatibility
+  text: '- Requires Barely Core
+
+    - Sounds from other mods get sliders and markers like any other'
+faq:
+- - Does the server need it?
+  - Only for muffler blocks. Everything else works on any server.
+- - How do I open it?
+  - Press K, or use the button on the Music & Sounds screen.
+- - Can I use it in my modpack?
+  - Yes.
+series: Barely
+related:
+- BarelySorts
+- BarelyGravestone
+- BarelyBuildingWand
