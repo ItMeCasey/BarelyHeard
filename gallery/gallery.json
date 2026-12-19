@@ -1,0 +1,60 @@
+{
+  "curseforgeProject": "1871076",
+  "mediaPage": "https://authors.curseforge.com/#/projects/1871076/media",
+  "images": [
+    {
+      "file": "muffler_1.png",
+      "title": "Muffler I",
+      "description": "This muffler lowers nearby sounds. Its range extends 4 blocks in each direction.",
+      "uploaded": null
+    },
+    {
+      "file": "muffler_2.png",
+      "title": "Muffler II",
+      "description": "This muffler lowers nearby sounds. Its range extends 8 blocks in each direction.",
+      "uploaded": null
+    },
+    {
+      "file": "muffler_3.png",
+      "title": "Muffler III",
+      "description": "This muffler lowers nearby sounds. Its range extends 16 blocks in each direction.",
+      "uploaded": null
+    },
+    {
+      "file": "muffler_4.png",
+      "title": "Muffler IV",
+      "description": "This muffler lowers nearby sounds. Its range extends 32 blocks in each direction.",
+      "uploaded": null
+    },
+    {
+      "file": "muffler_5.png",
+      "title": "Muffler V",
+      "description": "This muffler lowers nearby sounds. Its range extends 64 blocks in each direction.",
+      "uploaded": null
+    },
+    {
+      "file": "settings.png",
+      "title": "Sound settings",
+      "description": "Set the volume of individual sounds, sound families and whole mods.",
+      "uploaded": null
+    },
+    {
+      "file": "visualizer_settings.png",
+      "title": "Visualizer settings",
+      "description": "Choose which sound markers appear around the crosshair and customize their range, size and appearance.",
+      "uploaded": null
+    },
+    {
+      "file": "effects_settings.png",
+      "title": "Effects settings",
+      "description": "Configure the sound effects for caves, rooms, forests and other surroundings.",
+      "uploaded": null
+    },
+    {
+      "file": "ambient_settings.png",
+      "title": "Ambient sound settings",
+      "description": "Enable ambient sounds for biomes and blocks, set their volume and choose which sounds can play.",
+      "uploaded": null
+    }
+  ]
+}
