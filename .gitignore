@@ -14,3 +14,27 @@ dist/
 sound-review/
 **/run-record/
 video/
+
+# Build, IDE, and runtime outputs
+runs/
+*.iml
+*.launch
+__pycache__/
+*.pyc
+*.log
+
+# Agent worktrees, scratchpads, temp scripts, and review artifacts
+.claude/
+worktrees/
+local-maven/
+devlibs/
+scratch/
+scratchpad/
+tmp/
+temp/
+*.tmp
+*.bak
+*_tmp.py
+*_scratch.py
+docs/frames/
+frames/
