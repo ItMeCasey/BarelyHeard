@@ -99,7 +99,7 @@ repositories {
 }
 dependencies {
     compileOnly("mezz.jei:jei-26.2-common-api:30.48.0.244") { transitive = false }
-    compileOnly files('libs/smwti-api-26.2-neoforge-2026.11.3.jar')
+    compileOnly 'com.itmecasey:smwti-api:26.2-neoforge-2026.11.3'
 }
 
 sourceSets.main.java.srcDir '../compat/rei'

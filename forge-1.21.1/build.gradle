@@ -96,5 +96,5 @@ repositories {
 }
 dependencies {
     compileOnly("mezz.jei:jei-1.21.1-common-api:19.76.1.484") { transitive = false }
-    compileOnly files('libs/smwti-api-1.21.1-forge-2026.11.2.jar')
+    compileOnly 'com.itmecasey:smwti-api:1.21.1-forge-2026.11.2'
 }
