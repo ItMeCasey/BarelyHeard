@@ -40,6 +40,7 @@ final class BarelyHeardClient {
         FMLClientSetupEvent.getBus(bus).addListener((FMLClientSetupEvent event) ->
                 event.enqueueWork(() -> MenuScreens.register(Content.menu.get(), MufflerScreen::new)));
         RegisterKeyMappingsEvent.BUS.addListener((RegisterKeyMappingsEvent event) -> {
+            net.minecraft.client.KeyMapping.Category.register(Mc.KEYS.id());
             Heard.openKey = Mc.key("key.barelyheard.open", 'K');
             Heard.muteKey = Mc.key("key.barelyheard.mute_last");
             Heard.toggleKey = Mc.key("key.barelyheard.visualizer");

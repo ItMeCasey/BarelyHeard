@@ -24,7 +24,8 @@ import net.minecraft.world.level.Level;
 
 /** The client calls whose names differ between Minecraft versions. */
 public final class Mc {
-    public static final KeyMapping.Category KEYS = KeyMapping.Category.register(
+    /** Each loader registers it its own way. */
+    public static final KeyMapping.Category KEYS = new KeyMapping.Category(
             Identifier.fromNamespaceAndPath("barelyheard", "keys"));
 
     public interface OnSound {
