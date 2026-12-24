@@ -31,9 +31,9 @@ final class BarelyHeardClient {
     private BarelyHeardClient() {
     }
 
-    static void init(IEventBus bus) {
+    static void init(ModLoadingContext context, IEventBus bus) {
         spec = spec();
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, spec);
+        context.registerConfig(ModConfig.Type.CLIENT, spec);
         bus.addListener((ModConfigEvent.Loading event) -> read(event.getConfig()));
         bus.addListener((ModConfigEvent.Reloading event) -> read(event.getConfig()));
         Heard.SETTINGS.saver(BarelyHeardClient::write);

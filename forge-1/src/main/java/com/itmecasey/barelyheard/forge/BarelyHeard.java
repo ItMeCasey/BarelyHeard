@@ -1,6 +1,5 @@
 package com.itmecasey.barelyheard.forge;
 
-import com.itmecasey.barelyheard.Content;
 import com.itmecasey.barelyheard.SelfTest;
 import com.itmecasey.barelyheard.script.Bridges;
 import com.itmecasey.barelyheard.block.MufflerBlockEntity;
@@ -15,15 +14,16 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.RegisterGameTestsEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.RegisterEvent;
 
-@Mod(Content.ID)
-public final class BarelyHeard {
-    public BarelyHeard() {
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+/** The mod on Forge 1.x; each version has its own entry point, because they are handed the loading context differently. */
+final class BarelyHeard {
+    private BarelyHeard() {
+    }
+
+    static void init(ModLoadingContext context, IEventBus bus) {
         bus.addListener(BarelyHeard::register);
         bus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
@@ -40,7 +40,7 @@ public final class BarelyHeard {
             });
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            BarelyHeardClient.init(bus);
+            BarelyHeardClient.init(context, bus);
         }
     }
 
