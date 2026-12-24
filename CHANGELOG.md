@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.3
+
+- Fixed: the mod logged a mixin configuration error at startup.
+
 ## 2026.12.2
 
 - Fixed: on Forge 26.1.2, 26.2, 26.3 and 1.21.1, volume settings, muffler blocks and the visualizer did nothing.
