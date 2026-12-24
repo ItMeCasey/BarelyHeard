@@ -32,6 +32,9 @@ minecraft {
             args '--mixin.config=barelyheard.mixins.json'
         }
         register('client')
+        register('server') {
+            args '--nogui'
+        }
         register('gameTestServer') {
             systemProperty 'barelyheard.selftest', 'true'
         }

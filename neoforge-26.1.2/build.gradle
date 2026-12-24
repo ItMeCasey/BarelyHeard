@@ -36,6 +36,10 @@ neoForge {
         client {
             client()
         }
+        server {
+            server()
+            programArgument '--nogui'
+        }
         gameTestServer {
             server()
             programArgument '--nogui'

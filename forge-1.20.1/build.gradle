@@ -47,6 +47,9 @@ minecraft {
         }
         client {
         }
+        server {
+            args '--nogui'
+        }
         gameTestServer {
             property 'barelyheard.selftest', 'true'
         }

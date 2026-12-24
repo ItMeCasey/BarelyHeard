@@ -47,6 +47,10 @@ neoForge {
                 environment.put 'ALSOFT_DRIVERS', 'wave'
             }
         }
+        server {
+            server()
+            programArgument '--nogui'
+        }
         gameTestServer {
             server()
             programArgument '--nogui'
