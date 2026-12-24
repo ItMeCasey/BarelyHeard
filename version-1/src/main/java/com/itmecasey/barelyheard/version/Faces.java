@@ -102,6 +102,7 @@ public final class Faces {
         }
     }
 
+    @SuppressWarnings("deprecation") // runAsFancy: Minecraft's own inventory screen draws its entity with it, there is no other
     private static void render(Canvas canvas, LivingEntity entity, int x, int y, int size) {
         float scale = Math.max(0.01F, entity.getScale());
         // how many blocks across the picture shows
