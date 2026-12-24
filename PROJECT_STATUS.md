@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-13
+Updated: 2026-12-24
 Summary: New mod with per-sound volume control, muffler blocks and a sound visualizer; all fourteen builds pass the server self test, and integrations are being added.
 Spend: ElevenLabs sound effects (about 3,800 credits)
 
@@ -44,3 +44,10 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 - [x] In-world client test passes on all 14 builds (scripts/clienttest.sh) (w:3)
 - [x] 2026.12.2 released (w:1)
 - [x] 2026.12.1 files archived on CurseForge (Casey, 2026-12-13) (w:1)
+
+## 2026.12.3 checks (14 builds)
+- [x] Mixin configuration error at startup and deprecated calls fixed (w:2)
+- [x] Code review by an independent reviewer, findings fixed (w:1)
+- [x] Jar check and server start with the log read, on 14 builds (w:1)
+- [ ] Client start and joining a server with the log read, on 14 builds (w:2)
+- [ ] Released as 2026.12.3 (w:1)
