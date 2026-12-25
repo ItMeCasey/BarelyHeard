@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
+Updated: 2026-12-25
 Summary: New mod with per-sound volume control, muffler blocks and a sound visualizer; all fourteen builds pass the server self test, and integrations are being added.
 Spend: ElevenLabs sound effects (about 3,800 credits)
 
@@ -50,4 +50,4 @@ Spend: ElevenLabs sound effects (about 3,800 credits)
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 14 builds (w:1)
 - [x] Client start and joining a server with the log read, on 14 builds (w:2)
-- [ ] Released as 2026.12.3 (w:1)
+- [x] Released as 2026.12.3 (w:1)
