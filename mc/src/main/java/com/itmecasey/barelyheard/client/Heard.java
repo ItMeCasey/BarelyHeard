@@ -124,7 +124,7 @@ public final class Heard {
             DELAYED.clear();
         } else if (minecraft.level != null) {
             flushDelayed(minecraft);
-            if (ticks % 10 == 0 && SETTINGS.on(Settings.EFFECTS) && SETTINGS.on(Settings.OCCLUSION)) {
+            if (ticks % 4 == 0 && SETTINGS.on(Settings.EFFECTS) && SETTINGS.on(Settings.OCCLUSION)) {
                 refreshOcclusion(minecraft);
             }
         }
@@ -207,7 +207,7 @@ public final class Heard {
         var feet = minecraft.player.position();
         double distance = feet.distanceTo(new net.minecraft.world.phys.Vec3(sound.getX(), sound.getY(), sound.getZ()));
         if (minecraft.level != null && SETTINGS.on(Settings.EFFECTS)) {
-            if (SETTINGS.on(Settings.OCCLUSION) && distance > 1.5 && distance <= 96.0) {
+            if (SETTINGS.on(Settings.OCCLUSION) && distance > 0.5 && distance <= 96.0) {
                 long k = (((long) (int) Math.floor(sound.getX()) & 0x3FFFFFFL) << 38)
                         | (((long) (int) Math.floor(sound.getZ()) & 0x3FFFFFFL) << 12)
                         | ((long) (int) Math.floor(sound.getY()) & 0xFFFL);
@@ -325,31 +325,71 @@ public final class Heard {
     }
 
     private static double rayOcclusion(Minecraft minecraft, double sx, double sy, double sz, double ex, double ey, double ez) {
+        int bx = (int) Math.floor(sx);
+        int by = (int) Math.floor(sy);
+        int bz = (int) Math.floor(sz);
+        int endX = (int) Math.floor(ex);
+        int endY = (int) Math.floor(ey);
+        int endZ = (int) Math.floor(ez);
+        int startX = bx;
+        int startY = by;
+        int startZ = bz;
+
         double dx = ex - sx;
         double dy = ey - sy;
         double dz = ez - sz;
-        double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        int steps = Math.min(20, Math.max(2, (int) Math.ceil(dist * 0.75)));
+
+        int stepX = dx > 0 ? 1 : (dx < 0 ? -1 : 0);
+        int stepY = dy > 0 ? 1 : (dy < 0 ? -1 : 0);
+        int stepZ = dz > 0 ? 1 : (dz < 0 ? -1 : 0);
+
+        double tDeltaX = stepX == 0 ? Double.POSITIVE_INFINITY : Math.abs(1.0 / dx);
+        double tDeltaY = stepY == 0 ? Double.POSITIVE_INFINITY : Math.abs(1.0 / dy);
+        double tDeltaZ = stepZ == 0 ? Double.POSITIVE_INFINITY : Math.abs(1.0 / dz);
+
+        double tMaxX = stepX > 0 ? (bx + 1.0 - sx) * tDeltaX : (stepX < 0 ? (sx - bx) * tDeltaX : Double.POSITIVE_INFINITY);
+        double tMaxY = stepY > 0 ? (by + 1.0 - sy) * tDeltaY : (stepY < 0 ? (sy - by) * tDeltaY : Double.POSITIVE_INFINITY);
+        double tMaxZ = stepZ > 0 ? (bz + 1.0 - sz) * tDeltaZ : (stepZ < 0 ? (sz - bz) * tDeltaZ : Double.POSITIVE_INFINITY);
+
         double occ = 0.0;
-        long lastKey = Long.MIN_VALUE;
-        for (int i = 1; i < steps && occ < 1.0; i++) {
-            double t = i / (double) steps;
-            int bx = (int) Math.floor(sx + dx * t);
-            int by = (int) Math.floor(sy + dy * t);
-            int bz = (int) Math.floor(sz + dz * t);
-            long key = (((long) bx & 0x3FFFFFFL) << 38) | (((long) bz & 0x3FFFFFFL) << 12) | ((long) by & 0xFFFL);
-            if (key == lastKey) {
-                continue;
+        // 3D DDA traversal visits every single voxel along the ray so 1-block walls/floors are never skipped.
+        for (int i = 0; i < 96 && occ < 1.0; i++) {
+            if (bx == endX && by == endY && bz == endZ) {
+                break;
             }
-            lastKey = key;
-            var state = minecraft.level.getBlockState(new BlockPos(bx, by, bz));
-            if (state.isAir() || !state.canOcclude()) {
-                continue;
+            if (!(bx == startX && by == startY && bz == startZ)) {
+                var state = minecraft.level.getBlockState(new BlockPos(bx, by, bz));
+                if (!state.isAir()) {
+                    boolean soft = state.is(net.minecraft.tags.BlockTags.LEAVES)
+                            || state.is(net.minecraft.tags.BlockTags.WOOL);
+                    boolean glass = state.getBlock() instanceof net.minecraft.world.level.block.TransparentBlock
+                            || state.is(net.minecraft.tags.BlockTags.IMPERMEABLE);
+                    boolean closedDoor = state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
+                            && !state.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
+                    boolean closedTrapdoor = state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock
+                            && !state.getValue(net.minecraft.world.level.block.TrapDoorBlock.OPEN);
+                    if (soft || glass || closedDoor || closedTrapdoor || state.canOcclude()) {
+                        occ = com.itmecasey.barelyheard.core.SpatialAudio.occlusionStep(occ, soft, glass);
+                    }
+                }
             }
-            boolean soft = state.is(net.minecraft.tags.BlockTags.LEAVES) || state.is(net.minecraft.tags.BlockTags.WOOL);
-            boolean glass = state.getBlock() instanceof net.minecraft.world.level.block.TransparentBlock
-                    || state.is(net.minecraft.tags.BlockTags.IMPERMEABLE);
-            occ = com.itmecasey.barelyheard.core.SpatialAudio.occlusionStep(occ, soft, glass);
+            if (tMaxX < tMaxY) {
+                if (tMaxX < tMaxZ) {
+                    bx += stepX;
+                    tMaxX += tDeltaX;
+                } else {
+                    bz += stepZ;
+                    tMaxZ += tDeltaZ;
+                }
+            } else {
+                if (tMaxY < tMaxZ) {
+                    by += stepY;
+                    tMaxY += tDeltaY;
+                } else {
+                    bz += stepZ;
+                    tMaxZ += tDeltaZ;
+                }
+            }
         }
         return occ;
     }

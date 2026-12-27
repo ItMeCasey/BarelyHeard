@@ -33,30 +33,30 @@ public final class SpatialAudio {
         // Gentle exponential air absorption so distant shots/steps lose sharp highs naturally.
         double airRaw = Math.exp(-Math.max(0.0, d - 6.0) * 0.018);
         double airHf = 1.0 + (airRaw - 1.0) * airS;
-        // Wall/door/floor occlusion heavily attenuates highs and moderately reduces overall volume.
-        double occGain = 1.0 - occ * 0.62 * occS;
-        double occHf = 1.0 - occ * 0.88 * occS;
+        // Wall/door/floor occlusion heavily attenuates both highs and overall volume (clearly audible per block).
+        double occGain = Math.pow(0.14, occ * occS);
+        double occHf = Math.pow(0.03, occ * occS);
 
         double targetGain = roomLevel * occGain;
         double targetHf = roomHighs * airHf * occHf;
 
-        float gain = (float) clamp(1.0 + (targetGain - 1.0) * s, 0.12, 1.0);
-        float gainHf = (float) clamp(1.0 + (targetHf - 1.0) * s, 0.06, 1.0);
+        float gain = (float) clamp(1.0 + (targetGain - 1.0) * s, 0.10, 1.0);
+        float gainHf = (float) clamp(1.0 + (targetHf - 1.0) * s, 0.04, 1.0);
         float rolloff = (float) clamp(1.0 + (baseRolloff - 1.0) * s, 0.5, 3.0);
         return new Params(gain, gainHf, rolloff);
     }
 
     /** Accumulates occlusion factor [0..1] along a ray from sound source to listener ears. */
     public static double occlusionStep(double current, boolean soft, boolean glass) {
-        double add = soft ? 0.28 : glass ? 0.16 : 0.42;
+        double add = soft ? 0.32 : glass ? 0.22 : 0.55;
         return clamp(current + add, 0.0, 1.0);
     }
 
-    /** Eases direct wall occlusion when an adjacent open doorway or window lets sound leak past. */
+    /** Eases direct wall occlusion slightly when an adjacent open doorway or window lets sound leak past. */
     public static double diffract(double center, double left, double right) {
         double openSide = Math.min(left, right);
         if (openSide < center) {
-            return clamp(center * 0.55 + openSide * 0.45, 0.0, 1.0);
+            return clamp(center * 0.75 + openSide * 0.25, 0.0, 1.0);
         }
         return clamp(center, 0.0, 1.0);
     }

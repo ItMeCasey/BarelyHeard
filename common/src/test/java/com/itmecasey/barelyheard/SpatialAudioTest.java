@@ -21,7 +21,15 @@ class SpatialAudioTest {
         SpatialAudio.Params near = SpatialAudio.compute(5.0, 0.0, 1.0F, 1.0F, 1.0F);
         SpatialAudio.Params far = SpatialAudio.compute(60.0, 0.0, 1.0F, 1.0F, 1.0F);
         assertTrue(far.gainHf() < near.gainHf() * 0.6F, "60m sound should lose substantial highs");
-        assertTrue(far.gainHf() >= 0.06F);
+        assertTrue(far.gainHf() >= 0.04F);
+    }
+
+    @Test
+    void singleSolidWallStronglyMufflesAndReducesVolume() {
+        double oneWall = SpatialAudio.occlusionStep(0.0, false, false);
+        SpatialAudio.Params p = SpatialAudio.compute(8.0, oneWall, 1.0F, 1.0F, 1.0F);
+        assertTrue(p.gain() < 0.45F, "1 solid wall should reduce volume substantially, got " + p.gain());
+        assertTrue(p.gainHf() < 0.25F, "1 solid wall should heavily muffle highs, got " + p.gainHf());
     }
 
     @Test

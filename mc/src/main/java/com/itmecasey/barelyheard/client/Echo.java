@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
  * natural rolloff, and OpenAL Soft HRTF) running on the OpenAL sound thread.
  */
 public final class Echo {
-    private static final int MAX_CACHE = 512;
+    private static final int MAX_CACHE = 1024;
     private static final ConcurrentHashMap<Long, Float> OCCLUSION_CACHE = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<Integer, Integer> SOURCE_FILTERS = new ConcurrentHashMap<>();
 
@@ -28,6 +28,8 @@ public final class Echo {
     private static int filter;
     private static boolean unsupported;
     private static boolean hrtfChecked;
+    private static boolean loggedOccluded;
+    private static int errorLogs;
     private static volatile float[] current = plain();
     private static volatile float strength = 1.0F;
     private static volatile float occlusionStrength = 1.0F;
@@ -87,7 +89,8 @@ public final class Echo {
         if (OCCLUSION_CACHE.size() >= MAX_CACHE) {
             OCCLUSION_CACHE.clear();
         }
-        OCCLUSION_CACHE.put(packPos((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)),
+        // Quantize using float cast so the cache key always matches OpenAL's float AL_POSITION.
+        OCCLUSION_CACHE.put(packPos((int) Math.floor((float) x), (int) Math.floor((float) y), (int) Math.floor((float) z)),
                 Math.max(0.0F, Math.min(1.0F, occlusion)));
     }
 
@@ -226,7 +229,19 @@ public final class Echo {
         EXTEfx.alFilterf(f, EXTEfx.AL_LOWPASS_GAINHF, params.gainHf());
         AL10.alSourcei(source, EXTEfx.AL_DIRECT_FILTER, f);
         AL10.alSourcef(source, AL10.AL_ROLLOFF_FACTOR, params.rolloff());
-        AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, slot, 0, EXTEfx.AL_FILTER_NULL);
-        AL10.alGetError();
+        // Filter the wet reverb send too so occluded sounds don't leak bright reverb through walls.
+        AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, slot, 0, f);
+        int err = AL10.alGetError();
+        if (err != AL10.AL_NO_ERROR && errorLogs < 5) {
+            errorLogs++;
+            LoggerFactory.getLogger("barelyheard").warn("Spatial audio: OpenAL error {} applying filter {} to source {} (occ={}, gain={}, gainHf={})",
+                    err, f, source, occ, params.gain(), params.gainHf());
+        } else if (!loggedOccluded && occ > 0.05F) {
+            loggedOccluded = true;
+            LoggerFactory.getLogger("barelyheard").info("Spatial audio: occluded source {} at dist={} occ={} -> gain={}, gainHf={}, rolloff={} (filter={})",
+                    source, String.format("%.1f", distance), String.format("%.2f", occ),
+                    String.format("%.2f", params.gain()), String.format("%.2f", params.gainHf()),
+                    String.format("%.2f", params.rolloff()), f);
+        }
     }
 }
