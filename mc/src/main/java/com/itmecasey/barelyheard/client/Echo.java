@@ -59,6 +59,11 @@ public final class Echo {
         return from + (to - from) * amount;
     }
 
+    /** Returns whether any spatial audio or room reverb effect is currently active. */
+    static boolean active() {
+        return on;
+    }
+
     /** Updates the listener ear position and individual spatial-audio controls from the client thread. */
     public static void setListener(double x, double y, double z, float effectStrength,
             float occStrength, float airStrength, float rolloff, boolean wantHrtf) {
@@ -73,6 +78,8 @@ public final class Echo {
             hrtfEnabled = wantHrtf;
             hrtfChecked = false;
         }
+        float[] vals = current;
+        on = SpatialAudio.hasEffects(strength, vals[1], vals[4], vals[5]);
     }
 
     /** Records a raycasted wall-occlusion value [0..1] for a quantized world position. */
@@ -91,7 +98,7 @@ public final class Echo {
     /** Takes the new room numbers; runs on the sound thread. */
     static void update(float[] values) {
         current = values;
-        on = strength > 0.005F || values[1] > 0.005F || values[4] < 0.995F || values[5] < 0.995F;
+        on = SpatialAudio.hasEffects(strength, values[1], values[4], values[5]);
         if (unsupported || !ready()) {
             return;
         }
@@ -152,6 +159,8 @@ public final class Echo {
             LoggerFactory.getLogger("barelyheard").warn("This audio device cannot do reverb; effects are off");
             return false;
         }
+        LoggerFactory.getLogger("barelyheard").info("Spatial audio: EFX initialized (effect={}, slot={}, filter={})",
+                effect, slot, filter);
         update(current);
         return true;
     }

@@ -1,6 +1,7 @@
 package com.itmecasey.barelyheard;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.itmecasey.barelyheard.core.SpatialAudio;
@@ -59,5 +60,20 @@ class SpatialAudioTest {
         assertEquals(0, SpatialAudio.delayTicks(10.0, 1.0F));
         assertTrue(SpatialAudio.delayTicks(85.0, 1.0F) >= 4);
         assertEquals(40, SpatialAudio.delayTicks(2000.0, 1.0F));
+    }
+
+    @Test
+    void activeAndShouldApplyTrackSteadyStateAndTransitions() {
+        assertFalse(SpatialAudio.hasEffects(0.0F, 0.0F, 1.0F, 1.0F));
+        assertTrue(SpatialAudio.hasEffects(1.0F, 0.0F, 1.0F, 1.0F), "effects stay active in open air for occlusion/air absorption");
+        assertTrue(SpatialAudio.hasEffects(0.0F, 0.2F, 1.0F, 1.0F));
+        assertTrue(SpatialAudio.hasEffects(0.0F, 0.0F, 0.8F, 1.0F));
+        assertTrue(SpatialAudio.hasEffects(0.0F, 0.0F, 1.0F, 0.7F));
+
+        assertFalse(SpatialAudio.shouldApply(false, false, false));
+        assertTrue(SpatialAudio.shouldApply(false, true, true), "must apply while active even when room values are unchanged");
+        assertTrue(SpatialAudio.shouldApply(false, true, false));
+        assertTrue(SpatialAudio.shouldApply(false, false, true), "must apply once when turning off to clear filters");
+        assertTrue(SpatialAudio.shouldApply(true, false, false));
     }
 }

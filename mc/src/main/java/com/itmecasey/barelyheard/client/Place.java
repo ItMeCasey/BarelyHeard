@@ -1,6 +1,7 @@
 package com.itmecasey.barelyheard.client;
 
 import com.itmecasey.barelyheard.core.Settings;
+import com.itmecasey.barelyheard.core.SpatialAudio;
 import com.itmecasey.barelyheard.core.Surroundings;
 import com.itmecasey.barelyheard.version.Mc;
 import java.util.Arrays;
@@ -21,6 +22,7 @@ public final class Place {
     private static Surroundings here = Surroundings.OPEN;
     private static float[] values = Echo.plain();
     private static float[] sent = Echo.plain();
+    private static boolean wasActive;
 
     private Place() {
     }
@@ -66,10 +68,19 @@ public final class Place {
             next[i] = Math.abs(target[i] - values[i]) < 0.01F ? target[i] : values[i] + (target[i] - values[i]) * 0.2F;
         }
         values = next;
-        if (ticks % 2 == 0 && !Arrays.equals(values, sent)) {
-            float[] send = values.clone();
-            sent = send;
-            Mc.onSoundThread(() -> Echo.update(send), Echo::apply);
+        if (ticks % 2 == 0) {
+            boolean valuesChanged = !Arrays.equals(values, sent);
+            boolean active = Echo.active();
+            if (SpatialAudio.shouldApply(valuesChanged, active, wasActive)) {
+                wasActive = active;
+                if (valuesChanged) {
+                    float[] send = values.clone();
+                    sent = send;
+                    Mc.onSoundThread(() -> Echo.update(send), Echo::apply);
+                } else {
+                    Mc.onSoundThread(() -> {}, Echo::apply);
+                }
+            }
         }
     }
 

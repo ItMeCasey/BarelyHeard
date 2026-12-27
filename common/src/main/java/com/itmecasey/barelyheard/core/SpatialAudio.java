@@ -70,6 +70,20 @@ public final class SpatialAudio {
         return (int) Math.min(40, Math.round(ticks));
     }
 
+    /** Returns true when any room reverb, filter, or per-source spatial effect is active. */
+    public static boolean hasEffects(float strength, float reverbGain, float roomLevel, float roomHighs) {
+        return strength > 0.005F || reverbGain > 0.005F || roomLevel < 0.995F || roomHighs < 0.995F;
+    }
+
+    /**
+     * Returns true when active sound sources should have {@code Echo.apply} run this tick:
+     * when room values changed, while effects are active (so newly started or moved sources get filtered),
+     * or on the transition from active to inactive (so filters are detached cleanly).
+     */
+    public static boolean shouldApply(boolean valuesChanged, boolean active, boolean wasActive) {
+        return valuesChanged || active || wasActive;
+    }
+
     private static double clamp(double v, double min, double max) {
         return Math.max(min, Math.min(max, v));
     }

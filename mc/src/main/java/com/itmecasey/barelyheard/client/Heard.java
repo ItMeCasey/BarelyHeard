@@ -200,24 +200,28 @@ public final class Heard {
             }
         }
         // ambience is not something to point at
-        if (minecraft.player == null || !SETTINGS.on(Settings.ENABLED) || sound.isRelative()
-                || id.startsWith("barelyheard:")
+        if (minecraft.player == null || sound.isRelative() || id.startsWith("barelyheard:")
                 || sound.getAttenuation() == SoundInstance.Attenuation.NONE || sound.getSource() == SoundSource.MUSIC) {
             return;
         }
         var feet = minecraft.player.position();
         double distance = feet.distanceTo(new net.minecraft.world.phys.Vec3(sound.getX(), sound.getY(), sound.getZ()));
-        if (minecraft.level != null && SETTINGS.on(Settings.EFFECTS) && SETTINGS.on(Settings.OCCLUSION)
-                && distance > 1.5 && distance <= 96.0) {
-            long k = (((long) (int) Math.floor(sound.getX()) & 0x3FFFFFFL) << 38)
-                    | (((long) (int) Math.floor(sound.getZ()) & 0x3FFFFFFL) << 12)
-                    | ((long) (int) Math.floor(sound.getY()) & 0xFFFL);
-            if (TRACKED_OCC.size() >= MAX_TRACKED_OCC) {
-                TRACKED_OCC.remove(TRACKED_OCC.keySet().iterator().next());
+        if (minecraft.level != null && SETTINGS.on(Settings.EFFECTS)) {
+            if (SETTINGS.on(Settings.OCCLUSION) && distance > 1.5 && distance <= 96.0) {
+                long k = (((long) (int) Math.floor(sound.getX()) & 0x3FFFFFFL) << 38)
+                        | (((long) (int) Math.floor(sound.getZ()) & 0x3FFFFFFL) << 12)
+                        | ((long) (int) Math.floor(sound.getY()) & 0xFFFL);
+                if (TRACKED_OCC.size() >= MAX_TRACKED_OCC) {
+                    TRACKED_OCC.remove(TRACKED_OCC.keySet().iterator().next());
+                }
+                TRACKED_OCC.put(k, new TrackedPos(sound.getX(), sound.getY(), sound.getZ(), ticks));
+                Echo.recordOcclusion(sound.getX(), sound.getY(), sound.getZ(),
+                        sampleOcclusion(minecraft, sound.getX(), sound.getY(), sound.getZ()));
             }
-            TRACKED_OCC.put(k, new TrackedPos(sound.getX(), sound.getY(), sound.getZ(), ticks));
-            Echo.recordOcclusion(sound.getX(), sound.getY(), sound.getZ(),
-                    sampleOcclusion(minecraft, sound.getX(), sound.getY(), sound.getZ()));
+            Mc.onSoundThread(() -> {}, Echo::apply);
+        }
+        if (!SETTINGS.on(Settings.ENABLED)) {
+            return;
         }
         if (distance > SETTINGS.number(Settings.MAX_RANGE) || range > 0 && distance > range + 2) {
             return;
