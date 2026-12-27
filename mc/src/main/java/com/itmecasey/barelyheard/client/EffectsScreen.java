@@ -16,9 +16,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/** Sound effects by place: on or off, how strong, and which places get them. */
+/** Sound effects by place plus individual per-sound spatial audio controls. */
 public class EffectsScreen extends CoreScreen {
-    private static final int WIDTH = 220;
+    private static final int WIDTH = 260;
     /** Every place with an effect; open ground has none. */
     private static final Surroundings[] PLACES = java.util.Arrays.stream(Surroundings.values())
             .filter(place -> place != Surroundings.OPEN).toArray(Surroundings[]::new);
@@ -26,7 +26,7 @@ public class EffectsScreen extends CoreScreen {
     private final Screen parent;
 
     public EffectsScreen(Screen parent) {
-        super(Component.translatable("gui.barelyheard.effects"), WIDTH, 216);
+        super(Component.translatable("gui.barelyheard.effects"), WIDTH, 232);
         this.parent = parent;
     }
 
@@ -56,18 +56,42 @@ public class EffectsScreen extends CoreScreen {
     protected void initWidgets() {
         int left = panelLeft() + 8;
         int top = panelTop() + 20;
+        int col2 = left + 124;
         addRenderableWidget(new TipCheckBox(left, top, () -> Heard.SETTINGS.on(Settings.EFFECTS),
                 () -> Heard.SETTINGS.toggle(Settings.EFFECTS),
                 Component.translatable("gui.barelyheard.effects"),
                 Component.translatable("gui.barelyheard.tip.effects")));
-        addRenderableWidget(new ValueSlider(left + 70, top + 16, WIDTH - 86, 0, 100,
+        addRenderableWidget(new TextButton(col2, top, WIDTH - 140,
+                Component.translatable("gui.barelyheard.ambience"), () -> Mc.open(new AmbienceScreen(this))));
+        addRenderableWidget(new ValueSlider(left + 64, top + 16, WIDTH - 80, 0, 100,
                 () -> Heard.SETTINGS.number(Settings.EFFECT_STRENGTH),
                 value -> Heard.SETTINGS.set(Settings.EFFECT_STRENGTH, value),
                 Component.translatable("gui.barelyheard.strength")));
-        addRenderableWidget(new TextButton(left + 70, top, WIDTH - 86,
-                Component.translatable("gui.barelyheard.ambience"), () -> Mc.open(new AmbienceScreen(this))));
+
+        // Individual spatial audio toggles
+        addRenderableWidget(new TipCheckBox(left, top + 34, () -> Heard.SETTINGS.on(Settings.OCCLUSION),
+                () -> Heard.SETTINGS.toggle(Settings.OCCLUSION),
+                Component.literal("Walls"),
+                Component.literal("Muffle sounds behind walls, doors, and floors")));
+        addRenderableWidget(new TipCheckBox(col2, top + 34, () -> Heard.SETTINGS.on(Settings.AIR_ABSORPTION),
+                () -> Heard.SETTINGS.toggle(Settings.AIR_ABSORPTION),
+                Component.literal("Distance"),
+                Component.literal("Roll off sharp highs with distance")));
+        addRenderableWidget(new TipCheckBox(left, top + 49, () -> Heard.SETTINGS.on(Settings.HRTF),
+                () -> Heard.SETTINGS.toggle(Settings.HRTF),
+                Component.literal("HRTF"),
+                Component.literal("OpenAL Soft headphone 3D directionality")));
+        addRenderableWidget(new TipCheckBox(col2, top + 49, () -> Heard.SETTINGS.on(Settings.SPEED_OF_SOUND),
+                () -> Heard.SETTINGS.toggle(Settings.SPEED_OF_SOUND),
+                Component.literal("Speed Delay"),
+                Component.literal("Realistic arrival delay on distant sounds")));
+        addRenderableWidget(new ValueSlider(left + 64, top + 66, WIDTH - 80, 50, 300,
+                () -> Heard.SETTINGS.number(Settings.ROLLOFF),
+                value -> Heard.SETTINGS.set(Settings.ROLLOFF, value),
+                Component.literal("Rolloff %")));
+
         // a click turns a place on or off
-        addRenderableWidget(new ScrollList(left, top + 46, WIDTH - 16, 140, this::rows, () -> -1,
+        addRenderableWidget(new ScrollList(left, top + 90, WIDTH - 16, 112, this::rows, () -> -1,
                 index -> Heard.SETTINGS.put(Settings.EFFECTS_OFF, PLACES[index].key(),
                         off(PLACES[index]) ? null : "off")));
     }
@@ -77,7 +101,9 @@ public class EffectsScreen extends CoreScreen {
         super.drawBackground(canvas, mouseX, mouseY, partialTick);
         canvas.text(Component.translatable("gui.barelyheard.strength"), panelLeft() + 8, panelTop() + 38,
                 canvas.color(Color.TEXT));
+        canvas.text(Component.literal("Rolloff"), panelLeft() + 8, panelTop() + 88,
+                canvas.color(Color.TEXT));
         canvas.text(Component.translatable("gui.barelyheard.now", name(Place.here())), panelLeft() + 8,
-                panelTop() + 54, canvas.color(Color.TEXT_MUTED));
+                panelTop() + 100, canvas.color(Color.TEXT_MUTED));
     }
 }

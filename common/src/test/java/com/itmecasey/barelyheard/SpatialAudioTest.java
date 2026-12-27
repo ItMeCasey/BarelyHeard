@@ -49,4 +49,15 @@ class SpatialAudioTest {
         assertEquals(1.0F, noAir.gainHf(), 1e-4F);
         assertEquals(1.8F, noAir.rolloff(), 1e-4F);
     }
+
+    @Test
+    void doorwayDiffractionAndSpeedOfSoundDelay() {
+        double blocked = SpatialAudio.diffract(0.84, 0.84, 0.84);
+        double doorway = SpatialAudio.diffract(0.84, 0.0, 0.84);
+        assertTrue(doorway < blocked, "open flanking doorway should reduce muffling");
+
+        assertEquals(0, SpatialAudio.delayTicks(10.0, 1.0F));
+        assertTrue(SpatialAudio.delayTicks(85.0, 1.0F) >= 4);
+        assertEquals(40, SpatialAudio.delayTicks(2000.0, 1.0F));
+    }
 }

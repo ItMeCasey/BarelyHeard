@@ -29,8 +29,20 @@ import net.minecraft.sounds.SoundSource;
 /** Everything the client knows about what it hears. */
 public final class Heard {
     private static final int HISTORY = 60;
+    private static final int MAX_TRACKED_OCC = 128;
+    private static final long OCC_TTL_TICKS = 100L;
     /** Keeps a silenced loop playing, so it comes back when it is no longer silenced. */
     private static final float ALMOST_SILENT = 0.0001F;
+
+    private record TrackedPos(double x, double y, double z, long lastTick) {
+    }
+
+    private record DelayedSound(net.minecraft.client.resources.sounds.SoundInstance sound, long playAt) {
+    }
+
+    private static final Map<Long, TrackedPos> TRACKED_OCC = new LinkedHashMap<>();
+    private static final List<DelayedSound> DELAYED = new ArrayList<>();
+    private static boolean playingDelayed;
 
     public static final Settings SETTINGS = Scripts.SETTINGS;
     public static final Radar RADAR = new Radar();
@@ -108,6 +120,13 @@ public final class Heard {
             Mufflers.LOADED.clear();
             OUTLINES.clear();
             RADAR.clear();
+            TRACKED_OCC.clear();
+            DELAYED.clear();
+        } else if (minecraft.level != null) {
+            flushDelayed(minecraft);
+            if (ticks % 10 == 0 && SETTINGS.on(Settings.EFFECTS) && SETTINGS.on(Settings.OCCLUSION)) {
+                refreshOcclusion(minecraft);
+            }
         }
         int now = around(minecraft);
         if (now != muffled || SETTINGS.revision() != seenRevision) {
@@ -190,6 +209,13 @@ public final class Heard {
         double distance = feet.distanceTo(new net.minecraft.world.phys.Vec3(sound.getX(), sound.getY(), sound.getZ()));
         if (minecraft.level != null && SETTINGS.on(Settings.EFFECTS) && SETTINGS.on(Settings.OCCLUSION)
                 && distance > 1.5 && distance <= 96.0) {
+            long k = (((long) (int) Math.floor(sound.getX()) & 0x3FFFFFFL) << 38)
+                    | (((long) (int) Math.floor(sound.getZ()) & 0x3FFFFFFL) << 12)
+                    | ((long) (int) Math.floor(sound.getY()) & 0xFFFL);
+            if (TRACKED_OCC.size() >= MAX_TRACKED_OCC) {
+                TRACKED_OCC.remove(TRACKED_OCC.keySet().iterator().next());
+            }
+            TRACKED_OCC.put(k, new TrackedPos(sound.getX(), sound.getY(), sound.getZ(), ticks));
             Echo.recordOcclusion(sound.getX(), sound.getY(), sound.getZ(),
                     sampleOcclusion(minecraft, sound.getX(), sound.getY(), sound.getZ()));
         }
@@ -218,12 +244,86 @@ public final class Heard {
                 sound.getY(), sound.getZ(), ticks, color, style.always(), Faces.name(face), face));
     }
 
-    /** Fast bounded raymarch between a sound source and the player's ears to estimate wall/floor muffling [0..1]. */
+    /** Schedules a distant one-shot positional sound for speed-of-sound playback; returns true if delayed. */
+    public static boolean delayIfDistant(SoundInstance sound) {
+        if (playingDelayed || sound.isRelative() || sound.isLooping()
+                || sound.getAttenuation() == SoundInstance.Attenuation.NONE
+                || sound.getSource() == SoundSource.MUSIC || sound.getSource() == SoundSource.UI
+                || !SETTINGS.on(Settings.EFFECTS) || !SETTINGS.on(Settings.SPEED_OF_SOUND)) {
+            return false;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) {
+            return false;
+        }
+        double dist = mc.player.getEyePosition().distanceTo(new net.minecraft.world.phys.Vec3(sound.getX(), sound.getY(), sound.getZ()));
+        int wait = com.itmecasey.barelyheard.core.SpatialAudio.delayTicks(dist, SETTINGS.number(Settings.SPEED_OF_SOUND_SCALE) / 100.0F);
+        if (wait <= 0 || DELAYED.size() >= 48) {
+            return false;
+        }
+        DELAYED.add(new DelayedSound(sound, ticks + wait));
+        return true;
+    }
+
+    private static void flushDelayed(Minecraft minecraft) {
+        if (DELAYED.isEmpty()) {
+            return;
+        }
+        var it = DELAYED.iterator();
+        while (it.hasNext()) {
+            DelayedSound ds = it.next();
+            if (ticks >= ds.playAt()) {
+                it.remove();
+                playingDelayed = true;
+                try {
+                    minecraft.getSoundManager().play(ds.sound());
+                } finally {
+                    playingDelayed = false;
+                }
+            }
+        }
+    }
+
+    private static void refreshOcclusion(Minecraft minecraft) {
+        if (TRACKED_OCC.isEmpty()) {
+            return;
+        }
+        var it = TRACKED_OCC.entrySet().iterator();
+        while (it.hasNext()) {
+            TrackedPos tp = it.next().getValue();
+            if (ticks - tp.lastTick() > OCC_TTL_TICKS) {
+                it.remove();
+            } else {
+                Echo.recordOcclusion(tp.x(), tp.y(), tp.z(), sampleOcclusion(minecraft, tp.x(), tp.y(), tp.z()));
+            }
+        }
+    }
+
+    /** Fast bounded raymarch with ±0.9m doorway/window diffraction flanking rays [0..1]. */
     private static float sampleOcclusion(Minecraft minecraft, double sx, double sy, double sz) {
         var ears = minecraft.player.getEyePosition();
+        double center = rayOcclusion(minecraft, sx, sy, sz, ears.x, ears.y, ears.z);
+        if (center <= 0.05) {
+            return 0.0F;
+        }
+        // Horizontal perpendicular unit vector for flanking doorway/window probes
         double dx = ears.x - sx;
-        double dy = ears.y - sy;
         double dz = ears.z - sz;
+        double horiz = Math.hypot(dx, dz);
+        if (horiz < 2.0) {
+            return (float) center;
+        }
+        double px = -dz / horiz * 0.9;
+        double pz = dx / horiz * 0.9;
+        double left = rayOcclusion(minecraft, sx + px, sy, sz + pz, ears.x, ears.y, ears.z);
+        double right = rayOcclusion(minecraft, sx - px, sy, sz - pz, ears.x, ears.y, ears.z);
+        return (float) com.itmecasey.barelyheard.core.SpatialAudio.diffract(center, left, right);
+    }
+
+    private static double rayOcclusion(Minecraft minecraft, double sx, double sy, double sz, double ex, double ey, double ez) {
+        double dx = ex - sx;
+        double dy = ey - sy;
+        double dz = ez - sz;
         double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
         int steps = Math.min(20, Math.max(2, (int) Math.ceil(dist * 0.75)));
         double occ = 0.0;
@@ -247,6 +347,6 @@ public final class Heard {
                     || state.is(net.minecraft.tags.BlockTags.IMPERMEABLE);
             occ = com.itmecasey.barelyheard.core.SpatialAudio.occlusionStep(occ, soft, glass);
         }
-        return (float) occ;
+        return occ;
     }
 }

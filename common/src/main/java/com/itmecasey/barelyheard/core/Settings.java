@@ -51,6 +51,8 @@ public final class Settings {
     public static final String AIR_ABSORPTION_STRENGTH = number("effects.airAbsorptionStrength", 100, 0, 100);
     public static final String ROLLOFF = number("effects.rolloff", 135, 50, 300);
     public static final String HRTF = bool("effects.hrtf", true);
+    public static final String SPEED_OF_SOUND = bool("effects.speedOfSound", true);
+    public static final String SPEED_OF_SOUND_SCALE = number("effects.speedOfSoundScale", 100, 50, 200);
 
     public static final String AMBIENT = bool("ambient.biomes", false);
     public static final String AMBIENT_VOLUME = number("ambient.biomeVolume", 100, 0, 100);

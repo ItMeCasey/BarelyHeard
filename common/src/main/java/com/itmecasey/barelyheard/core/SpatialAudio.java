@@ -52,6 +52,24 @@ public final class SpatialAudio {
         return clamp(current + add, 0.0, 1.0);
     }
 
+    /** Eases direct wall occlusion when an adjacent open doorway or window lets sound leak past. */
+    public static double diffract(double center, double left, double right) {
+        double openSide = Math.min(left, right);
+        if (openSide < center) {
+            return clamp(center * 0.55 + openSide * 0.45, 0.0, 1.0);
+        }
+        return clamp(center, 0.0, 1.0);
+    }
+
+    /** Speed-of-sound propagation delay in Minecraft ticks (20 ticks/s, ~343 m/s). */
+    public static int delayTicks(double distance, float scale) {
+        if (!Double.isFinite(distance) || distance <= 18.0 || !Float.isFinite(scale) || scale <= 0.0F) {
+            return 0;
+        }
+        double ticks = (distance / 343.0) * 20.0 * scale;
+        return (int) Math.min(40, Math.round(ticks));
+    }
+
     private static double clamp(double v, double min, double max) {
         return Math.max(min, Math.min(max, v));
     }
