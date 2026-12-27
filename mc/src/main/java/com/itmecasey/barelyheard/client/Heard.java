@@ -188,7 +188,8 @@ public final class Heard {
         }
         var feet = minecraft.player.position();
         double distance = feet.distanceTo(new net.minecraft.world.phys.Vec3(sound.getX(), sound.getY(), sound.getZ()));
-        if (minecraft.level != null && distance > 1.5 && distance <= 96.0) {
+        if (minecraft.level != null && SETTINGS.on(Settings.EFFECTS) && SETTINGS.on(Settings.OCCLUSION)
+                && distance > 1.5 && distance <= 96.0) {
             Echo.recordOcclusion(sound.getX(), sound.getY(), sound.getZ(),
                     sampleOcclusion(minecraft, sound.getX(), sound.getY(), sound.getZ()));
         }

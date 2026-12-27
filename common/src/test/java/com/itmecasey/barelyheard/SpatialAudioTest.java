@@ -38,4 +38,15 @@ class SpatialAudioTest {
         assertEquals(1.0F, p.gainHf(), 1e-6F);
         assertEquals(1.0F, p.rolloff(), 1e-6F);
     }
+
+    @Test
+    void individualTogglesDisableSpecificEffects() {
+        SpatialAudio.Params noOcc = SpatialAudio.compute(12.0, 1.0, 1.0F, 1.0F, 1.0F, 0.0F, 1.0F, 1.0F);
+        assertEquals(1.0F, noOcc.gain(), 1e-4F);
+        assertEquals(1.0F, noOcc.rolloff(), 1e-4F);
+
+        SpatialAudio.Params noAir = SpatialAudio.compute(80.0, 0.0, 1.0F, 1.0F, 1.0F, 1.0F, 0.0F, 1.8F);
+        assertEquals(1.0F, noAir.gainHf(), 1e-4F);
+        assertEquals(1.8F, noAir.rolloff(), 1e-4F);
+    }
 }

@@ -50,11 +50,15 @@ public final class Place {
         }
         boolean wanted = settings.on(Settings.EFFECTS) && !settings.map(Settings.EFFECTS_OFF).containsKey(here.key());
         float strength = wanted ? settings.number(Settings.EFFECT_STRENGTH) / 100.0F : 0.0F;
+        float occStrength = settings.on(Settings.OCCLUSION) ? settings.number(Settings.OCCLUSION_STRENGTH) / 100.0F : 0.0F;
+        float airStrength = settings.on(Settings.AIR_ABSORPTION) ? settings.number(Settings.AIR_ABSORPTION_STRENGTH) / 100.0F : 0.0F;
+        float rolloff = settings.number(Settings.ROLLOFF) / 100.0F;
+        boolean wantHrtf = settings.on(Settings.EFFECTS) && settings.on(Settings.HRTF);
         if (minecraft.player != null) {
             Vec3 ears = minecraft.player.getEyePosition();
-            Echo.setListener(ears.x, ears.y, ears.z, strength);
+            Echo.setListener(ears.x, ears.y, ears.z, strength, occStrength, airStrength, rolloff, wantHrtf);
         } else {
-            Echo.setListener(0, 0, 0, 0.0F);
+            Echo.setListener(0, 0, 0, 0.0F, 0.0F, 0.0F, 1.0F, wantHrtf);
         }
         float[] target = wanted ? Echo.target(here, strength) : Echo.plain();
         float[] next = new float[values.length];

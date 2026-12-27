@@ -45,6 +45,12 @@ public final class Settings {
     public static final String EFFECTS = bool("effects.enabled", false);
     public static final String EFFECT_STRENGTH = number("effects.strength", 100, 0, 100);
     public static final String EFFECTS_OFF = list("effects.off");
+    public static final String OCCLUSION = bool("effects.occlusion", true);
+    public static final String OCCLUSION_STRENGTH = number("effects.occlusionStrength", 100, 0, 100);
+    public static final String AIR_ABSORPTION = bool("effects.airAbsorption", true);
+    public static final String AIR_ABSORPTION_STRENGTH = number("effects.airAbsorptionStrength", 100, 0, 100);
+    public static final String ROLLOFF = number("effects.rolloff", 135, 50, 300);
+    public static final String HRTF = bool("effects.hrtf", true);
 
     public static final String AMBIENT = bool("ambient.biomes", false);
     public static final String AMBIENT_VOLUME = number("ambient.biomeVolume", 100, 0, 100);

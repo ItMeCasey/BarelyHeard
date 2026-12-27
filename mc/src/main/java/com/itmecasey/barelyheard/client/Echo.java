@@ -30,6 +30,10 @@ public final class Echo {
     private static boolean hrtfChecked;
     private static volatile float[] current = plain();
     private static volatile float strength = 1.0F;
+    private static volatile float occlusionStrength = 1.0F;
+    private static volatile float airAbsorptionStrength = 1.0F;
+    private static volatile float rolloffFactor = 1.35F;
+    private static volatile boolean hrtfEnabled = true;
     private static volatile float listenerX;
     private static volatile float listenerY;
     private static volatile float listenerZ;
@@ -55,12 +59,20 @@ public final class Echo {
         return from + (to - from) * amount;
     }
 
-    /** Updates the listener ear position and effect strength from the client thread. */
-    public static void setListener(double x, double y, double z, float effectStrength) {
+    /** Updates the listener ear position and individual spatial-audio controls from the client thread. */
+    public static void setListener(double x, double y, double z, float effectStrength,
+            float occStrength, float airStrength, float rolloff, boolean wantHrtf) {
         listenerX = (float) x;
         listenerY = (float) y;
         listenerZ = (float) z;
         strength = Math.max(0.0F, Math.min(1.0F, effectStrength));
+        occlusionStrength = Math.max(0.0F, Math.min(1.0F, occStrength));
+        airAbsorptionStrength = Math.max(0.0F, Math.min(1.0F, airStrength));
+        rolloffFactor = Math.max(0.5F, Math.min(3.0F, rolloff));
+        if (hrtfEnabled != wantHrtf) {
+            hrtfEnabled = wantHrtf;
+            hrtfChecked = false;
+        }
     }
 
     /** Records a raycasted wall-occlusion value [0..1] for a quantized world position. */
@@ -112,10 +124,10 @@ public final class Echo {
                 return;
             }
             try (MemoryStack stack = MemoryStack.stackPush()) {
-                IntBuffer attrs = stack.ints(SOFTHRTF.ALC_HRTF_SOFT, ALC10.ALC_TRUE, 0);
+                IntBuffer attrs = stack.ints(SOFTHRTF.ALC_HRTF_SOFT, hrtfEnabled ? ALC10.ALC_TRUE : ALC10.ALC_FALSE, 0);
                 boolean ok = SOFTHRTF.alcResetDeviceSOFT(device, attrs);
                 int status = ALC10.alcGetInteger(device, SOFTHRTF.ALC_HRTF_STATUS_SOFT);
-                LoggerFactory.getLogger("barelyheard").info("Spatial audio: EFX ready, HRTF reset={} status={}", ok, status);
+                LoggerFactory.getLogger("barelyheard").info("Spatial audio: EFX ready, HRTF wanted={} reset={} status={}", hrtfEnabled, ok, status);
             }
         } catch (Throwable t) {
             LoggerFactory.getLogger("barelyheard").debug("Spatial audio: HRTF probe skipped: {}", t.getMessage());
@@ -197,7 +209,8 @@ public final class Echo {
         double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
         float occ = OCCLUSION_CACHE.getOrDefault(packPos((int) Math.floor(pos[0]), (int) Math.floor(pos[1]), (int) Math.floor(pos[2])), 0.0F);
         float[] vals = current;
-        SpatialAudio.Params params = SpatialAudio.compute(distance, occ, vals[4], vals[5], strength);
+        SpatialAudio.Params params = SpatialAudio.compute(distance, occ, vals[4], vals[5], strength,
+                occlusionStrength, airAbsorptionStrength, rolloffFactor);
 
         int f = sourceFilter(source);
         EXTEfx.alFilterf(f, EXTEfx.AL_LOWPASS_GAIN, params.gain());
