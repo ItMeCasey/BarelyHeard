@@ -188,6 +188,10 @@ public final class Heard {
         }
         var feet = minecraft.player.position();
         double distance = feet.distanceTo(new net.minecraft.world.phys.Vec3(sound.getX(), sound.getY(), sound.getZ()));
+        if (minecraft.level != null && distance > 1.5 && distance <= 96.0) {
+            Echo.recordOcclusion(sound.getX(), sound.getY(), sound.getZ(),
+                    sampleOcclusion(minecraft, sound.getX(), sound.getY(), sound.getZ()));
+        }
         if (distance > SETTINGS.number(Settings.MAX_RANGE) || range > 0 && distance > range + 2) {
             return;
         }
@@ -211,5 +215,37 @@ public final class Heard {
         int color = style.color() != 0 ? style.color() : byKind.color() != 0 ? byKind.color() : kind.color;
         RADAR.add(new Radar.Heard(kind, id, subtitle != null ? subtitle : Component.literal(id), sound.getX(),
                 sound.getY(), sound.getZ(), ticks, color, style.always(), Faces.name(face), face));
+    }
+
+    /** Fast bounded raymarch between a sound source and the player's ears to estimate wall/floor muffling [0..1]. */
+    private static float sampleOcclusion(Minecraft minecraft, double sx, double sy, double sz) {
+        var ears = minecraft.player.getEyePosition();
+        double dx = ears.x - sx;
+        double dy = ears.y - sy;
+        double dz = ears.z - sz;
+        double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        int steps = Math.min(20, Math.max(2, (int) Math.ceil(dist * 0.75)));
+        double occ = 0.0;
+        long lastKey = Long.MIN_VALUE;
+        for (int i = 1; i < steps && occ < 1.0; i++) {
+            double t = i / (double) steps;
+            int bx = (int) Math.floor(sx + dx * t);
+            int by = (int) Math.floor(sy + dy * t);
+            int bz = (int) Math.floor(sz + dz * t);
+            long key = (((long) bx & 0x3FFFFFFL) << 38) | (((long) bz & 0x3FFFFFFL) << 12) | ((long) by & 0xFFFL);
+            if (key == lastKey) {
+                continue;
+            }
+            lastKey = key;
+            var state = minecraft.level.getBlockState(new BlockPos(bx, by, bz));
+            if (state.isAir() || !state.canOcclude()) {
+                continue;
+            }
+            boolean soft = state.is(net.minecraft.tags.BlockTags.LEAVES) || state.is(net.minecraft.tags.BlockTags.WOOL);
+            boolean glass = state.getBlock() instanceof net.minecraft.world.level.block.TransparentBlock
+                    || state.is(net.minecraft.tags.BlockTags.IMPERMEABLE);
+            occ = com.itmecasey.barelyheard.core.SpatialAudio.occlusionStep(occ, soft, glass);
+        }
+        return (float) occ;
     }
 }

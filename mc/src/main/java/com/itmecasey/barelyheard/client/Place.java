@@ -49,8 +49,14 @@ public final class Place {
             here = Surroundings.of(probe(minecraft));
         }
         boolean wanted = settings.on(Settings.EFFECTS) && !settings.map(Settings.EFFECTS_OFF).containsKey(here.key());
-        float[] target = wanted ? Echo.target(here, settings.number(Settings.EFFECT_STRENGTH) / 100.0F)
-                : Echo.plain();
+        float strength = wanted ? settings.number(Settings.EFFECT_STRENGTH) / 100.0F : 0.0F;
+        if (minecraft.player != null) {
+            Vec3 ears = minecraft.player.getEyePosition();
+            Echo.setListener(ears.x, ears.y, ears.z, strength);
+        } else {
+            Echo.setListener(0, 0, 0, 0.0F);
+        }
+        float[] target = wanted ? Echo.target(here, strength) : Echo.plain();
         float[] next = new float[values.length];
         for (int i = 0; i < next.length; i++) {
             next[i] = Math.abs(target[i] - values[i]) < 0.01F ? target[i] : values[i] + (target[i] - values[i]) * 0.2F;

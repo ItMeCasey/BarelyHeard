@@ -1,22 +1,40 @@
 package com.itmecasey.barelyheard.client;
 
+import com.itmecasey.barelyheard.core.SpatialAudio;
 import com.itmecasey.barelyheard.core.Surroundings;
+import java.nio.IntBuffer;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import org.lwjgl.openal.AL10;
 import org.lwjgl.openal.AL11;
+import org.lwjgl.openal.ALC10;
 import org.lwjgl.openal.EXTEfx;
+import org.lwjgl.openal.SOFTHRTF;
+import org.lwjgl.system.MemoryStack;
 import org.slf4j.LoggerFactory;
 
 /**
- * The reverb and muffling themselves, with OpenAL's effects extension. Everything here runs on the sound thread. One
- * reverb and one low pass filter are shared by every sound that comes from somewhere in the world.
+ * Room reverb plus per-sound spatial audio (wall occlusion, distance air-absorption,
+ * natural rolloff, and OpenAL Soft HRTF) running on the OpenAL sound thread.
  */
 public final class Echo {
+    private static final int MAX_CACHE = 512;
+    private static final ConcurrentHashMap<Long, Float> OCCLUSION_CACHE = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<Integer, Integer> SOURCE_FILTERS = new ConcurrentHashMap<>();
+
     private static int effect;
     private static int slot;
     private static int filter;
     private static boolean unsupported;
-    private static float[] current = plain();
-    private static boolean on;
+    private static boolean hrtfChecked;
+    private static volatile float[] current = plain();
+    private static volatile float strength = 1.0F;
+    private static volatile float listenerX;
+    private static volatile float listenerY;
+    private static volatile float listenerZ;
+    private static volatile boolean on;
+    private static int applyCount;
 
     private Echo() {
     }
@@ -26,21 +44,42 @@ public final class Echo {
         return new float[] {0.1F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F};
     }
 
-    static float[] target(Surroundings place, float strength) {
+    static float[] target(Surroundings place, float amount) {
         float[] plain = plain();
-        return new float[] {Math.max(0.1F, place.decay), place.echo * strength, place.delay,
-                mix(plain[3], place.brightness, strength), mix(plain[4], place.level, strength),
-                mix(plain[5], place.highs, strength)};
+        return new float[] {Math.max(0.1F, place.decay), place.echo * amount, place.delay,
+                mix(plain[3], place.brightness, amount), mix(plain[4], place.level, amount),
+                mix(plain[5], place.highs, amount)};
     }
 
     private static float mix(float from, float to, float amount) {
         return from + (to - from) * amount;
     }
 
-    /** Takes the new numbers; false means nothing is to be done to any sound. */
+    /** Updates the listener ear position and effect strength from the client thread. */
+    public static void setListener(double x, double y, double z, float effectStrength) {
+        listenerX = (float) x;
+        listenerY = (float) y;
+        listenerZ = (float) z;
+        strength = Math.max(0.0F, Math.min(1.0F, effectStrength));
+    }
+
+    /** Records a raycasted wall-occlusion value [0..1] for a quantized world position. */
+    public static void recordOcclusion(double x, double y, double z, float occlusion) {
+        if (OCCLUSION_CACHE.size() >= MAX_CACHE) {
+            OCCLUSION_CACHE.clear();
+        }
+        OCCLUSION_CACHE.put(packPos((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)),
+                Math.max(0.0F, Math.min(1.0F, occlusion)));
+    }
+
+    private static long packPos(int x, int y, int z) {
+        return (((long) x & 0x3FFFFFFL) << 38) | (((long) z & 0x3FFFFFFL) << 12) | ((long) y & 0xFFFL);
+    }
+
+    /** Takes the new room numbers; runs on the sound thread. */
     static void update(float[] values) {
         current = values;
-        on = values[1] > 0.005F || values[4] < 0.995F || values[5] < 0.995F;
+        on = strength > 0.005F || values[1] > 0.005F || values[4] < 0.995F || values[5] < 0.995F;
         if (unsupported || !ready()) {
             return;
         }
@@ -57,12 +96,40 @@ public final class Echo {
         AL10.alGetError();
     }
 
-    /** Makes the objects, again if the audio device changed under them. */
+    private static void tryEnableHrtf() {
+        if (hrtfChecked) {
+            return;
+        }
+        hrtfChecked = true;
+        try {
+            long context = org.lwjgl.openal.ALC10.alcGetCurrentContext();
+            if (context == 0L) {
+                return;
+            }
+            long device = ALC10.alcGetContextsDevice(context);
+            if (device == 0L || !ALC10.alcIsExtensionPresent(device, "ALC_SOFT_HRTF")) {
+                LoggerFactory.getLogger("barelyheard").info("Spatial audio: ALC_SOFT_HRTF not supported on this device");
+                return;
+            }
+            try (MemoryStack stack = MemoryStack.stackPush()) {
+                IntBuffer attrs = stack.ints(SOFTHRTF.ALC_HRTF_SOFT, ALC10.ALC_TRUE, 0);
+                boolean ok = SOFTHRTF.alcResetDeviceSOFT(device, attrs);
+                int status = ALC10.alcGetInteger(device, SOFTHRTF.ALC_HRTF_STATUS_SOFT);
+                LoggerFactory.getLogger("barelyheard").info("Spatial audio: EFX ready, HRTF reset={} status={}", ok, status);
+            }
+        } catch (Throwable t) {
+            LoggerFactory.getLogger("barelyheard").debug("Spatial audio: HRTF probe skipped: {}", t.getMessage());
+        }
+    }
+
+    /** Makes the shared OpenAL objects, again if the audio device changed under them. */
     private static boolean ready() {
         if (effect != 0 && EXTEfx.alIsEffect(effect)) {
             return true;
         }
+        SOURCE_FILTERS.clear();
         AL10.alGetError();
+        tryEnableHrtf();
         effect = EXTEfx.alGenEffects();
         EXTEfx.alEffecti(effect, EXTEfx.AL_EFFECT_TYPE, EXTEfx.AL_EFFECT_REVERB);
         slot = EXTEfx.alGenAuxiliaryEffectSlots();
@@ -77,15 +144,67 @@ public final class Echo {
         return true;
     }
 
-    /** Puts the effects on one source, or takes them off it. Music and interface sounds are left alone. */
+    private static int sourceFilter(int source) {
+        Integer existing = SOURCE_FILTERS.get(source);
+        if (existing != null && EXTEfx.alIsFilter(existing)) {
+            return existing;
+        }
+        int f = EXTEfx.alGenFilters();
+        EXTEfx.alFilteri(f, EXTEfx.AL_FILTER_TYPE, EXTEfx.AL_FILTER_LOWPASS);
+        if (AL10.alGetError() != AL10.AL_NO_ERROR || f == 0) {
+            return filter;
+        }
+        SOURCE_FILTERS.put(source, f);
+        return f;
+    }
+
+    private static void pruneFilters() {
+        Iterator<Map.Entry<Integer, Integer>> it = SOURCE_FILTERS.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<Integer, Integer> e = it.next();
+            if (!AL10.alIsSource(e.getKey())) {
+                if (EXTEfx.alIsFilter(e.getValue())) {
+                    EXTEfx.alDeleteFilters(e.getValue());
+                }
+                it.remove();
+            }
+        }
+        AL10.alGetError();
+    }
+
+    /** Applies room reverb plus per-source wall occlusion, distance air absorption, and rolloff. */
     public static void apply(int source) {
         if (unsupported || !on && effect == 0 || !ready()) {
             return;
         }
-        boolean wanted = on && AL10.alGetSourcei(source, AL10.AL_SOURCE_RELATIVE) != AL10.AL_TRUE;
-        AL10.alSourcei(source, EXTEfx.AL_DIRECT_FILTER, wanted ? filter : EXTEfx.AL_FILTER_NULL);
-        AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, wanted ? slot : EXTEfx.AL_EFFECTSLOT_NULL, 0,
-                EXTEfx.AL_FILTER_NULL);
+        if ((++applyCount & 63) == 0 && SOURCE_FILTERS.size() > 32) {
+            pruneFilters();
+        }
+        boolean positional = AL10.alGetSourcei(source, AL10.AL_SOURCE_RELATIVE) != AL10.AL_TRUE;
+        if (!on || !positional) {
+            AL10.alSourcei(source, EXTEfx.AL_DIRECT_FILTER, EXTEfx.AL_FILTER_NULL);
+            AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, EXTEfx.AL_EFFECTSLOT_NULL, 0,
+                    EXTEfx.AL_FILTER_NULL);
+            AL10.alGetError();
+            return;
+        }
+
+        float[] pos = new float[3];
+        AL10.alGetSourcefv(source, AL10.AL_POSITION, pos);
+        double dx = pos[0] - listenerX;
+        double dy = pos[1] - listenerY;
+        double dz = pos[2] - listenerZ;
+        double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        float occ = OCCLUSION_CACHE.getOrDefault(packPos((int) Math.floor(pos[0]), (int) Math.floor(pos[1]), (int) Math.floor(pos[2])), 0.0F);
+        float[] vals = current;
+        SpatialAudio.Params params = SpatialAudio.compute(distance, occ, vals[4], vals[5], strength);
+
+        int f = sourceFilter(source);
+        EXTEfx.alFilterf(f, EXTEfx.AL_LOWPASS_GAIN, params.gain());
+        EXTEfx.alFilterf(f, EXTEfx.AL_LOWPASS_GAINHF, params.gainHf());
+        AL10.alSourcei(source, EXTEfx.AL_DIRECT_FILTER, f);
+        AL10.alSourcef(source, AL10.AL_ROLLOFF_FACTOR, params.rolloff());
+        AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, slot, 0, EXTEfx.AL_FILTER_NULL);
         AL10.alGetError();
     }
 }
