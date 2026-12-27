@@ -83,5 +83,10 @@ class SpatialAudioTest {
         assertTrue(SpatialAudio.shouldApply(false, true, false));
         assertTrue(SpatialAudio.shouldApply(false, false, true), "must apply once when turning off to clear filters");
         assertTrue(SpatialAudio.shouldApply(true, false, false));
+
+        assertFalse(SpatialAudio.hasReverb(0.0F));
+        assertFalse(SpatialAudio.hasReverb(0.005F));
+        assertFalse(SpatialAudio.hasReverb(Float.NaN));
+        assertTrue(SpatialAudio.hasReverb(0.18F));
     }
 }

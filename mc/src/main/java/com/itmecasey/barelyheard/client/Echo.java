@@ -112,6 +112,7 @@ public final class Echo {
         EXTEfx.alEffectf(effect, EXTEfx.AL_REVERB_GAINHF, values[3]);
         EXTEfx.alEffectf(effect, EXTEfx.AL_REVERB_REFLECTIONS_GAIN, 0.4F);
         EXTEfx.alEffectf(effect, EXTEfx.AL_REVERB_LATE_REVERB_GAIN, 1.3F);
+        EXTEfx.alEffectf(effect, EXTEfx.AL_REVERB_ROOM_ROLLOFF_FACTOR, 1.0F);
         EXTEfx.alAuxiliaryEffectSloti(slot, EXTEfx.AL_EFFECTSLOT_EFFECT, effect);
         EXTEfx.alFilterf(filter, EXTEfx.AL_LOWPASS_GAIN, values[4]);
         EXTEfx.alFilterf(filter, EXTEfx.AL_LOWPASS_GAINHF, values[5]);
@@ -206,6 +207,7 @@ public final class Echo {
         }
         boolean positional = AL10.alGetSourcei(source, AL10.AL_SOURCE_RELATIVE) != AL10.AL_TRUE;
         if (!on || !positional) {
+            AL10.alSourcef(source, AL10.AL_ROLLOFF_FACTOR, 1.0F);
             AL10.alSourcei(source, EXTEfx.AL_DIRECT_FILTER, EXTEfx.AL_FILTER_NULL);
             AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, EXTEfx.AL_EFFECTSLOT_NULL, 0,
                     EXTEfx.AL_FILTER_NULL);
@@ -229,8 +231,15 @@ public final class Echo {
         EXTEfx.alFilterf(f, EXTEfx.AL_LOWPASS_GAINHF, params.gainHf());
         AL10.alSourcei(source, EXTEfx.AL_DIRECT_FILTER, f);
         AL10.alSourcef(source, AL10.AL_ROLLOFF_FACTOR, params.rolloff());
-        // Filter the wet reverb send too so occluded sounds don't leak bright reverb through walls.
-        AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, slot, 0, f);
+        if (SpatialAudio.hasReverb(vals[1])) {
+            // Ensure the wet reverb send attenuates with source distance and filter it so occluded sounds don't leak bright reverb.
+            AL10.alSourcei(source, EXTEfx.AL_AUXILIARY_SEND_FILTER_GAIN_AUTO, AL10.AL_TRUE);
+            AL10.alSourcei(source, EXTEfx.AL_AUXILIARY_SEND_FILTER_GAINHF_AUTO, AL10.AL_TRUE);
+            AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, slot, 0, f);
+        } else {
+            AL11.alSource3i(source, EXTEfx.AL_AUXILIARY_SEND_FILTER, EXTEfx.AL_EFFECTSLOT_NULL, 0,
+                    EXTEfx.AL_FILTER_NULL);
+        }
         int err = AL10.alGetError();
         if (err != AL10.AL_NO_ERROR && errorLogs < 5) {
             errorLogs++;

@@ -70,9 +70,14 @@ public final class SpatialAudio {
         return (int) Math.min(40, Math.round(ticks));
     }
 
+    /** Returns true when room reverb gain is high enough to attach the auxiliary reverb send. */
+    public static boolean hasReverb(float reverbGain) {
+        return Float.isFinite(reverbGain) && reverbGain > 0.005F;
+    }
+
     /** Returns true when any room reverb, filter, or per-source spatial effect is active. */
     public static boolean hasEffects(float strength, float reverbGain, float roomLevel, float roomHighs) {
-        return strength > 0.005F || reverbGain > 0.005F || roomLevel < 0.995F || roomHighs < 0.995F;
+        return strength > 0.005F || hasReverb(reverbGain) || roomLevel < 0.995F || roomHighs < 0.995F;
     }
 
     /**
