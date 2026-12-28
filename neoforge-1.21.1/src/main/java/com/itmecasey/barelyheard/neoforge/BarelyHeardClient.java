@@ -20,6 +20,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -33,6 +34,7 @@ final class BarelyHeardClient {
     static void init(IEventBus bus, ModContainer container) {
         spec = spec();
         container.registerConfig(ModConfig.Type.CLIENT, spec);
+        container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new SoundsScreen(parent));
         bus.addListener((ModConfigEvent.Loading event) -> read(event.getConfig()));
         bus.addListener((ModConfigEvent.Reloading event) -> read(event.getConfig()));
         Heard.SETTINGS.saver(BarelyHeardClient::write);
@@ -50,7 +52,7 @@ final class BarelyHeardClient {
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Init.Post event) -> {
             if (event.getScreen() instanceof SoundOptionsScreen screen) {
                 event.addListener(Button.builder(Component.translatable("gui.barelyheard.title"),
-                        button -> Mc.open(new SoundsScreen())).bounds(screen.width - 106, 6, 100, 20).build());
+                        button -> Mc.open(new SoundsScreen(screen))).bounds(screen.width - 106, 6, 100, 20).build());
             }
         });
     }

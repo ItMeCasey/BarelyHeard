@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeSet;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -24,6 +25,7 @@ public class SoundsScreen extends CoreScreen {
     private static final int WIDTH = 270;
     private static final String[] TABS = {"recent", "sounds", "groups", "mods"};
 
+    private final Screen parent;
     private int tab;
     private String search = "";
     /** Lists only the sounds, groups or mods whose volume is not the normal one. */
@@ -37,7 +39,21 @@ public class SoundsScreen extends CoreScreen {
     private TextButton mute;
 
     public SoundsScreen() {
+        this(null);
+    }
+
+    public SoundsScreen(Screen parent) {
         super(Component.translatable("gui.barelyheard.title"), WIDTH, 216);
+        this.parent = parent;
+    }
+
+    @Override
+    public void onClose() {
+        if (parent != null) {
+            Mc.open(parent);
+        } else {
+            super.onClose();
+        }
     }
 
     private Volumes.Scope scope() {
