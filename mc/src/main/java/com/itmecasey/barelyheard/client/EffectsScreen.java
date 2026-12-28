@@ -76,7 +76,7 @@ public class EffectsScreen extends CoreScreen {
         addRenderableWidget(new TipCheckBox(col2, top + 34, () -> Heard.SETTINGS.on(Settings.AIR_ABSORPTION),
                 () -> Heard.SETTINGS.toggle(Settings.AIR_ABSORPTION),
                 Component.translatable("gui.barelyheard.distance"),
-                Component.translatable("gui.barelyheard.tip.distance")));
+                Component.translatable("gui.barelyheard.tip.air_absorption")));
         addRenderableWidget(new TipCheckBox(left, top + 49, () -> Heard.SETTINGS.on(Settings.HRTF),
                 () -> Heard.SETTINGS.toggle(Settings.HRTF),
                 Component.translatable("gui.barelyheard.hrtf"),

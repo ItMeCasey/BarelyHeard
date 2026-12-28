@@ -123,7 +123,7 @@
   "gui.barelyheard.rolloff": "Rolloff",
   "gui.barelyheard.rolloff_pct": "Rolloff %",
   "gui.barelyheard.speed_delay": "Speed Delay",
-  "gui.barelyheard.tip.distance": "Roll off sharp highs with distance",
+  "gui.barelyheard.tip.air_absorption": "Roll off sharp highs with distance",
   "gui.barelyheard.tip.hrtf": "OpenAL Soft headphone 3D directionality",
   "gui.barelyheard.tip.speed_delay": "Realistic arrival delay on distant sounds",
   "gui.barelyheard.tip.walls": "Muffle sounds behind walls, doors, and floors",
