@@ -362,8 +362,7 @@ public final class Heard {
                 if (!state.isAir()) {
                     boolean soft = state.is(net.minecraft.tags.BlockTags.LEAVES)
                             || state.is(net.minecraft.tags.BlockTags.WOOL);
-                    boolean glass = state.getBlock() instanceof net.minecraft.world.level.block.TransparentBlock
-                            || state.is(net.minecraft.tags.BlockTags.IMPERMEABLE);
+                    boolean glass = state.is(net.minecraft.tags.BlockTags.IMPERMEABLE);
                     boolean closedDoor = state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock
                             && !state.getValue(net.minecraft.world.level.block.DoorBlock.OPEN);
                     boolean closedTrapdoor = state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock
