@@ -252,7 +252,7 @@ public final class Heard {
     public static boolean delayIfDistant(SoundInstance sound) {
         if (playingDelayed || sound.isRelative() || sound.isLooping()
                 || sound.getAttenuation() == SoundInstance.Attenuation.NONE
-                || sound.getSource() == SoundSource.MUSIC || sound.getSource() == SoundSource.UI
+                || sound.getSource() == SoundSource.MUSIC || "ui".equals(sound.getSource().getName())
                 || !SETTINGS.on(Settings.EFFECTS) || !SETTINGS.on(Settings.SPEED_OF_SOUND)) {
             return false;
         }
