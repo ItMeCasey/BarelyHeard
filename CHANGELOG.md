@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.5
+
+- Localized `EffectsScreen` labels and tooltips with translation keys (renamed air absorption tooltip to `gui.barelyheard.tip.air_absorption`).
+- Reduced allocations in the occlusion 3D DDA loop (`BlockPos.MutableBlockPos`) and `Echo.apply(...)` (reused `SOURCE_POS` buffer).
+- Re-probed HRTF in `Echo.apply(...)` when `!hrtfChecked` so toggling HRTF takes effect even when room values have not changed.
+
 ## 2026.12.4
 
 - Spatial audio is now enabled by default (`effects.enabled = true`).
