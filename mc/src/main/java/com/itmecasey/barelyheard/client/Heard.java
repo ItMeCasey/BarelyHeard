@@ -352,13 +352,15 @@ public final class Heard {
         double tMaxZ = stepZ > 0 ? (bz + 1.0 - sz) * tDeltaZ : (stepZ < 0 ? (sz - bz) * tDeltaZ : Double.POSITIVE_INFINITY);
 
         double occ = 0.0;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         // 3D DDA traversal visits every single voxel along the ray so 1-block walls/floors are never skipped.
         for (int i = 0; i < 96 && occ < 1.0; i++) {
             if (bx == endX && by == endY && bz == endZ) {
                 break;
             }
             if (!(bx == startX && by == startY && bz == startZ)) {
-                var state = minecraft.level.getBlockState(new BlockPos(bx, by, bz));
+                cursor.set(bx, by, bz);
+                var state = minecraft.level.getBlockState(cursor);
                 if (!state.isAir()) {
                     boolean soft = state.is(net.minecraft.tags.BlockTags.LEAVES)
                             || state.is(net.minecraft.tags.BlockTags.WOOL);

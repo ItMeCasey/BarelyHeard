@@ -40,6 +40,7 @@ public final class Echo {
     private static volatile float listenerY;
     private static volatile float listenerZ;
     private static volatile boolean on;
+    private static final float[] SOURCE_POS = new float[3];
     private static int applyCount;
 
     private Echo() {
@@ -205,6 +206,9 @@ public final class Echo {
         if (unsupported || !on && effect == 0 || !ready()) {
             return;
         }
+        if (!hrtfChecked) {
+            tryEnableHrtf();
+        }
         if ((++applyCount & 63) == 0 && SOURCE_FILTERS.size() > 32) {
             pruneFilters();
         }
@@ -218,13 +222,12 @@ public final class Echo {
             return;
         }
 
-        float[] pos = new float[3];
-        AL10.alGetSourcefv(source, AL10.AL_POSITION, pos);
-        double dx = pos[0] - listenerX;
-        double dy = pos[1] - listenerY;
-        double dz = pos[2] - listenerZ;
+        AL10.alGetSourcefv(source, AL10.AL_POSITION, SOURCE_POS);
+        double dx = SOURCE_POS[0] - listenerX;
+        double dy = SOURCE_POS[1] - listenerY;
+        double dz = SOURCE_POS[2] - listenerZ;
         double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        float occ = OCCLUSION_CACHE.getOrDefault(packPos((int) Math.floor(pos[0]), (int) Math.floor(pos[1]), (int) Math.floor(pos[2])), 0.0F);
+        float occ = OCCLUSION_CACHE.getOrDefault(packPos((int) Math.floor(SOURCE_POS[0]), (int) Math.floor(SOURCE_POS[1]), (int) Math.floor(SOURCE_POS[2])), 0.0F);
         float[] vals = current;
         SpatialAudio.Params params = SpatialAudio.compute(distance, occ, vals[4], vals[5], strength,
                 occlusionStrength, airAbsorptionStrength, rolloffFactor);

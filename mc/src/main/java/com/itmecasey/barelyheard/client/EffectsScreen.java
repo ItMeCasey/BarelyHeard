@@ -71,24 +71,24 @@ public class EffectsScreen extends CoreScreen {
         // Individual spatial audio toggles
         addRenderableWidget(new TipCheckBox(left, top + 34, () -> Heard.SETTINGS.on(Settings.OCCLUSION),
                 () -> Heard.SETTINGS.toggle(Settings.OCCLUSION),
-                Component.literal("Walls"),
-                Component.literal("Muffle sounds behind walls, doors, and floors")));
+                Component.translatable("gui.barelyheard.walls"),
+                Component.translatable("gui.barelyheard.tip.walls")));
         addRenderableWidget(new TipCheckBox(col2, top + 34, () -> Heard.SETTINGS.on(Settings.AIR_ABSORPTION),
                 () -> Heard.SETTINGS.toggle(Settings.AIR_ABSORPTION),
-                Component.literal("Distance"),
-                Component.literal("Roll off sharp highs with distance")));
+                Component.translatable("gui.barelyheard.distance"),
+                Component.translatable("gui.barelyheard.tip.distance")));
         addRenderableWidget(new TipCheckBox(left, top + 49, () -> Heard.SETTINGS.on(Settings.HRTF),
                 () -> Heard.SETTINGS.toggle(Settings.HRTF),
-                Component.literal("HRTF"),
-                Component.literal("OpenAL Soft headphone 3D directionality")));
+                Component.translatable("gui.barelyheard.hrtf"),
+                Component.translatable("gui.barelyheard.tip.hrtf")));
         addRenderableWidget(new TipCheckBox(col2, top + 49, () -> Heard.SETTINGS.on(Settings.SPEED_OF_SOUND),
                 () -> Heard.SETTINGS.toggle(Settings.SPEED_OF_SOUND),
-                Component.literal("Speed Delay"),
-                Component.literal("Realistic arrival delay on distant sounds")));
+                Component.translatable("gui.barelyheard.speed_delay"),
+                Component.translatable("gui.barelyheard.tip.speed_delay")));
         addRenderableWidget(new ValueSlider(left + 64, top + 66, WIDTH - 80, 50, 300,
                 () -> Heard.SETTINGS.number(Settings.ROLLOFF),
                 value -> Heard.SETTINGS.set(Settings.ROLLOFF, value),
-                Component.literal("Rolloff %")));
+                Component.translatable("gui.barelyheard.rolloff_pct")));
 
         // a click turns a place on or off
         addRenderableWidget(new ScrollList(left, top + 90, WIDTH - 16, 112, this::rows, () -> -1,
@@ -101,7 +101,7 @@ public class EffectsScreen extends CoreScreen {
         super.drawBackground(canvas, mouseX, mouseY, partialTick);
         canvas.text(Component.translatable("gui.barelyheard.strength"), panelLeft() + 8, panelTop() + 38,
                 canvas.color(Color.TEXT));
-        canvas.text(Component.literal("Rolloff"), panelLeft() + 8, panelTop() + 88,
+        canvas.text(Component.translatable("gui.barelyheard.rolloff"), panelLeft() + 8, panelTop() + 88,
                 canvas.color(Color.TEXT));
         canvas.text(Component.translatable("gui.barelyheard.now", name(Place.here())), panelLeft() + 8,
                 panelTop() + 100, canvas.color(Color.TEXT_MUTED));
