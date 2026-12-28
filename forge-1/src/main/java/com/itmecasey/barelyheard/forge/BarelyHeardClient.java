@@ -57,7 +57,7 @@ final class BarelyHeardClient {
             var screen = event.getScreen();
             if (SoundMenu.is(screen)) {
                 event.addListener(Button.builder(Component.translatable("gui.barelyheard.title"),
-                        button -> Mc.open(new SoundsScreen())).bounds(screen.width - 106, 6, 100, 20).build());
+                        button -> Mc.open(new SoundsScreen(screen))).bounds(screen.width - 106, 6, 100, 20).build());
             }
         });
     }

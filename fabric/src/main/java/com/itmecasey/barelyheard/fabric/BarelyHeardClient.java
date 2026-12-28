@@ -31,7 +31,7 @@ public final class BarelyHeardClient implements ClientModInitializer {
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (screen instanceof SoundOptionsScreen) {
                 Screens.getWidgets(screen).add(Button.builder(Component.translatable("gui.barelyheard.title"),
-                        button -> Mc.open(new SoundsScreen())).bounds(width - 106, 6, 100, 20).build());
+                        button -> Mc.open(new SoundsScreen(screen))).bounds(width - 106, 6, 100, 20).build());
             }
         });
     }

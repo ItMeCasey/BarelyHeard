@@ -27,7 +27,7 @@ public final class Echo {
     private static int slot;
     private static int filter;
     private static boolean unsupported;
-    private static boolean hrtfChecked;
+    private static volatile boolean hrtfChecked;
     private static boolean loggedOccluded;
     private static int errorLogs;
     private static volatile float[] current = plain();
@@ -104,6 +104,9 @@ public final class Echo {
         on = SpatialAudio.hasEffects(strength, values[1], values[4], values[5]);
         if (unsupported || !ready()) {
             return;
+        }
+        if (!hrtfChecked) {
+            tryEnableHrtf();
         }
         EXTEfx.alEffectf(effect, EXTEfx.AL_REVERB_DECAY_TIME, values[0]);
         EXTEfx.alEffectf(effect, EXTEfx.AL_REVERB_GAIN, Math.min(1.0F, values[1]));

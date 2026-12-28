@@ -52,7 +52,7 @@ final class BarelyHeardClient {
         ScreenEvent.Init.Post.BUS.addListener((ScreenEvent.Init.Post event) -> {
             if (event.getScreen() instanceof SoundOptionsScreen screen) {
                 event.addListener(Button.builder(Component.translatable("gui.barelyheard.title"),
-                        button -> Mc.open(new SoundsScreen())).bounds(screen.width - 106, 6, 100, 20).build());
+                        button -> Mc.open(new SoundsScreen(screen))).bounds(screen.width - 106, 6, 100, 20).build());
             }
         });
     }
