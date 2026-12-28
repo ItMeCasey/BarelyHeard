@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.4
+
+- Spatial audio is now enabled by default (`effects.enabled = true`).
+- Fixed: closing `SoundsScreen` now returns to the parent screen (Mods list / Sound Options), and NeoForge `1.21.1`/`26.x` register `IConfigScreenFactory`.
+- Fixed: speed-of-sound delay hook now runs on `1.20.1` and `1.21.1` (`version-1/SoundEngineMixin`), and avoids missing `SoundSource.UI`.
+- Fixed: toggling HRTF at runtime now takes effect properly and `hrtfChecked` is thread-safe (`volatile`).
+- Fixed: reverb room rolloff, send detachment, wall/floor occlusion raycast, and attenuation curve improvements.
+
 ## 2026.12.3
 
 - Fixed: the mod logged a mixin configuration error at startup.
