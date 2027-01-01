@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027.1.1
+
+- Added Minecraft 26.4 support (NeoForge, Forge, and Fabric) with ranges covering 26.4.1.
+- Adapted to MC 26.4 API changes: `BlockSoundSets`, `HolderGetter.Provider`, 4-arg `SoundEventListener`, 1-arg `Screen`/`Hud#extractRenderState`, and `MENU_SCREEN` client registries.
+- Replaced deprecated `FluidTags.LAVA` check in `Place` with `Blocks.LAVA`.
+
 ## 2026.12.5
 
 - Localized `EffectsScreen` labels and tooltips with translation keys (renamed air absorption tooltip to `gui.barelyheard.tip.air_absorption`).
