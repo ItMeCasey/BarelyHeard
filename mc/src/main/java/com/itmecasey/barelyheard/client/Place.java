@@ -90,9 +90,7 @@ public final class Place {
         Vec3 ears = player.getEyePosition();
         BlockPos at = BlockPos.containing(ears);
         var inside = level.getBlockState(at);
-        var fluid = inside.getFluidState();
-        boolean lava = fluid.is(net.minecraft.world.level.material.Fluids.LAVA)
-                || fluid.is(net.minecraft.world.level.material.Fluids.FLOWING_LAVA);
+        boolean lava = inside.getFluidState().getType().isSame(net.minecraft.world.level.material.Fluids.LAVA);
         int hits = 0;
         int natural = 0;
         int wool = 0;

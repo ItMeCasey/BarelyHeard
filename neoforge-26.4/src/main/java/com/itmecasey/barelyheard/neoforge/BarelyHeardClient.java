@@ -1,6 +1,7 @@
 package com.itmecasey.barelyheard.neoforge;
 
 import com.itmecasey.barelyheard.Content;
+import com.itmecasey.barelyheard.block.MufflerMenu;
 import com.itmecasey.barelyheard.client.Heard;
 import com.itmecasey.barelyheard.client.MufflerScreen;
 import com.itmecasey.barelyheard.client.SoundsScreen;
@@ -10,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.options.SoundOptionsScreen;
@@ -43,8 +45,9 @@ final class BarelyHeardClient {
 
         bus.addListener((RegisterEvent event) -> {
             if (event.getRegistryKey().equals(ClientRegistries.MENU_SCREEN)) {
+                MenuScreens.ScreenConstructor<MufflerMenu, MufflerScreen> screen = MufflerScreen::new;
                 event.register(ClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(Content.menu.get()),
-                        () -> MufflerScreen::new);
+                        () -> screen);
             }
         });
         bus.addListener((RegisterKeyMappingsEvent event) -> {
