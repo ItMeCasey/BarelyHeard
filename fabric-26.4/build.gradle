@@ -15,7 +15,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 sourceSets {
     main {
         java.srcDirs '../common/src/main/java', '../mc/src/main/java',
-                "../version-${minecraft_version}/src/main/java", '../fabric/src/main/java'
+                "../version-${minecraft_version}/src/main/java", 'src/main/java'
         resources.srcDirs '../common/src/main/resources', '../version-26/src/main/resources', '../data-packs/data-26',
                 "../version-${minecraft_version}/src/main/resources", '../fabric/src/main/resources'
     }
