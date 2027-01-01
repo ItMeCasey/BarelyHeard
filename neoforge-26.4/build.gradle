@@ -22,8 +22,8 @@ sourceSets {
         if (project.hasProperty('showcaseRecord')) {
             java.srcDir 'recorder'
         }
-        java.srcDirs '../common/src/main/java', '../mc/src/main/java', '../version-26/src/main/java',
-                "../version-${minecraft_version}/src/main/java", '../neoforge/src/main/java'
+        java.srcDirs '../common/src/main/java', '../mc/src/main/java',
+                "../version-${minecraft_version}/src/main/java", 'src/main/java'
         resources.srcDirs '../common/src/main/resources', '../version-26/src/main/resources', '../data-packs/data-26',
                 "../version-${minecraft_version}/src/main/resources"
     }
