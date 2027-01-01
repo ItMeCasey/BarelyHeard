@@ -23,9 +23,9 @@ public final class BarelyHeardClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ConfigFile.load();
-        MenuScreens.ScreenConstructor<MufflerMenu, MufflerScreen> screen = MufflerScreen::new;
+        MenuScreens.ScreenConstructor<MufflerMenu, MufflerScreen> mufflerScreen = MufflerScreen::new;
         Registry.register(BuiltInClientRegistries.MENU_SCREEN, BuiltInRegistries.MENU.getKey(Content.menu.get()),
-                screen);
+                mufflerScreen);
         net.minecraft.client.KeyMapping.Category.register(Mc.KEYS.id());
         Heard.openKey = Mc.key("key.barelyheard.open", 'K');
         Heard.muteKey = Mc.key("key.barelyheard.mute_last");
